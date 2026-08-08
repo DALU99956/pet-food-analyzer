@@ -111,7 +111,7 @@ details summary{cursor:pointer;font-size:14px;font-weight:700;outline:none}
     <textarea class="ing-text" id="ing" placeholder="在这里粘贴配料表，例如：&#10;鲜鸡肉62%, 鲜鸭肉8%, 鲜鸡肝8%, 马铃薯全粉7%, 鸡油4%, 三文鱼油2%, 牛磺酸, 果寡糖&#10;（支持逗号、顿号或换行分隔）"></textarea>
     <div class="ocr-area">
       <button class="ocr-btn" id="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表照片</button>
-      <input type="file" id="photo" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+      <input type="file" id="photo" accept="image/*" style="display:none" onchange="onPhoto(event)">
       <img class="ocr-preview" id="ocr-preview" alt="配料表预览">
       <div class="ocr-progress-wrap" id="ocr-progress-wrap"><div class="ocr-progress" id="ocr-progress"></div></div>
       <div class="ocr-status" id="ocr-status"></div>
@@ -140,6 +140,7 @@ var DIM_ORDER=['protein','carb','additive','transparency','functional'];
 var RISK_LABELS={safe:'安全',caution:'留意',warning:'风险',banned:'禁用',unknown:'未识别'};
 var EXAMPLE='鲜鸡肉62%, 鲜鸭肉8%, 鲜鸡肝8%, 马铃薯全粉7%, 鸡油4%, 三文鱼油2%, 牛磺酸, 果寡糖';
 var species='犬';
+var ocrBusy=false;
 var engineReady = new Promise(function(resolve, reject) {
   document.addEventListener('petfood-ready', function(){ resolve(); });
   document.addEventListener('petfood-error', function(e){ reject(new Error(e.detail)); });
@@ -199,6 +200,7 @@ async function onPhoto(ev){
   $('ocr-preview').src=URL.createObjectURL(file);
   $('ocr-preview').style.display='block';
   $('ocr-btn').disabled=true;
+  ocrBusy=true; // OCR 期间标记，分析按钮保持可点但给提示
   try{
     ocrStatus('正在加载 OCR 组件（首次需下载约 30MB 中文语言包）…',0);
     await loadTesseract();
@@ -208,19 +210,21 @@ async function onPhoto(ev){
       }
     });
     var text=(result.data.text||'').trim();
-    if(!text){ocrStatus('未识别到文字，请换一张更清晰的照片',null);return;}
+    if(!text){ocrStatus('❌ 未识别到文字，请换一张更清晰、光线充足的照片重试',null);toast('未识别到文字，请重试');return;}
     $('ing').value=text;
-    ocrStatus('✅ 识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对上方文字后点「分析」',null);
+    ocrStatus('✅ 识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对上方文字后点分析',null);
     toast('识别完成，请核对文字');
   }catch(e){
-    ocrStatus('❌ '+esc(e.message||'识别失败'),null);
+    ocrStatus('❌ '+esc(e.message||'识别失败，请手动粘贴配料表'),null);
   }finally{
     $('ocr-btn').disabled=false;
+    ocrBusy=false;
   }
 }
 
 // 优先调用后端 /analyze API（含排名锚点/同价位推荐）；API 不可用时回退浏览器本地引擎
 function doAnalyze(){
+  if(ocrBusy){toast('正在识别配料表文字，请稍候…');return;}
   var text=$('ing').value.trim();
   if(!text){toast('请先粘贴配料表');return;}
   setLoading(true);

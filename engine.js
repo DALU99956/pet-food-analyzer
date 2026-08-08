@@ -208,6 +208,35 @@
   // 免责声明（知识库 §8 原文，每份报告附带）
   var DISCLAIMER = '本报告基于产品公开配料表与标签信息的客观呈现，仅供参考，不构成医疗、营养或喂养建议。宠物个体差异大，具体喂养与健康问题请咨询执业兽医。文中品牌名仅为分析对象，不构成推荐或贬损。';
 
+  // ── 产品库（内嵌，无需外部加载；与 data/products.json 保持同步）──
+  var PRODUCT_LIB = [
+    { name: '诚实一口 BN01',       species: '犬', price: 32, score: 93, grade: 'A' },
+    { name: '伯纳天纯 丛林探秘',    species: '犬', price: 40, score: 89, grade: 'A' },
+    { name: '鲜朗 低温烘焙',        species: '犬', price: 33, score: 89, grade: 'A' },
+    { name: '麦富迪 BARF 鲜鸡肉',   species: '犬', price: 45, score: 88, grade: 'A' },
+    { name: '比乐 鸭肉燕麦',        species: '犬', price: 22, score: 86, grade: 'A' },
+    { name: '疯狂小狗 冻干拼粮',    species: '犬', price: 18, score: 80, grade: 'A' },
+    { name: '用户自测粮（配方A）',  species: '犬', price: 25, score: 73, grade: 'B' },
+    { name: '麦富迪 基础营养',      species: '犬', price: 18, score: 67, grade: 'B' },
+    { name: '皇家 小型成犬',        species: '犬', price: 70, score: 63, grade: 'C' }
+  ];
+
+  // 同价位更优替代推荐：同物种、分数更高，价格接近者优先，取 top 3
+  function findAlternatives(score, price, species) {
+    var pool = PRODUCT_LIB.filter(function (p) { return p.species === species && p.score > score + 3; });
+    if (pool.length === 0) return null;
+    pool.sort(function (a, b) {
+      if (price != null) {
+        var da = Math.abs(a.price - price), db = Math.abs(b.price - price);
+        if (Math.abs(da - db) > 5) return da - db;
+      }
+      return b.score - a.score;
+    });
+    return pool.slice(0, 3).map(function (p) {
+      return { name: p.name, price: p.price, score: p.score, grade: p.grade, diff: p.score - score, url: null };
+    });
+  }
+
   function match(ingredientText) {
     // 1. 括号剂量提取：「益肠草本组方（白术200mg/kg、山药200mg/kg…）」→ 提取出草本主体；
     //    括号整体换成逗号（避免内部顿号切碎外部成分）
@@ -546,6 +575,7 @@
       compliance,
       guarantees: guar,
       disclaimer: DISCLAIMER,
+      alternatives: findAlternatives(total, price || null, species),
       notIngredients,
       coverageNote: notIngredients
         ? '这段文字看起来不是配料表（识别率过低），请粘贴包装背面的配料表'
@@ -602,6 +632,7 @@
   return {
     analyze: analyze,
     analyzeBatch: analyzeBatch,
+    findAlternatives: findAlternatives,
     engineVersion: '2.4',
     dictVersion: (dict.meta && dict.meta.version) || 'unknown',
     ingredientCount: dict.ingredients.length

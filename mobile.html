@@ -81,8 +81,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     </div>
     <textarea class="ing-text" id="ing" placeholder="在这里粘贴配料表，例如：&#10;鲜鸡肉20%, 鸡肉粉, 糙米15%, 玉米15%, 红薯干10%, 鸡油4%, 牛磺酸, 果寡糖...&#10;（支持逗号、顿号或换行分隔）"></textarea>
     <div class="ocr-area">
-      <button class="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表</button>
-      <input type="file" id="photo" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+      <button class="ocr-btn" id="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表</button>
+      <input type="file" id="photo" accept="image/*" style="display:none" onchange="onPhoto(event)">
       <img class="ocr-preview" id="ocr-preview" alt="配料表预览">
       <div class="ocr-progress-wrap" id="ocr-progress-wrap"><div class="ocr-progress" id="ocr-progress"></div></div>
       <div class="ocr-status" id="ocr-status"></div>
@@ -95,7 +95,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       <button class="btn btn-outline" onclick="fillExample()">填示例</button>
       <button class="btn btn-outline" onclick="clearAll()">清空</button>
     </div>
-    <button class="btn btn-primary" onclick="doAnalyze()">🔍 分析</button>
+    <button class="btn btn-primary" id="analyze-btn" onclick="doAnalyze()">🔍 分析</button>
   </div>
   <div id="result"></div>
   <div class="footer">评分基于配料表透明度，仅供参考 · 不替代兽医专业建议 · 测试页</div>
@@ -3189,6 +3189,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   // 免责声明（知识库 §8 原文，每份报告附带）
   var DISCLAIMER = '本报告基于产品公开配料表与标签信息的客观呈现，仅供参考，不构成医疗、营养或喂养建议。宠物个体差异大，具体喂养与健康问题请咨询执业兽医。文中品牌名仅为分析对象，不构成推荐或贬损。';
 
+  // ── 产品库（内嵌，无需外部加载；与 data/products.json 保持同步）──
+  var PRODUCT_LIB = [
+    { name: '诚实一口 BN01',       species: '犬', price: 32, score: 93, grade: 'A' },
+    { name: '伯纳天纯 丛林探秘',    species: '犬', price: 40, score: 89, grade: 'A' },
+    { name: '鲜朗 低温烘焙',        species: '犬', price: 33, score: 89, grade: 'A' },
+    { name: '麦富迪 BARF 鲜鸡肉',   species: '犬', price: 45, score: 88, grade: 'A' },
+    { name: '比乐 鸭肉燕麦',        species: '犬', price: 22, score: 86, grade: 'A' },
+    { name: '疯狂小狗 冻干拼粮',    species: '犬', price: 18, score: 80, grade: 'A' },
+    { name: '用户自测粮（配方A）',  species: '犬', price: 25, score: 73, grade: 'B' },
+    { name: '麦富迪 基础营养',      species: '犬', price: 18, score: 67, grade: 'B' },
+    { name: '皇家 小型成犬',        species: '犬', price: 70, score: 63, grade: 'C' }
+  ];
+
+  // 同价位更优替代推荐：同物种、分数更高，价格接近者优先，取 top 3
+  function findAlternatives(score, price, species) {
+    var pool = PRODUCT_LIB.filter(function (p) { return p.species === species && p.score > score + 3; });
+    if (pool.length === 0) return null;
+    pool.sort(function (a, b) {
+      if (price != null) {
+        var da = Math.abs(a.price - price), db = Math.abs(b.price - price);
+        if (Math.abs(da - db) > 5) return da - db;
+      }
+      return b.score - a.score;
+    });
+    return pool.slice(0, 3).map(function (p) {
+      return { name: p.name, price: p.price, score: p.score, grade: p.grade, diff: p.score - score, url: null };
+    });
+  }
+
   function match(ingredientText) {
     // 1. 括号剂量提取：「益肠草本组方（白术200mg/kg、山药200mg/kg…）」→ 提取出草本主体；
     //    括号整体换成逗号（避免内部顿号切碎外部成分）
@@ -3527,6 +3556,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       compliance,
       guarantees: guar,
       disclaimer: DISCLAIMER,
+      alternatives: findAlternatives(total, price || null, species),
       notIngredients,
       coverageNote: notIngredients
         ? '这段文字看起来不是配料表（识别率过低），请粘贴包装背面的配料表'
@@ -3583,6 +3613,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   return {
     analyze: analyze,
     analyzeBatch: analyzeBatch,
+    findAlternatives: findAlternatives,
+    engineVersion: '2.4',
     dictVersion: (dict.meta && dict.meta.version) || 'unknown',
     ingredientCount: dict.ingredients.length
   };
@@ -3590,6 +3622,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 </script>
 <script>var PetFoodAnalyzer = window.PetFoodEngineFactory(window.__DICT__);
 var species='犬';
+var ocrBusy=false;
 function setSpecies(s){species=s;$('sp-dog').classList.toggle('active',s==='犬');$('sp-cat').classList.toggle('active',s==='猫');}
 // ── 拍照识别（Tesseract.js CDN 懒加载）──
 var tesseractLoading=null;
@@ -3600,16 +3633,18 @@ async function onPhoto(ev){
   var file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;
   if(file.size>15*1024*1024){toast('图片过大（>15MB）');return;}
   $('ocr-preview').src=URL.createObjectURL(file);$('ocr-preview').style.display='block';
+  ocrBusy=true;
   try{
     ocrStatus('正在加载 OCR 组件（首次需下载约 30MB 中文语言包）…',0);
     await loadTesseract();
     var result=await Tesseract.recognize(file,'chi_sim',{logger:function(m){if(m.status==='recognizing text')ocrStatus('识别中… '+Math.round(m.progress*100)+'%',m.progress);}});
     var text=(result.data.text||'').trim();
-    if(!text){ocrStatus('未识别到文字，请换一张更清晰的照片',null);return;}
+    if(!text){ocrStatus('❌ 未识别到文字，请换一张更清晰、光线充足的照片重试',null);toast('未识别到文字，请重试');return;}
     $('ing').value=text;
-    ocrStatus('识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对文字后点分析',null);
+    ocrStatus('✅ 识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对文字后点分析',null);
     toast('识别完成，请核对文字');
-  }catch(e){ocrStatus('识别失败: '+(e.message||e),null);}
+  }catch(e){ocrStatus('❌ '+(e.message||'识别失败，请手动粘贴配料表'),null);}
+  finally{ocrBusy=false;}
 }
 var DIM_LABELS={protein:'蛋白质量',carb:'碳水质量',additive:'添加剂安全',transparency:'透明度',functional:'功能性'};
 var DIM_ORDER=['protein','carb','additive','transparency','functional'];
@@ -3652,6 +3687,7 @@ function buildAdvice(r){
   return tips;
 }
 function doAnalyze(){
+  if(ocrBusy){toast('正在识别配料表文字，请稍候…');return;}
   var text=$('ing').value.trim();if(!text){toast('请先粘贴配料表');return;}
   var name=$('name').value.trim()||null;var price=parseFloat($('price').value);
   var r=PetFoodAnalyzer.analyze(text,{name:name,price:isNaN(price)?null:price,species:species});
@@ -3702,6 +3738,11 @@ function render(r){
   });
   if(r.warnings.length>0){h+='<div class="card warn-box"><div class="box-title warn-title">⚠️ 需留意的成分</div>';r.warnings.forEach(function(w){h+='<div class="box-line"><b>· '+esc(w.name)+'</b>：'+esc(w.reason)+'</div>';});h+='</div>';}
   if(r.highlights.length>0){h+='<div class="card highlight-box"><div class="box-title highlight-title">✅ 优质成分</div>';r.highlights.forEach(function(x){h+='<div class="box-line"><b>· '+esc(x.name)+'</b>：'+esc(x.note)+'</div>';});h+='</div>';}
+  if(r.alternatives&&r.alternatives.length>0){
+    h+='<div class="card" style="background:#f0f7ff;border:1px solid #d6e4ff"><div class="box-title" style="color:#1565c0">🔄 同价位更优替代（'+esc(r.alternatives.length)+' 款）</div>';
+    r.alternatives.forEach(function(a){h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e3ecff;font-size:13px"><span style="font-weight:600;color:#333">'+esc(a.name)+'</span><span style="color:#667;font-size:12px">'+esc(a.grade)+'级 '+esc(a.score)+'分 · ¥'+esc(a.price)+'/斤 · <b style="color:#1565c0">高 '+esc(a.diff)+' 分</b></span></div>';});
+    h+='<div style="font-size:11px;color:#9ab;margin-top:6px">替代产品来自交叉验证产品库，购买链接接入中</div></div>';
+  }
   if(r.ingredients.unmatched.length>0){h+='<div class="card unmatched-box">🔍 未识别成分 ('+esc(r.ingredients.unmatched.length)+')：'+r.ingredients.unmatched.map(esc).join('、')+'</div>';}
   if(r.ingredients.ignored&&r.ingredients.ignored.length>0){h+='<div class="card unmatched-box">🗑️ 已自动忽略 '+esc(r.ingredients.ignored.length)+' 项非成分内容（营销描述/标题）</div>';}
   if(r.ingredients.all&&r.ingredients.all.length>0){

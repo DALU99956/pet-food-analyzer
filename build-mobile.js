@@ -18,6 +18,7 @@ const engine = fs.readFileSync(path.join(root, 'engine.js'), 'utf8')
 const appJs = [
   "var PetFoodAnalyzer = window.PetFoodEngineFactory(window.__DICT__);",
   "var species='犬';",
+  "var ocrBusy=false;",
   "function setSpecies(s){species=s;$('sp-dog').classList.toggle('active',s==='犬');$('sp-cat').classList.toggle('active',s==='猫');}",
   "// ── 拍照识别（Tesseract.js CDN 懒加载）──",
   "var tesseractLoading=null;",
@@ -28,16 +29,18 @@ const appJs = [
   "  var file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;",
   "  if(file.size>15*1024*1024){toast('图片过大（>15MB）');return;}",
   "  $('ocr-preview').src=URL.createObjectURL(file);$('ocr-preview').style.display='block';",
+  "  ocrBusy=true;",
   "  try{",
   "    ocrStatus('正在加载 OCR 组件（首次需下载约 30MB 中文语言包）…',0);",
   "    await loadTesseract();",
   "    var result=await Tesseract.recognize(file,'chi_sim',{logger:function(m){if(m.status==='recognizing text')ocrStatus('识别中… '+Math.round(m.progress*100)+'%',m.progress);}});",
   "    var text=(result.data.text||'').trim();",
-  "    if(!text){ocrStatus('未识别到文字，请换一张更清晰的照片',null);return;}",
+  "    if(!text){ocrStatus('❌ 未识别到文字，请换一张更清晰、光线充足的照片重试',null);toast('未识别到文字，请重试');return;}",
   "    $('ing').value=text;",
-  "    ocrStatus('识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对文字后点分析',null);",
+  "    ocrStatus('✅ 识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对文字后点分析',null);",
   "    toast('识别完成，请核对文字');",
-  "  }catch(e){ocrStatus('识别失败: '+(e.message||e),null);}",
+  "  }catch(e){ocrStatus('❌ '+(e.message||'识别失败，请手动粘贴配料表'),null);}",
+  "  finally{ocrBusy=false;}",
   "}",
   "var DIM_LABELS={protein:'蛋白质量',carb:'碳水质量',additive:'添加剂安全',transparency:'透明度',functional:'功能性'};",
   "var DIM_ORDER=['protein','carb','additive','transparency','functional'];",
@@ -80,6 +83,7 @@ const appJs = [
   "  return tips;",
   "}",
   "function doAnalyze(){",
+  "  if(ocrBusy){toast('正在识别配料表文字，请稍候…');return;}",
   "  var text=$('ing').value.trim();if(!text){toast('请先粘贴配料表');return;}",
   "  var name=$('name').value.trim()||null;var price=parseFloat($('price').value);",
   "  var r=PetFoodAnalyzer.analyze(text,{name:name,price:isNaN(price)?null:price,species:species});",
@@ -130,6 +134,11 @@ const appJs = [
   "  });",
   "  if(r.warnings.length>0){h+='<div class=\"card warn-box\"><div class=\"box-title warn-title\">⚠️ 需留意的成分</div>';r.warnings.forEach(function(w){h+='<div class=\"box-line\"><b>· '+esc(w.name)+'</b>：'+esc(w.reason)+'</div>';});h+='</div>';}",
   "  if(r.highlights.length>0){h+='<div class=\"card highlight-box\"><div class=\"box-title highlight-title\">✅ 优质成分</div>';r.highlights.forEach(function(x){h+='<div class=\"box-line\"><b>· '+esc(x.name)+'</b>：'+esc(x.note)+'</div>';});h+='</div>';}",
+  "  if(r.alternatives&&r.alternatives.length>0){",
+  "    h+='<div class=\"card\" style=\"background:#f0f7ff;border:1px solid #d6e4ff\"><div class=\"box-title\" style=\"color:#1565c0\">🔄 同价位更优替代（'+esc(r.alternatives.length)+' 款）</div>';",
+  "    r.alternatives.forEach(function(a){h+='<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e3ecff;font-size:13px\"><span style=\"font-weight:600;color:#333\">'+esc(a.name)+'</span><span style=\"color:#667;font-size:12px\">'+esc(a.grade)+'级 '+esc(a.score)+'分 · ¥'+esc(a.price)+'/斤 · <b style=\"color:#1565c0\">高 '+esc(a.diff)+' 分</b></span></div>';});",
+  "    h+='<div style=\"font-size:11px;color:#9ab;margin-top:6px\">替代产品来自交叉验证产品库，购买链接接入中</div></div>';",
+  "  }",
   "  if(r.ingredients.unmatched.length>0){h+='<div class=\"card unmatched-box\">🔍 未识别成分 ('+esc(r.ingredients.unmatched.length)+')：'+r.ingredients.unmatched.map(esc).join('、')+'</div>';}",
   "  if(r.ingredients.ignored&&r.ingredients.ignored.length>0){h+='<div class=\"card unmatched-box\">🗑️ 已自动忽略 '+esc(r.ingredients.ignored.length)+' 项非成分内容（营销描述/标题）</div>';}",
   "  if(r.ingredients.all&&r.ingredients.all.length>0){",
@@ -228,8 +237,8 @@ const html = `<!DOCTYPE html>
     </div>
     <textarea class="ing-text" id="ing" placeholder="在这里粘贴配料表，例如：&#10;鲜鸡肉20%, 鸡肉粉, 糙米15%, 玉米15%, 红薯干10%, 鸡油4%, 牛磺酸, 果寡糖...&#10;（支持逗号、顿号或换行分隔）"></textarea>
     <div class="ocr-area">
-      <button class="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表</button>
-      <input type="file" id="photo" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+      <button class="ocr-btn" id="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表</button>
+      <input type="file" id="photo" accept="image/*" style="display:none" onchange="onPhoto(event)">
       <img class="ocr-preview" id="ocr-preview" alt="配料表预览">
       <div class="ocr-progress-wrap" id="ocr-progress-wrap"><div class="ocr-progress" id="ocr-progress"></div></div>
       <div class="ocr-status" id="ocr-status"></div>
@@ -242,7 +251,7 @@ const html = `<!DOCTYPE html>
       <button class="btn btn-outline" onclick="fillExample()">填示例</button>
       <button class="btn btn-outline" onclick="clearAll()">清空</button>
     </div>
-    <button class="btn btn-primary" onclick="doAnalyze()">🔍 分析</button>
+    <button class="btn btn-primary" id="analyze-btn" onclick="doAnalyze()">🔍 分析</button>
   </div>
   <div id="result"></div>
   <div class="footer">评分基于配料表透明度，仅供参考 · 不替代兽医专业建议 · 测试页</div>
