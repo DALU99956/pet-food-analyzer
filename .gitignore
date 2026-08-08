@@ -1,0 +1,12 @@
+node_modules/
+.runtime/
+*.log
+*.traineddata
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.vscode/
+.idea/
+dist/
+build/

@@ -1,0 +1,2877 @@
+{
+  "meta": {
+    "name": "宠粮成分字典（重建版）",
+    "version": "1.8.0",
+    "note": "2026-08-06 由 PRODUCT_DOC.md / engine.js / learn-*.js 逆向重建。原 100+ 条目字典文件已丢失，本文件覆盖引擎全部引用 ID 与文档列出的常见成分；每条均带 reconstructed 标记，standard_limits 等法规字段为待补全占位，请人工核对后逐条恢复。",
+    "reconstructed": true,
+    "ruleGroups": {
+      "freshProtein": [
+        "ING001",
+        "ING004",
+        "ING007",
+        "ING011",
+        "ING012",
+        "ING110",
+        "ING111",
+        "ING112",
+        "ING114",
+        "ING163",
+        "ING175"
+      ],
+      "namedMeal": [
+        "ING002",
+        "ING005",
+        "ING006",
+        "ING008",
+        "ING147"
+      ],
+      "organMeat": [
+        "ING148",
+        "ING149"
+      ],
+      "badProtein": [
+        "ING003",
+        "ING010",
+        "ING142",
+        "ING150"
+      ],
+      "plantProteinFill": [
+        "ING020",
+        "ING021",
+        "ING187"
+      ],
+      "grainTop": [
+        "ING032",
+        "ING033",
+        "ING118"
+      ],
+      "cornWheat": [
+        "ING032",
+        "ING033"
+      ],
+      "grainAll": [
+        "ING030",
+        "ING031",
+        "ING032",
+        "ING033",
+        "ING115",
+        "ING116",
+        "ING117",
+        "ING118"
+      ],
+      "bhaBht": [
+        "ING060",
+        "ING061"
+      ],
+      "naturalPreservative": [
+        "ING064",
+        "ING065",
+        "ING103"
+      ],
+      "vagueFlavor": [
+        "ING050",
+        "ING051",
+        "ING138"
+      ],
+      "ethoxyquin": [
+        "ING062"
+      ],
+      "sucrose": [
+        "ING136"
+      ],
+      "carrageenan": [
+        "ING070"
+      ],
+      "banned": [
+        "ING084",
+        "ING085"
+      ],
+      "propyleneGlycol": [
+        "ING084"
+      ],
+      "vagueSource": [
+        "ING010",
+        "ING120",
+        "ING138"
+      ],
+      "boneMealUnspecified": [
+        "ING142",
+        "ING150"
+      ],
+      "fatLabeled": [
+        "ING040",
+        "ING041"
+      ],
+      "animalFatUnspecified": [
+        "ING120"
+      ],
+      "taurine": [
+        "ING080"
+      ],
+      "omega3": [
+        "ING041",
+        "ING044",
+        "ING166",
+        "ING177"
+      ],
+      "prebiotic": [
+        "ING097",
+        "ING098"
+      ],
+      "probiotic": [
+        "ING131",
+        "ING132"
+      ],
+      "jointGlucosamine": [
+        "ING082"
+      ],
+      "jointChondroitin": [
+        "ING083",
+        "ING102"
+      ],
+      "jointGreenLipped": [
+        "ING133"
+      ],
+      "lCarnitine": [
+        "ING130"
+      ]
+    },
+    "brands": [
+      "麦富迪",
+      "皇家",
+      "渴望",
+      "爱肯拿",
+      "巅峰",
+      "诚实一口",
+      "伯纳天纯",
+      "鲜朗",
+      "比乐",
+      "疯狂小狗",
+      "冠能",
+      "耐威克",
+      "卫仕",
+      "蓝氏",
+      "网易严选",
+      "高爷家",
+      "阿飞和巴弟",
+      "有鱼",
+      "红狗",
+      "发育宝",
+      "宝路",
+      "伟嘉",
+      "希尔思",
+      "纽翠斯",
+      "百利",
+      "素力高",
+      "福摩",
+      "卡比",
+      "荒野盛宴",
+      "GO",
+      "NOW",
+      "ZIWI",
+      "K9",
+      "网易天成",
+      "力狼",
+      "LILANG",
+      "领先",
+      "Toptrees"
+    ]
+  },
+  "ingredients": [
+    {
+      "id": "ING001",
+      "name": "鲜鸡肉",
+      "name_en": "Fresh Chicken",
+      "aliases": [
+        "鸡肉",
+        "冻鸡肉",
+        "chicken",
+        "酶解鲜鸡肉",
+        "冰鲜鸡肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的鸡肌肉，优质蛋白来源。",
+      "advantage": "优质动物蛋白来源，氨基酸谱完整",
+      "disadvantage": "含水量高，以鲜重计价时需结合干物质比例评估",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING002",
+      "name": "鸡肉粉",
+      "name_en": "Chicken Meal",
+      "aliases": [
+        "鸡粉",
+        "鸡胸肉粉",
+        "chicken meal",
+        "烘干鸡肉",
+        "风干鸡肉",
+        "无骨鸡肉粉",
+        "脱水家禽蛋白",
+        "冻鸡骨"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "鸡肉经脱水研磨的浓缩蛋白。",
+      "advantage": "蛋白浓度高，来源明确",
+      "disadvantage": "加工过程损耗部分风味与维生素",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING003",
+      "name": "肉骨粉",
+      "name_en": "Meat and Bone Meal",
+      "aliases": [
+        "骨粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "warning",
+      "score_impact": -1,
+      "description": "未标明动物来源的肉骨混合粉。",
+      "advantage": "价格低廉",
+      "disadvantage": "来源不明，品质波动大，可能含较多骨骼杂质",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING004",
+      "name": "鲜鸭肉",
+      "name_en": "Fresh Duck",
+      "aliases": [
+        "鸭肉",
+        "冻鸭肉",
+        "duck"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的鸭肌肉。",
+      "advantage": "优质动物蛋白来源，氨基酸谱完整",
+      "disadvantage": "含水量高，以鲜重计价时需结合干物质比例评估",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING005",
+      "name": "鸭肉粉",
+      "name_en": "Duck Meal",
+      "aliases": [
+        "鸭粉",
+        "duck meal",
+        "无骨鸭肉粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "鸭肉经脱水研磨的浓缩蛋白。",
+      "advantage": "蛋白浓度高，来源明确，适合禽肉蛋白",
+      "disadvantage": "加工过程损耗部分风味与维生素",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING006",
+      "name": "牛肉粉",
+      "name_en": "Beef Meal",
+      "aliases": [
+        "牛粉",
+        "beef meal"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "牛肉经脱水研磨的浓缩蛋白。",
+      "advantage": "蛋白浓度高，来源明确",
+      "disadvantage": "对牛肉过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING007",
+      "name": "鲜牛肉",
+      "name_en": "Fresh Beef",
+      "aliases": [
+        "牛肉",
+        "冻牛肉",
+        "beef"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的牛肌肉。",
+      "advantage": "优质动物蛋白来源，氨基酸谱完整",
+      "disadvantage": "含水量高；对牛肉过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING008",
+      "name": "三文鱼粉",
+      "name_en": "Salmon Meal",
+      "aliases": [
+        "鲑鱼粉",
+        "salmon meal"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "三文鱼经脱水研磨的浓缩蛋白。",
+      "advantage": "蛋白浓度高，富含鱼油",
+      "disadvantage": "鱼类过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING010",
+      "name": "肉粉（来源未标明）",
+      "name_en": "Unspecified Meat Meal",
+      "aliases": [
+        "肉粉",
+        "动物肉粉",
+        "肉骨粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "warning",
+      "score_impact": -1,
+      "description": "未标明动物来源的肉粉/肉骨粉。",
+      "advantage": "价格低廉",
+      "disadvantage": "来源不明、透明度差，品质波动大",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING011",
+      "name": "鲜三文鱼",
+      "name_en": "Fresh Salmon",
+      "aliases": [
+        "三文鱼",
+        "鲑鱼",
+        "salmon"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的三文鱼。",
+      "advantage": "优质动物蛋白来源，天然含Omega-3",
+      "disadvantage": "含水量高；鱼类过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING012",
+      "name": "鲜羊肉",
+      "name_en": "Fresh Lamb",
+      "aliases": [
+        "羊肉",
+        "冻羊肉",
+        "lamb"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的羊肌肉（原字典名称待确认）。",
+      "advantage": "优质动物蛋白来源，氨基酸谱完整",
+      "disadvantage": "含水量高；部分犬猫对羊肉敏感",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING020",
+      "name": "玉米蛋白粉",
+      "name_en": "Corn Gluten Meal",
+      "aliases": [
+        "玉米麸质",
+        "玉米面筋粉"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "玉米提淀粉后的蛋白副产物。",
+      "advantage": "蛋白含量高、成本低",
+      "disadvantage": "植物蛋白氨基酸谱不完整，常被用作低成本蛋白填充",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING021",
+      "name": "大豆蛋白",
+      "name_en": "Soy Protein",
+      "aliases": [
+        "大豆分离蛋白",
+        "植物分离蛋白",
+        "大豆蛋白粉"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "大豆提取的植物蛋白。",
+      "advantage": "蛋白含量高",
+      "disadvantage": "常见过敏原，氨基酸平衡逊于动物蛋白，前5位出现视为填充",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING022",
+      "name": "豌豆蛋白",
+      "name_en": "Pea Protein",
+      "aliases": [
+        "豌豆蛋白粉"
+      ],
+      "category": "protein_plant",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "豌豆提取的植物蛋白。",
+      "advantage": "低致敏、成本适中",
+      "disadvantage": "氨基酸谱不完整，需动物蛋白互补",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING030",
+      "name": "糙米",
+      "name_en": "Brown Rice",
+      "aliases": [
+        "brown rice"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "保留麸皮与胚芽的大米。",
+      "advantage": "较白米升糖更平缓，提供膳食纤维",
+      "disadvantage": "对谷物敏感的犬猫需留意",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING031",
+      "name": "大米",
+      "name_en": "White Rice",
+      "aliases": [
+        "白米",
+        "精米"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "去麸皮精制大米。",
+      "advantage": "易消化，适合肠胃敏感期",
+      "disadvantage": "升糖较快，营养密度低",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING032",
+      "name": "玉米",
+      "name_en": "Corn",
+      "aliases": [
+        "玉米粒",
+        "玉米粉",
+        "corn"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "整粒或粉碎的玉米。",
+      "advantage": "价格低、易获得",
+      "disadvantage": "常见过敏原与填充物，升糖指数较高，前3位出现需扣分",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING033",
+      "name": "小麦",
+      "name_en": "Wheat",
+      "aliases": [
+        "小麦粒",
+        "小麦粉",
+        "wheat"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "整粒或粉碎的小麦。",
+      "advantage": "价格低、易获得",
+      "disadvantage": "常见过敏原与填充物，升糖指数较高，前3位出现需扣分",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING040",
+      "name": "鸡油",
+      "name_en": "Chicken Fat",
+      "aliases": [
+        "鸡脂肪",
+        "chicken fat"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "明确来源的鸡脂肪。",
+      "advantage": "脂肪来源标注明确，提供必需脂肪酸",
+      "disadvantage": "需配合抗氧化剂防止氧化变质",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING041",
+      "name": "三文鱼油",
+      "name_en": "Salmon Oil",
+      "aliases": [
+        "鱼油",
+        "鲑鱼油",
+        "salmon oil"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "三文鱼提炼的油脂。",
+      "advantage": "富含Omega-3（EPA/DHA），美毛抗炎",
+      "disadvantage": "需良好抗氧化体系防止氧化变质",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING044",
+      "name": "亚麻籽油",
+      "name_en": "Flaxseed Oil",
+      "aliases": [
+        "亚麻油",
+        "flaxseed oil"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "亚麻籽冷榨油脂。",
+      "advantage": "植物来源Omega-3（ALA），美毛",
+      "disadvantage": "ALA转化为EPA/DHA效率有限",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING050",
+      "name": "动物水解物",
+      "name_en": "Animal Hydrolysate",
+      "aliases": [
+        "水解动物蛋白",
+        "水解肉"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "动物蛋白水解产物，常用于提升风味。",
+      "advantage": "适口性好",
+      "disadvantage": "常被视为模糊诱食剂，来源与工艺透明度不足",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING051",
+      "name": "焦糖色素",
+      "name_en": "Caramel Color",
+      "aliases": [
+        "焦糖色"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "用于加深粮色的食品着色剂。",
+      "advantage": "外观统一",
+      "disadvantage": "无营养价值，属非必要添加",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING060",
+      "name": "BHA",
+      "name_en": "Butylated Hydroxyanisole",
+      "aliases": [
+        "丁基羟基茴香醚"
+      ],
+      "category": "preservative",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "合成抗氧化剂。",
+      "advantage": "成本低、抗氧化效果好",
+      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING061",
+      "name": "BHT",
+      "name_en": "Butylated Hydroxytoluene",
+      "aliases": [
+        "丁基羟基甲苯"
+      ],
+      "category": "preservative",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "合成抗氧化剂。",
+      "advantage": "成本低、抗氧化效果好",
+      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING062",
+      "name": "乙氧基喹啉",
+      "name_en": "Ethoxyquin",
+      "aliases": [
+        "ethoxyquin"
+      ],
+      "category": "preservative",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "合成抗氧化剂。",
+      "advantage": "抗氧化效果强",
+      "disadvantage": "欧盟已禁用，健康争议大",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING064",
+      "name": "混合生育酚",
+      "name_en": "Mixed Tocopherols",
+      "aliases": [
+        "生育酚",
+        "维生素E"
+      ],
+      "category": "preservative",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "天然抗氧化体系（维生素E族）。",
+      "advantage": "天然防腐体系，安全性高",
+      "disadvantage": "抗氧化能力弱于合成抗氧化剂",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING065",
+      "name": "迷迭香提取物",
+      "name_en": "Rosemary Extract",
+      "aliases": [
+        "迷迭香"
+      ],
+      "category": "preservative",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "天然抗氧化提取物。",
+      "advantage": "天然防腐体系，安全性高",
+      "disadvantage": "抗氧化能力弱于合成抗氧化剂",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING070",
+      "name": "卡拉胶",
+      "name_en": "Carrageenan",
+      "aliases": [
+        "carrageenan"
+      ],
+      "category": "additive_thickener",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "红藻提取的增稠/稳定剂。",
+      "advantage": "成型与稳定性好",
+      "disadvantage": "肠胃敏感犬猫需留意，存在炎症性争议",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING080",
+      "name": "牛磺酸",
+      "name_en": "Taurine",
+      "aliases": [
+        "taurine"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "氨基酸类功能成分，猫的必需营养素。",
+      "advantage": "猫必需氨基酸，犬粮添加利于心脏健康",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING082",
+      "name": "氨基葡萄糖",
+      "name_en": "Glucosamine",
+      "aliases": [
+        "氨糖",
+        "葡萄糖胺"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "关节保健成分。",
+      "advantage": "支持关节软骨健康",
+      "disadvantage": "单独使用效果有限，常与软骨素搭配",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING083",
+      "name": "硫酸软骨素",
+      "name_en": "Chondroitin Sulfate",
+      "aliases": [
+        "软骨素"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "关节保健成分。",
+      "advantage": "与氨糖协同支持关节健康",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING084",
+      "name": "丙二醇",
+      "name_en": "Propylene Glycol",
+      "aliases": [
+        "propylene glycol"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "banned",
+      "score_impact": -3,
+      "description": "保水/软化剂，猫粮禁用成分。",
+      "advantage": "保水、软化口感",
+      "disadvantage": "猫粮法规禁用，犬猫均有溶血风险争议，一票否决",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING085",
+      "name": "亚硝酸钠",
+      "name_en": "Sodium Nitrite",
+      "aliases": [
+        "亚硝酸盐"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "banned",
+      "score_impact": -3,
+      "description": "防腐/发色剂。",
+      "advantage": "抑菌、护色",
+      "disadvantage": "亚硝胺致癌风险，宠物食品不推荐，一票否决",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING097",
+      "name": "果寡糖",
+      "name_en": "Fructo-oligosaccharide (FOS)",
+      "aliases": [
+        "FOS",
+        "低聚果糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "益生元。",
+      "advantage": "促进有益菌增殖，调节肠道菌群",
+      "disadvantage": "过量可能引起软便",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING098",
+      "name": "甘露寡糖",
+      "name_en": "Mannan-oligosaccharide (MOS)",
+      "aliases": [
+        "MOS",
+        "甘露低聚糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "益生元。",
+      "advantage": "调节肠道菌群，帮助肠道健康",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING102",
+      "name": "绿唇贻贝",
+      "name_en": "Green-Lipped Mussel",
+      "aliases": [
+        "青口贝",
+        "绿青口"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "新西兰青口贝，天然关节保健成分。",
+      "advantage": "天然含Omega-3与关节营养，支持关节健康",
+      "disadvantage": "贝类过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING103",
+      "name": "柠檬酸",
+      "name_en": "Citric Acid",
+      "aliases": [
+        "citric acid"
+      ],
+      "category": "preservative",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "天然防腐/抗氧化辅助剂。",
+      "advantage": "天然防腐体系，安全性高",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING110",
+      "name": "鲜兔肉",
+      "name_en": "Fresh Rabbit",
+      "aliases": [
+        "兔肉",
+        "冻兔肉",
+        "rabbit"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的兔肌肉（原字典名称待确认）。",
+      "advantage": "优质动物蛋白来源，氨基酸谱完整",
+      "disadvantage": "含水量高",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING111",
+      "name": "鲜鹿肉",
+      "name_en": "Fresh Venison",
+      "aliases": [
+        "鹿肉",
+        "冻鹿肉",
+        "venison"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的鹿肌肉（原字典名称待确认）。",
+      "advantage": "低致敏优质蛋白，氨基酸谱完整",
+      "disadvantage": "含水量高，成本较高",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING112",
+      "name": "鲜火鸡肉",
+      "name_en": "Fresh Turkey",
+      "aliases": [
+        "火鸡肉",
+        "冻火鸡",
+        "turkey"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的火鸡肌肉（原字典名称待确认）。",
+      "advantage": "优质低脂动物蛋白来源",
+      "disadvantage": "含水量高",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING114",
+      "name": "鲜鳕鱼",
+      "name_en": "Fresh Cod",
+      "aliases": [
+        "鳕鱼",
+        "冻鳕鱼",
+        "cod"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "未冷冻保鲜的鳕鱼（原字典名称待确认）。",
+      "advantage": "优质白鱼蛋白，低致敏",
+      "disadvantage": "含水量高；鱼类过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING115",
+      "name": "燕麦",
+      "name_en": "Oats",
+      "aliases": [
+        "燕麦片",
+        "oats"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "整粒或压片的燕麦。",
+      "advantage": "升糖较平缓，膳食纤维丰富",
+      "disadvantage": "对谷物敏感的犬猫需留意",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING116",
+      "name": "甘薯",
+      "name_en": "Sweet Potato",
+      "aliases": [
+        "红薯",
+        "地瓜",
+        "sweet potato",
+        "甘薯粉",
+        "红薯粉",
+        "地瓜粉"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "整块或全粉的甘薯。",
+      "advantage": "优质碳水来源，含膳食纤维与β-胡萝卜素",
+      "disadvantage": "占比过高会影响蛋白比例",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING117",
+      "name": "红薯干",
+      "name_en": "Dried Sweet Potato",
+      "aliases": [
+        "红薯粒",
+        "甘薯干"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "干燥处理的红薯。",
+      "advantage": "优质碳水来源，适口性好",
+      "disadvantage": "含糖量较高，占比过高需留意",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING118",
+      "name": "大豆",
+      "name_en": "Soybean",
+      "aliases": [
+        "黄豆",
+        "大豆粒",
+        "soybean"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "整粒或粉碎的大豆。",
+      "advantage": "价格低",
+      "disadvantage": "常见过敏原与填充物，前3位出现需扣分",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING120",
+      "name": "动物脂肪",
+      "name_en": "Animal Fat",
+      "aliases": [
+        "动物油脂",
+        "混合脂肪"
+      ],
+      "category": "fat_oil",
+      "risk_level": "warning",
+      "score_impact": -1,
+      "description": "未标明具体来源的动物脂肪。",
+      "advantage": "价格低",
+      "disadvantage": "来源不明、透明度差，品质波动大",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING130",
+      "name": "左旋肉碱",
+      "name_en": "L-Carnitine",
+      "aliases": [
+        "肉碱",
+        "L-carnitine"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "氨基酸衍生物。",
+      "advantage": "支持脂肪代谢与心脏健康",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING131",
+      "name": "嗜酸乳杆菌",
+      "name_en": "Lactobacillus acidophilus",
+      "aliases": [
+        "乳酸菌"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "益生菌。",
+      "advantage": "帮助维持肠道菌群平衡",
+      "disadvantage": "需关注活菌数量与储运条件",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING132",
+      "name": "枯草芽孢杆菌",
+      "name_en": "Bacillus subtilis",
+      "aliases": [
+        "芽孢杆菌",
+        "活性益生菌",
+        "益生菌"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "益生菌（耐热芽孢型）。",
+      "advantage": "耐热耐储，帮助维持肠道菌群平衡",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING133",
+      "name": "二甲基砜",
+      "name_en": "Methylsulfonylmethane (MSM)",
+      "aliases": [
+        "MSM"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "含硫有机化合物，关节保健成分（原字典名称待确认）。",
+      "advantage": "支持关节健康",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "ID 名称系重建推测，请与原字典核对"
+    },
+    {
+      "id": "ING136",
+      "name": "蔗糖",
+      "name_en": "Sucrose",
+      "aliases": [
+        "白砂糖",
+        "糖"
+      ],
+      "category": "other",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "食用糖。",
+      "advantage": "无",
+      "disadvantage": "零营养纯热量，增加肥胖与牙菌斑风险",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING138",
+      "name": "宠物口味增强剂",
+      "name_en": "Pet Flavor Enhancer",
+      "aliases": [
+        "口味增强剂",
+        "风味增强剂"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "用于提升适口性的风味添加物。",
+      "advantage": "适口性好",
+      "disadvantage": "模糊诱食剂，来源与工艺透明度不足",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING142",
+      "name": "肉骨粉（未标动物来源）",
+      "name_en": "Unspecified Meat and Bone Meal",
+      "aliases": [],
+      "category": "protein_animal",
+      "risk_level": "warning",
+      "score_impact": -1,
+      "description": "未标明动物来源的肉骨粉。",
+      "advantage": "价格低廉",
+      "disadvantage": "来源不明、透明度差，品质波动大",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING147",
+      "name": "鱼肉粉",
+      "name_en": "Fish Meal",
+      "aliases": [
+        "鱼粉",
+        "fish meal"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "鱼肉经脱水研磨的浓缩蛋白。",
+      "advantage": "蛋白浓度高，天然含Omega-3",
+      "disadvantage": "鱼类过敏的犬猫需避开",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING148",
+      "name": "鲜鸡肝",
+      "name_en": "Fresh Chicken Liver",
+      "aliases": [
+        "鸡肝",
+        "chicken liver",
+        "冻鸡肝",
+        "冰鲜鸡肝"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "鸡肝脏，器官肉。",
+      "advantage": "天然VA+牛磺酸来源，营养密度高",
+      "disadvantage": "维生素A含量高，过量需谨慎",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING149",
+      "name": "鲜鸡心",
+      "name_en": "Fresh Chicken Heart",
+      "aliases": [
+        "鸡心",
+        "chicken heart",
+        "冰鲜鸡心"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "鸡心脏，器官肉。",
+      "advantage": "天然牛磺酸来源，优质蛋白",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING150",
+      "name": "禽肉骨粉（未标来源）",
+      "name_en": "Unspecified Poultry Bone Meal",
+      "aliases": [
+        "禽骨粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "warning",
+      "score_impact": -1,
+      "description": "未标明动物来源的禽类肉骨粉。",
+      "advantage": "价格低廉",
+      "disadvantage": "来源不明、透明度差，品质波动大",
+      "standard_limits": "待补全",
+      "reconstructed": true
+    },
+    {
+      "id": "ING151",
+      "name": "螺旋藻粉",
+      "name_en": "Spirulina",
+      "aliases": [
+        "螺旋藻"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "微藻干燥粉末，功能性成分。",
+      "advantage": "富含藻蓝蛋白/β-胡萝卜素/维生素，增强免疫，改善皮肤毛发，调节肠道菌群",
+      "disadvantage": "碘含量较高，甲状腺功能亢进猫不适合；可能使尿液碱化，泌尿问题猫需谨慎",
+      "standard_limits": "待补全",
+      "allergen_potential": "low",
+      "suitable_species": [
+        "犬",
+        "猫"
+      ],
+      "learned": true,
+      "reconstructed": true
+    },
+    {
+      "id": "ING152",
+      "name": "车前子壳",
+      "name_en": "Psyllium Husk",
+      "aliases": [
+        "车前子壳粉",
+        "洋车前子壳"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 2,
+      "description": "车前子种皮，水溶性膳食纤维。",
+      "advantage": "富含膳食纤维，促进肠道蠕动缓解便秘；包裹毛发随便便排出（化毛），降低毛球病风险",
+      "disadvantage": "过量可能影响其他营养吸收；肠胃敏感猫需观察反应",
+      "standard_limits": "待补全",
+      "allergen_potential": "low",
+      "suitable_species": [
+        "犬",
+        "猫"
+      ],
+      "learned": true,
+      "reconstructed": true
+    },
+    {
+      "id": "ING153",
+      "name": "鲜鸵鸟肉",
+      "name_en": "Ostrich Meat",
+      "aliases": [
+        "鸵鸟肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "score_impact": 3,
+      "description": "鸵鸟肌肉，新型蛋白源。",
+      "advantage": "低脂低胆固醇高蛋白，富含铁锌，低致敏（适合过敏犬猫），易消化",
+      "disadvantage": "新型蛋白源，供应链成本较高；单独长期喂需搭配内脏骨骼平衡营养",
+      "standard_limits": "待补全",
+      "allergen_potential": "low",
+      "suitable_species": [
+        "犬",
+        "猫"
+      ],
+      "learned": true,
+      "reconstructed": true
+    },
+    {
+      "id": "ING154",
+      "name": "马铃薯全粉",
+      "name_en": "Whole Potato Flour",
+      "aliases": [
+        "马铃薯",
+        "土豆粉",
+        "土豆",
+        "马铃薯粉"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "score_impact": -1,
+      "description": "马铃薯干燥磨粉（原字典编号待确认）。",
+      "advantage": "无麸质碳水，适口性好",
+      "disadvantage": "升糖指数高，长期大量使用不利体重和血糖管理",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING155",
+      "name": "甜菜粕",
+      "name_en": "Beet Pulp",
+      "aliases": [
+        "甜菜渣",
+        "beet pulp",
+        "甜菜浆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "甜菜制糖后的纤维副产物（原字典编号待确认）。",
+      "advantage": "可发酵纤维，支持肠道健康",
+      "disadvantage": "本质为纤维填充物，营养密度低",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING156",
+      "name": "牛油",
+      "name_en": "Beef Fat",
+      "aliases": [
+        "牛脂",
+        "beef tallow"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "牛脂肪（原字典编号待确认）。",
+      "advantage": "来源明确的脂肪",
+      "disadvantage": "饱和脂肪酸比例较高",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING157",
+      "name": "黄原胶",
+      "name_en": "Xanthan Gum",
+      "aliases": [
+        "黄原胶粉"
+      ],
+      "category": "additive_thickener",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "微生物发酵增稠剂（原字典编号待确认）。",
+      "advantage": "增稠稳定，安全性高",
+      "disadvantage": "无营养价值，属非必要添加",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING158",
+      "name": "瓜尔胶",
+      "name_en": "Guar Gum",
+      "aliases": [
+        "瓜尔豆胶"
+      ],
+      "category": "additive_thickener",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "豆科植物提取增稠剂（原字典编号待确认）。",
+      "advantage": "增稠稳定，安全性高",
+      "disadvantage": "过量可能引起软便",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING159",
+      "name": "碳酸钙",
+      "name_en": "Calcium Carbonate",
+      "aliases": [
+        "钙粉"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "矿物质补充剂（原字典编号待确认）。",
+      "advantage": "常规钙质补充",
+      "disadvantage": "过量影响磷钙平衡",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING160",
+      "name": "维生素A",
+      "name_en": "Vitamin A",
+      "aliases": [
+        "视黄醇",
+        "VA"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "脂溶性维生素（原字典编号待确认）。",
+      "advantage": "支持视力、皮肤与免疫",
+      "disadvantage": "过量有蓄积毒性",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING161",
+      "name": "维生素D3",
+      "name_en": "Vitamin D3",
+      "aliases": [
+        "VD3",
+        "胆钙化醇"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "score_impact": 0,
+      "description": "脂溶性维生素（原字典编号待确认）。",
+      "advantage": "支持钙磷代谢与骨骼健康",
+      "disadvantage": "过量有蓄积毒性",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING162",
+      "name": "丝兰提取物",
+      "name_en": "Yucca Extract",
+      "aliases": [
+        "丝兰",
+        "丝兰粉",
+        "丝兰萃取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "score_impact": 1,
+      "description": "丝兰植物提取物（原字典编号待确认）。",
+      "advantage": "帮助减少粪便异味",
+      "disadvantage": "无",
+      "standard_limits": "待补全",
+      "reconstructed": true,
+      "note": "编号系重建追加，请与原字典核对"
+    },
+    {
+      "id": "ING163",
+      "name": "冻干生骨肉",
+      "name_en": "Freeze-dried Raw Meat",
+      "aliases": [
+        "冻干生骨肉粒",
+        "冻干肉",
+        "冻干鸡肉",
+        "冻干牛肉",
+        "BARF生骨肉冻干",
+        "生骨肉冻干",
+        "BARF冻干",
+        "生骨肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "低温冻干工艺的生肉块/粒，营养保留完整。",
+      "advantage": "接近生鲜营养，适口性极佳，无高温加工损耗",
+      "disadvantage": "成本高；冻干工艺无法完全杀灭致病菌，品控依赖厂商",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING164",
+      "name": "鸡水解粉",
+      "name_en": "Hydrolyzed Chicken Protein",
+      "aliases": [
+        "鸡肉水解物",
+        "水解鸡肉粉",
+        "水解鸡肝粉"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "description": "鸡肉经酶解的小分子蛋白，主要用作天然诱食剂。",
+      "advantage": "来源明确的水解物，比模糊标注的「动物水解物」透明；低敏配方也可利用其小分子特性",
+      "disadvantage": "本质是诱食剂，靠风味提升进食量，营养价值有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING165",
+      "name": "黑米",
+      "name_en": "Black Rice",
+      "aliases": [
+        "黑糙米",
+        "紫米"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "带麸皮的黑色糙米，低升糖谷物。",
+      "advantage": "升糖指数低于白米/玉米，含花青素与膳食纤维",
+      "disadvantage": "仍属谷物碳水，占比过高会稀释动物蛋白",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING166",
+      "name": "鱼油",
+      "name_en": "Fish Oil",
+      "aliases": [
+        "深海鱼油",
+        "鳀鱼油",
+        "沙丁鱼油",
+        "Epax鱼油"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "description": "鱼类提取的油脂，富含 EPA/DHA。",
+      "advantage": "Omega-3（EPA/DHA）直接来源，美毛、抗炎、支持心脑发育",
+      "disadvantage": "易氧化酸败，需配合天然抗氧化体系保存",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING167",
+      "name": "蛋黄粉",
+      "name_en": "Egg Yolk Powder",
+      "aliases": [
+        "蛋黄",
+        "鸡蛋黄粉",
+        "全蛋粉",
+        "冻干蛋黄"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "蛋黄干燥制粉，优质蛋白与卵磷脂来源。",
+      "advantage": "生物价最高的蛋白之一，卵磷脂护肤美毛，天然胆碱来源",
+      "disadvantage": "禽蛋过敏个体需留意",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING168",
+      "name": "豌豆",
+      "name_en": "Peas",
+      "aliases": [
+        "青豌豆",
+        "整粒豌豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "description": "整粒豌豆，无谷粮常用碳水兼植物蛋白来源。",
+      "advantage": "无谷配方中优于玉米/小麦，膳食纤维与植物蛋白兼具",
+      "disadvantage": "FDA 曾调查豆类占比过高与犬扩张型心肌病（DCM）的关联，大量排位靠前需谨慎",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING169",
+      "name": "木薯粉",
+      "name_en": "Tapioca",
+      "aliases": [
+        "木薯淀粉",
+        "木薯"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "description": "木薯块根提取的淀粉，无谷粮常用粘合碳水。",
+      "advantage": "无谷、低敏，膨化粮成型必需品",
+      "disadvantage": "几乎纯淀粉，营养密度低，升糖快",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING170",
+      "name": "南瓜",
+      "name_en": "Pumpkin",
+      "aliases": [
+        "南瓜粉",
+        "南瓜干"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "南瓜果肉，温和的膳食纤维来源。",
+      "advantage": "可溶性纤维调节肠胃（便秘/软便双向调节），β-胡萝卜素丰富",
+      "disadvantage": "占比过高会稀释主营养",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING171",
+      "name": "蓝莓",
+      "name_en": "Blueberry",
+      "aliases": [
+        "蓝莓干",
+        "蓝莓粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "富含花青素的浆果。",
+      "advantage": "天然抗氧化剂，支持泌尿与认知健康",
+      "disadvantage": "实际添加量通常很小，更多是营销亮点",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING172",
+      "name": "鹰嘴豆",
+      "name_en": "Chickpea",
+      "aliases": [
+        "鹰嘴豆粉",
+        "鸡豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "高蛋白豆类，无谷粮碳水来源。",
+      "advantage": "蛋白与纤维含量高于普通谷物，升糖较慢",
+      "disadvantage": "与豌豆同属豆类，DCM 争议同样适用，占比不宜过高",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING173",
+      "name": "胡萝卜",
+      "name_en": "Carrot",
+      "aliases": [
+        "胡萝卜干",
+        "胡萝卜粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "常见蔬菜成分，β-胡萝卜素来源。",
+      "advantage": "β-胡萝卜素（VA 前体）与膳食纤维，低热量",
+      "disadvantage": "占比过高意义不大",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING174",
+      "name": "姜黄",
+      "name_en": "Turmeric",
+      "aliases": [
+        "姜黄粉",
+        "姜黄素"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "姜黄根茎粉，含姜黄素。",
+      "advantage": "姜黄素具抗炎潜力，常用于关节保健配方",
+      "disadvantage": "生物利用率低，需配合油脂/胡椒素才易吸收",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING175",
+      "name": "鲜带骨鸡腿肉",
+      "name_en": "Fresh Chicken Thigh with Bone",
+      "aliases": [
+        "带骨鸡腿肉",
+        "带骨鸡肉",
+        "鲜带骨鸡肉",
+        "带骨鸡腿"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "带骨鲜鸡腿肉，生骨肉配方常用。",
+      "advantage": "鲜肉+天然骨源钙磷，生骨肉/BARF 配方核心原料",
+      "disadvantage": "骨骼占比高时灰分偏高，需关注钙磷平衡",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING176",
+      "name": "紫薯",
+      "name_en": "Purple Sweet Potato",
+      "aliases": [
+        "紫薯块",
+        "紫薯粉",
+        "紫甘薯",
+        "紫薯干"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "紫色甘薯，低升糖碳水兼花青素来源。",
+      "advantage": "升糖低于玉米/小麦，含花青素与膳食纤维",
+      "disadvantage": "仍属碳水，占比过高稀释动物蛋白",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING177",
+      "name": "裂壶藻油",
+      "name_en": "Schizochytrium Oil",
+      "aliases": [
+        "藻油",
+        "DHA藻油",
+        "裂殖壶藻油",
+        "裂壶藻"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "description": "裂壶藻发酵提取的油脂，DHA 直接来源。",
+      "advantage": "植物性 DHA（Omega-3），支持幼宠脑眼发育，无鱼油腥味",
+      "disadvantage": "成本高；易氧化需配合抗氧化体系",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING178",
+      "name": "蔓越莓",
+      "name_en": "Cranberry",
+      "aliases": [
+        "蔓越莓干",
+        "蔓越橘",
+        "莫越莓",
+        "越橘",
+        "蔓越莓粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "富含原花青素的浆果。",
+      "advantage": "原花青素抑制细菌黏附尿道，支持泌尿健康（对猫尤其有意义）",
+      "disadvantage": "实际添加量通常较小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING179",
+      "name": "沙棘",
+      "name_en": "Sea Buckthorn",
+      "aliases": [
+        "沙棘果",
+        "沙棘粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "沙棘果实，维生素 C 与类胡萝卜素丰富。",
+      "advantage": "天然维生素/抗氧化来源",
+      "disadvantage": "酸度高，过量可能刺激肠胃",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING180",
+      "name": "纤维素",
+      "name_en": "Cellulose",
+      "aliases": [
+        "膳食纤维",
+        "纤维素粉",
+        "粉末纤维素",
+        "蔬菜纤维"
+      ],
+      "category": "other",
+      "risk_level": "caution",
+      "description": "不溶性纤维填充物。",
+      "advantage": "增加饱腹感、促进肠道蠕动，控重配方有用",
+      "disadvantage": "无营养价值，占比过高是廉价填充信号",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING181",
+      "name": "山药",
+      "name_en": "Chinese Yam",
+      "aliases": [
+        "山药粉",
+        "淮山"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "药食同源薯蓣，传统健脾食材。",
+      "advantage": "黏蛋白与淀粉酶，温和护肠胃",
+      "disadvantage": "功效剂量缺乏宠物临床验证",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING182",
+      "name": "白术",
+      "name_en": "Atractylodes",
+      "aliases": [
+        "白术粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "传统草本，宠物粮中作肠胃调理添加。",
+      "advantage": "传统健脾草本，功能性配方亮点",
+      "disadvantage": "宠物剂量与长期安全性研究有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING183",
+      "name": "黄芪",
+      "name_en": "Astragalus",
+      "aliases": [
+        "黄芪粉",
+        "黄芪多糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "传统补气草本，含黄芪多糖。",
+      "advantage": "黄芪多糖有一定免疫调节研究支持",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING184",
+      "name": "茯苓",
+      "name_en": "Poria",
+      "aliases": [
+        "茯苓粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "传统药食同源菌核。",
+      "advantage": "温和，传统利湿健脾",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING185",
+      "name": "马齿苋",
+      "name_en": "Purslane",
+      "aliases": [
+        "马齿苋粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "野菜类草本，含 Omega-3 与黏多糖。",
+      "advantage": "天然植物性 Omega-3 与抗炎成分",
+      "disadvantage": "草酸含量偏高，泌尿敏感个体需留意",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING186",
+      "name": "乌梅",
+      "name_en": "Dark Plum",
+      "aliases": [
+        "乌梅粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "梅果实熏制品，传统收敛食材。",
+      "advantage": "含有机酸，传统用于肠道调理",
+      "disadvantage": "酸度高，用量应极小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING187",
+      "name": "豆粕",
+      "name_en": "Soybean Meal",
+      "aliases": [
+        "大豆粕",
+        "豆饼"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "大豆榨油后的粕类副产品，廉价植物蛋白。",
+      "advantage": "蛋白含量高，价格低廉",
+      "disadvantage": "植物蛋白吸收率低，常作填充物拉高标称蛋白；豆类占比高与 DCM 争议相关",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING188",
+      "name": "牛肉骨粉",
+      "name_en": "Beef Bone Meal",
+      "aliases": [
+        "牛骨粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "caution",
+      "description": "牛骨及组织加工粉，来源明确（牛）。",
+      "advantage": "来源标注明确的骨源蛋白",
+      "disadvantage": "骨骼占比不透明时灰分偏高，钙磷比例需关注",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING189",
+      "name": "红豆",
+      "name_en": "Red Bean",
+      "aliases": [
+        "赤小豆",
+        "红小豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "豆类碳水，无谷粮常用。",
+      "advantage": "植物蛋白与纤维兼具，升糖低于谷物",
+      "disadvantage": "豆类占比过高与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING190",
+      "name": "啤酒酵母粉",
+      "name_en": "Brewer's Yeast",
+      "aliases": [
+        "啤酒酵母",
+        "酵母粉",
+        "酵母",
+        "酵母及酵母提取物",
+        "酿酒酵母提取物",
+        "酿酒酵母(布拉迪)",
+        "布拉迪酵母"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "啤酒酿造副产酵母，天然 B 族维生素来源。",
+      "advantage": "富含 B 族维生素与蛋白，适口性佳",
+      "disadvantage": "个别犬猫对其过敏；含嘌呤",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING191",
+      "name": "西蓝花粉",
+      "name_en": "Broccoli Powder",
+      "aliases": [
+        "西兰花粉",
+        "西蓝花",
+        "新鲜西兰花"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "西兰花干燥制粉，蔬菜营养来源。",
+      "advantage": "维生素与膳食纤维，天然抗氧化",
+      "disadvantage": "添加量通常较小，象征性成分",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING192",
+      "name": "甘蓝粉",
+      "name_en": "Kale Powder",
+      "aliases": [
+        "羽衣甘蓝粉",
+        "甘蓝"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "甘蓝/羽衣甘蓝干燥制粉。",
+      "advantage": "维生素 K/C 与叶绿素，superfood 卖点",
+      "disadvantage": "实际添加量小，营销意义大于营养意义",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING193",
+      "name": "草莓粉",
+      "name_en": "Strawberry Powder",
+      "aliases": [
+        "草莓干"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "草莓干燥制粉，风味与维生素来源。",
+      "advantage": "天然风味改善适口性",
+      "disadvantage": "添加量小，象征性成分",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING194",
+      "name": "山楂粉",
+      "name_en": "Hawthorn Powder",
+      "aliases": [
+        "山楂"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "山楂干燥制粉，传统消食食材。",
+      "advantage": "有机酸助消化，传统开胃",
+      "disadvantage": "酸度高，用量应小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING195",
+      "name": "苹果粉",
+      "name_en": "Apple Powder",
+      "aliases": [
+        "苹果干",
+        "新鲜苹果"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "苹果干燥制粉，果胶与风味来源。",
+      "advantage": "果胶纤维温和护肠，天然甜味",
+      "disadvantage": "含糖，添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING196",
+      "name": "乳钙",
+      "name_en": "Milk Calcium",
+      "aliases": [
+        "乳矿物盐",
+        "牛奶钙"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "乳制品提取的钙补充剂。",
+      "advantage": "高吸收率钙源，配比磷使用",
+      "disadvantage": "需与磷/VD 平衡，过量有结石风险",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING197",
+      "name": "奶酪粉",
+      "name_en": "Cheese Powder",
+      "aliases": [
+        "芝士粉",
+        "奶酪"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "奶酪干燥制粉，风味与蛋白来源。",
+      "advantage": "乳蛋白与风味，适口性佳",
+      "disadvantage": "乳制品过敏个体需留意；含盐/脂肪",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING198",
+      "name": "鸡肉肉松",
+      "name_en": "Chicken Floss",
+      "aliases": [
+        "鸡肉松"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肉脱水打松的零食状成分。",
+      "advantage": "纯肉蛋白来源，适口性好",
+      "disadvantage": "加工形态水分低，需关注盐/糖添加",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING199",
+      "name": "鸡肉鳕鱼粒",
+      "name_en": "Chicken & Cod Bites",
+      "aliases": [
+        "鸡肉鳕鱼"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肉与鳕鱼混合的冻干/脱水粒。",
+      "advantage": "双源动物蛋白（禽+鱼）",
+      "disadvantage": "混合成分，比例不透明",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING200",
+      "name": "雪梨",
+      "name_en": "Asian Pear",
+      "aliases": [
+        "阳梨",
+        "阳梨干",
+        "梨",
+        "鸭梨"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "梨果肉，润肺生津。",
+      "advantage": "水分高，天然润燥",
+      "disadvantage": "糖分偏高，过量影响血糖",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING201",
+      "name": "苜蓿",
+      "name_en": "Alfalfa",
+      "aliases": [
+        "苜蓿草",
+        "苜蓿草颗粒",
+        "紫花苜蓿"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "苜蓿干草草本，纤维来源。",
+      "advantage": "天然纤维与维生素 K",
+      "disadvantage": "豆科植物，与 DCM 争议相关（豆类总量）",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING202",
+      "name": "金银花",
+      "name_en": "Honeysuckle",
+      "aliases": [
+        "金银花提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "金银花干燥，传统清热草本。",
+      "advantage": "传统清热，草本功能性",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING203",
+      "name": "番茄",
+      "name_en": "Tomato",
+      "aliases": [
+        "西红柿",
+        "番茄粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "番茄果肉，茄红素来源。",
+      "advantage": "茄红素与维生素 C，天然抗氧化",
+      "disadvantage": "酸性，过量可能刺激肠胃",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING204",
+      "name": "菊花",
+      "name_en": "Chrysanthemum",
+      "aliases": [
+        "菊花粉",
+        "杭菊"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "菊花干燥，清热草本。",
+      "advantage": "传统清热明目",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING205",
+      "name": "万寿菊",
+      "name_en": "Marigold",
+      "aliases": [
+        "万寿菊粉",
+        "万寿菊提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "万寿菊干燥，含叶黄素。",
+      "advantage": "叶黄素来源，眼健康（猫尤其有意义）",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING206",
+      "name": "桑葚",
+      "name_en": "Mulberry",
+      "aliases": [
+        "桑葚干",
+        "桑果"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "桑树果实干燥。",
+      "advantage": "花青素与膳食纤维",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING207",
+      "name": "芋头",
+      "name_en": "Taro",
+      "aliases": [
+        "芋头粉",
+        "香芋"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "芋头块茎，无谷粮常用碳水。",
+      "advantage": "低脂碳水，升糖适中",
+      "disadvantage": "含草酸钙，过量可能结石",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING208",
+      "name": "鲜鹅肉",
+      "name_en": "Fresh Goose Meat",
+      "aliases": [
+        "鲜鹅",
+        "鹅肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鲜鹅肉，禽类蛋白。",
+      "advantage": "鲜禽蛋白，高营养密度",
+      "disadvantage": "脂肪含量较高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING209",
+      "name": "鲜乌鸡",
+      "name_en": "Fresh Silkie Chicken",
+      "aliases": [
+        "乌鸡肉",
+        "乌鸡"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "乌鸡鲜肉，高蛋白低脂。",
+      "advantage": "低脂鲜禽蛋白，黑毛含黑色素",
+      "disadvantage": "稀有原料，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING210",
+      "name": "冻鹌鹑",
+      "name_en": "Frozen Quail",
+      "aliases": [
+        "鹌鹑",
+        "鹌鹑肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鹌鹑肉禽类蛋白。",
+      "advantage": "低脂高蛋白稀有禽类，适口性佳",
+      "disadvantage": "稀有，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING211",
+      "name": "谷朊粉",
+      "name_en": "Wheat Gluten",
+      "aliases": [
+        "面筋粉",
+        "小麦面筋"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "小麦蛋白提取物，纯植物蛋白。",
+      "advantage": "高蛋白拉高标称值",
+      "disadvantage": "廉价植物蛋白填充；豆类+谷物叠加与 DCM 争议相关",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING212",
+      "name": "喷雾干燥血浆蛋白粉",
+      "name_en": "Spray-Dried Plasma Protein",
+      "aliases": [
+        "血浆蛋白粉",
+        "喷雾干燥鸭血浆蛋白粉",
+        "喷雾干燥鸡血浆蛋白粉",
+        "动物血浆蛋白"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "动物血液分离喷雾干燥的血浆蛋白。",
+      "advantage": "高吸收率动物蛋白，含免疫球蛋白",
+      "disadvantage": "来源动物不明确时透明度降低",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING213",
+      "name": "卵磷脂",
+      "name_en": "Lecithin",
+      "aliases": [
+        "大豆卵磷脂",
+        "蛋黄卵磷脂",
+        "磷脂"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "磷脂类乳化剂/健毛添加剂。",
+      "advantage": "支持脑/神经系统与皮肤健康",
+      "disadvantage": "罕见过敏源",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING214",
+      "name": "L-肉碱",
+      "name_en": "L-Carnitine",
+      "aliases": [
+        "左旋肉碱",
+        "肉碱"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "氨基酸衍生物，促进脂肪代谢。",
+      "advantage": "支持心肌功能与体重管理",
+      "disadvantage": "健康犬不需额外补充",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING215",
+      "name": "葡萄糖胺盐酸盐",
+      "name_en": "Glucosamine HCl",
+      "aliases": [
+        "葡萄糖胺",
+        "氨糖",
+        "盐酸氨基葡萄糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "氨基糖，关节软骨营养。",
+      "advantage": "关节保健主流成分，配合软骨素效果更佳",
+      "disadvantage": "来源（甲壳类）过敏需留意",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING216",
+      "name": "迷迭香",
+      "name_en": "Rosemary",
+      "aliases": [
+        "迷迭香提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "迷迭香草本，天然抗氧化剂。",
+      "advantage": "天然防腐/抗氧化替代 BHA/BHT",
+      "disadvantage": "宠物用量需控制",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING217",
+      "name": "甘草",
+      "name_en": "Licorice",
+      "aliases": [
+        "甘草粉",
+        "甘草提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "甘草根干燥，传统草本。",
+      "advantage": "传统护胃润喉",
+      "disadvantage": "含甘草酸，长期大量可能影响电解质",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING218",
+      "name": "全干蛋粉",
+      "name_en": "Dried Whole Egg",
+      "aliases": [
+        "全蛋粉",
+        "蛋粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "全蛋干燥，蛋黄+蛋白全营养。",
+      "advantage": "高吸收率蛋白与卵磷脂",
+      "disadvantage": "罕见蛋类过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING219",
+      "name": "小麦粉",
+      "name_en": "Wheat Flour",
+      "aliases": [
+        "全小麦粉",
+        "小麦面粉"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "description": "小麦研磨粉，碳水来源。",
+      "advantage": "碳水与植物蛋白拉高标称值",
+      "disadvantage": "含麸质，敏感个体不耐受",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING220",
+      "name": "冻干鸡肉",
+      "name_en": "Freeze-Dried Chicken",
+      "aliases": [
+        "冻干鸡肉碎",
+        "冻干鸭肉",
+        "冻干鸭胸肉",
+        "BARF冻干",
+        "冻干鸭",
+        "冻鸭胸肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "冷冻干燥的鸡肉/鸭肉，保鲜营养与风味。",
+      "advantage": "低温锁鲜，高蛋白，高吸收",
+      "disadvantage": "稀有原料，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING221",
+      "name": "冻干鸡肝",
+      "name_en": "Freeze-Dried Chicken Liver",
+      "aliases": [
+        "冻干鸭肝",
+        "冻鸡心",
+        "冻鸭肝"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "冻干鸡/鸭肝，高营养密度。",
+      "advantage": "天然维生素 A、铁、牛磺酸",
+      "disadvantage": "维 A 含量高，过量需控制",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING222",
+      "name": "冻干南极磷虾",
+      "name_en": "Freeze-Dried Antarctic Krill",
+      "aliases": [
+        "南极磷虾粉",
+        "冻干磷虾"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "南极磷虾冷冻干燥，高 Omega-3。",
+      "advantage": "天然虾青素+Omega-3，适口性极佳",
+      "disadvantage": "甲壳类过敏个体不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING223",
+      "name": "大豆油",
+      "name_en": "Soybean Oil",
+      "aliases": [
+        "豆油",
+        "大豆植物油"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "description": "大豆提取食用油，脂肪来源。",
+      "advantage": "脂肪与必需脂肪酸",
+      "disadvantage": "豆类原料，与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING224",
+      "name": "鸡肝粉",
+      "name_en": "Chicken Liver Powder",
+      "aliases": [
+        "肝脏粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肝干燥制粉，高营养。",
+      "advantage": "天然维生素 A、铁、牛磺酸",
+      "disadvantage": "维 A 含量高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING225",
+      "name": "火鸡肉粉",
+      "name_en": "Turkey Meal",
+      "aliases": [
+        "火鸡肉",
+        "火鸡",
+        "火鸡粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "火鸡肉粉，低敏禽肉蛋白。",
+      "advantage": "禽类低敏蛋白，鸡肉过敏替代",
+      "disadvantage": "稀有原料",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING226",
+      "name": "金枪鱼",
+      "name_en": "Tuna",
+      "aliases": [
+        "吞拿鱼",
+        "金枪鱼粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "金枪鱼鱼/鱼粉，海洋蛋白。",
+      "advantage": "高蛋白海洋鱼，适口性佳",
+      "disadvantage": "汞残留风险（大型鱼）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING227",
+      "name": "植物分离蛋白",
+      "name_en": "Plant Protein Isolate",
+      "aliases": [
+        "植物蛋白粉",
+        "L.I.P.高易消化蛋白",
+        "高易消化蛋白"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "植物源高纯度蛋白提取物（豆/豌豆/小麦等）。",
+      "advantage": "高蛋白含量，部分厂家专利工艺",
+      "disadvantage": "植物蛋白吸收率低于动物蛋白；豆类与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING228",
+      "name": "植物乳杆菌",
+      "name_en": "Lactobacillus Plantarum",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "植物乳杆菌，肠道益生菌。",
+      "advantage": "肠道菌群调节，免疫支持",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING229",
+      "name": "凝结芽孢杆菌",
+      "name_en": "Bacillus Coagulans",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "凝结芽孢杆菌，肠道益生菌。",
+      "advantage": "耐高温益生菌，肠道调节",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING230",
+      "name": "地衣芽孢杆菌",
+      "name_en": "Bacillus Licheniformis",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "地衣芽孢杆菌，益生菌。",
+      "advantage": "肠道调节，与其他益生菌协同",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING231",
+      "name": "罗伊氏乳杆菌",
+      "name_en": "Lactobacillus Reuteri",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "罗伊氏乳杆菌，专利益生菌。",
+      "advantage": "口腔与肠道菌群调节",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING232",
+      "name": "乳酸肠球菌",
+      "name_en": "Enterococcus Lactis",
+      "aliases": [
+        "干乳酸肠球菌发酵产品"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "乳酸肠球菌发酵产品，益生菌。",
+      "advantage": "发酵工艺菌，肠道调节",
+      "disadvantage": "肠球菌类偶有争议（极少）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING233",
+      "name": "屎肠球菌",
+      "name_en": "Enterococcus Faecium",
+      "aliases": [
+        "干屎肠球菌发酵产品"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "屎肠球菌发酵产品，益生菌。",
+      "advantage": "宠物粮经典益生菌，肠道调节",
+      "disadvantage": "肠球菌类偶有争议（极少）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING234",
+      "name": "黑曲霉",
+      "name_en": "Aspergillus Niger",
+      "aliases": [
+        "干黑曲霉发酵产品",
+        "黑曲霉发酵物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "黑曲霉发酵产物，含酶类。",
+      "advantage": "天然酶类（蛋白酶/植酸酶），助消化",
+      "disadvantage": "罕见过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING235",
+      "name": "米麴霉",
+      "name_en": "Aspergillus Oryzae",
+      "aliases": [
+        "干米麴菌发酵产品",
+        "米曲霉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "米麴霉发酵产物，含酶类。",
+      "advantage": "天然酶类，助消化",
+      "disadvantage": "罕见过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING236",
+      "name": "车前子",
+      "name_en": "Psyllium",
+      "aliases": [
+        "洋车前子壳",
+        "洋车前子壳及籽",
+        "车前子壳"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "车前子壳纤维，传统止泻/通便。",
+      "advantage": "天然水溶性纤维，调节肠道",
+      "disadvantage": "需配合大量饮水",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING237",
+      "name": "菊苣",
+      "name_en": "Chicory",
+      "aliases": [
+        "菊苣根粉",
+        "干菊苣根粉",
+        "菊粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "菊苣根，菊粉（益生元）来源。",
+      "advantage": "菊粉益生元，肠道益生菌能量",
+      "disadvantage": "过量可能胀气",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING238",
+      "name": "胡萝卜粉",
+      "name_en": "Carrot Powder",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "胡萝卜干燥制粉，β-胡萝卜素来源。",
+      "advantage": "维生素 A 前体，肠道健康",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING239",
+      "name": "青萝卜",
+      "name_en": "Green Radish",
+      "aliases": [
+        "白萝卜",
+        "萝卜"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "萝卜块茎，纤维来源。",
+      "advantage": "维生素 C 与膳食纤维",
+      "disadvantage": "含硫化合物，过量可能胀气",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING240",
+      "name": "芹菜",
+      "name_en": "Celery",
+      "aliases": [
+        "芹菜粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "芹菜茎叶，纤维与维生素。",
+      "advantage": "低热量，含抗氧化物",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING241",
+      "name": "白菜",
+      "name_en": "Napa Cabbage",
+      "aliases": [
+        "大白菜"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "白菜叶菜，纤维来源。",
+      "advantage": "低热量，维生素 C 与 K",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING242",
+      "name": "黄瓜",
+      "name_en": "Cucumber",
+      "aliases": [
+        "黄瓜粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "黄瓜果蔬，水分来源。",
+      "advantage": "高水分、低热量",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING243",
+      "name": "秋葵",
+      "name_en": "Okra",
+      "aliases": [
+        "秋葵粉",
+        "黄秋葵"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "秋葵嫩果，纤维与多糖。",
+      "advantage": "可溶性膳食纤维，护肠",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING244",
+      "name": "香蕉",
+      "name_en": "Banana",
+      "aliases": [
+        "香蕉粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "香蕉果肉，钾与糖来源。",
+      "advantage": "高钾，天然糖与纤维",
+      "disadvantage": "糖分偏高",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING245",
+      "name": "青豆",
+      "name_en": "Green Peas",
+      "aliases": [
+        "豌豆",
+        "青豌豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "未成熟豌豆，碳水+蛋白来源。",
+      "advantage": "升糖低，蛋白纤维兼具",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING246",
+      "name": "松软干酪",
+      "name_en": "Cottage Cheese",
+      "aliases": [
+        "奶酪",
+        "白干酪"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "松软干酪，乳蛋白来源。",
+      "advantage": "高乳蛋白与钙，适口性佳",
+      "disadvantage": "乳制品过敏个体不耐受",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING247",
+      "name": "多聚磷酸铵",
+      "name_en": "Ammonium Polyphosphate",
+      "aliases": [],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "description": "多聚磷酸铵，磷源添加剂。",
+      "advantage": "磷补充",
+      "disadvantage": "过量磷导致钙磷失衡/肾负担",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING248",
+      "name": "矿物质",
+      "name_en": "Mineral Premix",
+      "aliases": [
+        "矿物元素",
+        "矿物质预混料"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "caution",
+      "description": "矿物质预混料（铁/铜/锰/锌/碘/硒等）。",
+      "advantage": "必需微量元素补充",
+      "disadvantage": "未明确具体种类，透明度低",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING249",
+      "name": "DL-蛋氨酸",
+      "name_en": "DL-Methionine",
+      "aliases": [
+        "蛋氨酸"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "必需氨基酸添加剂（家禽料常用）。",
+      "advantage": "必需氨基酸平衡",
+      "disadvantage": "过量酸度过高",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING250",
+      "name": "L-赖氨酸",
+      "name_en": "L-Lysine",
+      "aliases": [
+        "赖氨酸"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "必需氨基酸添加剂。",
+      "advantage": "必需氨基酸平衡（犬粮第一限制）",
+      "disadvantage": "过量不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING251",
+      "name": "氯化胆碱",
+      "name_en": "Choline Chloride",
+      "aliases": [
+        "胆碱"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "胆碱补充剂。",
+      "advantage": "必需 B 族维生素，参与脂代谢",
+      "disadvantage": "罕见过量反应",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING252",
+      "name": "免疫多糖",
+      "name_en": "Immunopolysaccharide",
+      "aliases": [
+        "β-葡聚糖",
+        "免疫多聚糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "免疫支持多糖（β-葡聚糖/果聚糖等）。",
+      "advantage": "免疫调节，支持免疫系统",
+      "disadvantage": "效果依赖剂量与来源",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING253",
+      "name": "宠物饲料复合调味料",
+      "name_en": "Pet Food Compound Flavoring",
+      "aliases": [
+        "复合调味料",
+        "饲料调味料"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "description": "复合调味料（适口性增强）。",
+      "advantage": "提升适口性",
+      "disadvantage": "诱导进食可能掩盖原料品质问题",
+      "score_impact": -1,
+      "learned": true
+    }
+  ]
+}

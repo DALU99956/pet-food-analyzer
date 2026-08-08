@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🐾 宠粮成分分析</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f5;color:#333;line-height:1.6;font-size:14px}
+.header{background:linear-gradient(135deg,#4CAF50,#2E7D32);color:#fff;padding:24px 16px 20px;text-align:center}
+.header .title{font-size:20px;font-weight:600}.header .subtitle{font-size:12px;opacity:.85;margin-top:4px}
+.container{max-width:640px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.input-card{padding:12px}
+.ing-text{width:100%;min-height:100px;padding:12px;border:2px dashed #ddd;border-radius:8px;font-size:14px;line-height:1.6;font-family:inherit;resize:vertical}
+.ing-text:focus{outline:none;border-color:#4CAF50}
+.species-row{display:flex;gap:8px;margin-top:10px}
+.species-btn{flex:1;padding:9px 0;border:1px solid #e5e5e5;border-radius:8px;background:#fff;color:#888;font-size:14px;cursor:pointer;font-weight:500}
+.species-btn.active{background:#e8f5e9;border-color:#4CAF50;color:#2E7D32;font-weight:600}
+.ocr-area{margin-top:10px;border:2px dashed #c8e6c9;border-radius:8px;padding:10px;text-align:center;background:#fbfefb}
+.ocr-btn{display:inline-block;padding:9px 20px;background:#fff;border:1px solid #4CAF50;color:#2E7D32;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.ocr-hint{font-size:11px;color:#999;margin-top:6px}
+.ocr-preview{max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;display:none}
+.ocr-progress-wrap{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-top:8px;display:none}
+.ocr-progress{height:100%;background:#4CAF50;width:0%;transition:width .3s}
+.ocr-status{font-size:12px;color:#666;margin-top:4px}
+.price-row{display:flex;gap:8px;margin-top:10px}
+.name-input{flex:2;padding:10px;border:1px solid #e5e5e5;border-radius:6px;font-size:13px}
+.price-input{flex:1;padding:10px;border:1px solid #e5e5e5;border-radius:6px;font-size:13px}
+.actions-row{display:flex;gap:8px;margin-top:10px}
+.btn{border:none;border-radius:8px;font-size:14px;padding:10px 0;cursor:pointer;font-weight:500}
+.btn-outline{flex:1;background:#fff;color:#888;border:1px solid #e5e5e5}
+.btn-outline:hover{background:#f5f5f5}
+.btn-primary{width:100%;margin-top:8px;background:#4CAF50;color:#fff;font-size:16px;font-weight:600;padding:12px 0}
+.btn-primary:hover{background:#43A047}
+.btn-primary:disabled{background:#a5d6a7;cursor:not-allowed}
+.score-header{text-align:center;padding:20px 14px}
+.score-badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:15px;font-weight:700}
+.badge-A{background:#e8f5e9;color:#2E7D32}.badge-B{background:#fff8e1;color:#f57f17}.badge-C{background:#fff3e0;color:#e65100}.badge-D{background:#fce4ec;color:#c62828}.badge-F{background:#fce4ec;color:#b71c1c}
+.score-num{font-size:48px;font-weight:800;line-height:1.1;margin-top:6px}
+.score-num .unit{font-size:18px}
+.grade-color-A{color:#2E7D32}.grade-color-B{color:#f57f17}.grade-color-C{color:#e65100}.grade-color-D{color:#c62828}.grade-color-F{color:#b71c1c}
+.score-label{font-size:13px;color:#888;margin-top:4px}
+.prod-name{font-size:15px;font-weight:600;margin-top:8px}
+.score-meta{font-size:12px;color:#999;margin-top:4px}
+.rank-box{background:#f3f7ff;font-size:13px}
+.rank-line{margin-bottom:4px;color:#445}
+.rank-line b{color:#1565c0}
+.species-note-box{background:#fce4ec;font-size:13px;color:#b71c1c;line-height:1.6}
+.dim-card{padding:12px 14px}
+.dim-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dim-name{font-size:14px;font-weight:600}.dim-score{font-size:14px;font-weight:700;color:#4CAF50}
+.dim-bar{height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-bottom:7px}
+.dim-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.fill-green{background:#4CAF50}.fill-yellow{background:#ff9800}.fill-red{background:#e53935}
+.dim-items{font-size:12px;color:#666}
+.dim-item{margin-bottom:3px;line-height:1.5}
+.dim-item.good{color:#2E7D32}.dim-item.bad{color:#c62828}
+.warn-box{background:#fff8e1}.highlight-box{background:#e8f5e9}.unmatched-box{background:#f5f5f5;font-size:12px;color:#888}.price-compare{background:#e3f2fd;font-size:13px}
+.box-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.warn-title{color:#e65100}.highlight-title{color:#2E7D32}
+.box-line{font-size:13px;line-height:1.6;margin-bottom:3px;color:#555}
+.ing-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.ing-table th,.ing-table td{padding:6px 8px;text-align:left;border-bottom:1px solid #f0f0f0}
+.ing-table th{color:#999;font-weight:500;background:#fafafa}
+.risk-safe{color:#2E7D32}.risk-caution{color:#f57f17}.risk-warning{color:#e65100}.risk-banned{color:#b71c1c}.risk-unknown{color:#999}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:3px 10px;border-radius:12px;line-height:1.5}
+.chip.safe{background:#e8f5e9;color:#2E7D32}
+.chip.caution{background:#fff8e1;color:#f57f17}
+.chip.warning{background:#fff3e0;color:#e65100}
+.chip.banned{background:#fce4ec;color:#b71c1c}
+.chip.unknown{background:#f5f5f5;color:#999;border:1px dashed #ddd}
+.advice-box{background:#f3f7ff}
+.advice-line{font-size:13px;line-height:1.7;color:#445;margin-bottom:4px}
+.alt-box{background:#f0f7ff;border:1px solid #d6e4ff}
+.alt-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 0;border-bottom:1px dashed #e3ecff;font-size:13px}
+.alt-line:last-of-type{border-bottom:none}
+.alt-name{font-weight:600;color:#333}
+.alt-meta{color:#667;font-size:12px}
+.alt-meta b{color:#1565c0}
+.alt-note{font-size:11px;color:#9ab;margin-top:6px}
+details summary{cursor:pointer;font-size:14px;font-weight:700;outline:none}
+.footer{text-align:center;padding:16px 0 24px;font-size:11px;color:#bbb}
+#result{display:none}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#e53935;color:#fff;padding:8px 16px;border-radius:6px;font-size:13px;z-index:99;display:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">🐾 宠粮成分分析</div>
+  <div class="subtitle">粘贴配料表，秒懂你的狗粮/猫粮品质</div>
+</div>
+<div class="container">
+  <div class="card input-card">
+    <div class="species-row">
+      <button class="species-btn active" id="sp-dog" onclick="setSpecies('犬')">🐶 狗粮</button>
+      <button class="species-btn" id="sp-cat" onclick="setSpecies('猫')">🐱 猫粮</button>
+    </div>
+    <textarea class="ing-text" id="ing" placeholder="在这里粘贴配料表，例如：&#10;鲜鸡肉62%, 鲜鸭肉8%, 鲜鸡肝8%, 马铃薯全粉7%, 鸡油4%, 三文鱼油2%, 牛磺酸, 果寡糖&#10;（支持逗号、顿号或换行分隔）"></textarea>
+    <div class="ocr-area">
+      <button class="ocr-btn" id="ocr-btn" onclick="pickPhoto()">📷 拍照 / 上传配料表照片</button>
+      <input type="file" id="photo" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+      <img class="ocr-preview" id="ocr-preview" alt="配料表预览">
+      <div class="ocr-progress-wrap" id="ocr-progress-wrap"><div class="ocr-progress" id="ocr-progress"></div></div>
+      <div class="ocr-status" id="ocr-status"></div>
+      <div class="ocr-hint">拍照请对准配料表、光线充足；识别后请核对文字再点分析</div>
+    </div>
+    <div class="price-row">
+      <input class="name-input" id="name" placeholder="产品名称（选填）">
+      <input class="price-input" id="price" placeholder="价格/斤" type="number">
+    </div>
+    <div class="actions-row">
+      <button class="btn btn-outline" onclick="fillExample()">填示例</button>
+      <button class="btn btn-outline" onclick="clearAll()">清空</button>
+    </div>
+    <button class="btn btn-primary" id="analyze-btn" onclick="doAnalyze()">🔍 分析</button>
+  </div>
+  <div id="result"></div>
+  <div class="footer">评分基于配料表透明度，仅供参考 · 不替代兽医专业建议</div>
+</div>
+<div id="toast"></div>
+
+<script src="../engine.js"></script>
+<script src="engine.browser.js"></script>
+<script>
+var DIM_LABELS={protein:'蛋白质量',carb:'碳水质量',additive:'添加剂安全',transparency:'透明度',functional:'功能性'};
+var DIM_ORDER=['protein','carb','additive','transparency','functional'];
+var RISK_LABELS={safe:'安全',caution:'留意',warning:'风险',banned:'禁用',unknown:'未识别'};
+var EXAMPLE='鲜鸡肉62%, 鲜鸭肉8%, 鲜鸡肝8%, 马铃薯全粉7%, 鸡油4%, 三文鱼油2%, 牛磺酸, 果寡糖';
+var species='犬';
+var engineReady = new Promise(function(resolve, reject) {
+  document.addEventListener('petfood-ready', function(){ resolve(); });
+  document.addEventListener('petfood-error', function(e){ reject(new Error(e.detail)); });
+  setTimeout(function(){ reject(new Error('引擎加载超时，请刷新页面重试')); }, 30000);
+});
+// 抑制未处理的 promise 拒绝（30s 超时无消费方时避免控制台报错）
+engineReady.catch(function(){ });
+
+function $(id){return document.getElementById(id);}
+// HTML 转义：所有用户输入/动态文本进 innerHTML 前必须过这道（防 XSS）
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2500);}
+function setSpecies(s){
+  species=s;
+  $('sp-dog').classList.toggle('active',s==='犬');
+  $('sp-cat').classList.toggle('active',s==='猫');
+}
+function fillExample(){$('ing').value=EXAMPLE;$('name').value='示例 · 鲜朗低温烘焙';$('price').value='33';}
+function clearAll(){$('ing').value='';$('name').value='';$('price').value='';$('result').style.display='none';}
+
+function setLoading(on){
+  var b=$('analyze-btn');
+  b.disabled=on;
+  b.textContent=on?'⏳ 分析中…':'🔍 分析';
+}
+
+// ── 拍照识别（浏览器端 Tesseract.js，按需懒加载 CDN）──
+var tesseractLoading=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve();
+  if(tesseractLoading)return tesseractLoading;
+  tesseractLoading=new Promise(function(resolve,reject){
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload=resolve;
+    s.onerror=function(){reject(new Error('OCR 组件加载失败（需联网），请手动粘贴配料表'));};
+    document.head.appendChild(s);
+  });
+  return tesseractLoading;
+}
+function pickPhoto(){
+  if($('ocr-btn').disabled)return;
+  $('photo').click();
+}
+function ocrStatus(msg,pct){
+  $('ocr-status').textContent=msg||'';
+  var w=$('ocr-progress-wrap');
+  if(pct==null){w.style.display='none';return;}
+  w.style.display='block';
+  $('ocr-progress').style.width=Math.round(pct*100)+'%';
+}
+async function onPhoto(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  ev.target.value=''; // 允许重复选同一文件
+  if(!file)return;
+  if(file.size>15*1024*1024){toast('图片过大（>15MB），请压缩后再试');return;}
+  $('ocr-preview').src=URL.createObjectURL(file);
+  $('ocr-preview').style.display='block';
+  $('ocr-btn').disabled=true;
+  try{
+    ocrStatus('正在加载 OCR 组件（首次需下载约 30MB 中文语言包）…',0);
+    await loadTesseract();
+    var result=await Tesseract.recognize(file,'chi_sim',{
+      logger:function(m){
+        if(m.status==='recognizing text')ocrStatus('识别中… '+Math.round(m.progress*100)+'%',m.progress);
+      }
+    });
+    var text=(result.data.text||'').trim();
+    if(!text){ocrStatus('未识别到文字，请换一张更清晰的照片',null);return;}
+    $('ing').value=text;
+    ocrStatus('✅ 识别完成（置信度 '+Math.round(result.data.confidence)+'%），请核对上方文字后点「分析」',null);
+    toast('识别完成，请核对文字');
+  }catch(e){
+    ocrStatus('❌ '+esc(e.message||'识别失败'),null);
+  }finally{
+    $('ocr-btn').disabled=false;
+  }
+}
+
+// 优先调用后端 /analyze API（含排名锚点/同价位推荐）；API 不可用时回退浏览器本地引擎
+function doAnalyze(){
+  var text=$('ing').value.trim();
+  if(!text){toast('请先粘贴配料表');return;}
+  setLoading(true);
+  var name=$('name').value.trim()||null;
+  var price=parseFloat($('price').value);
+  var payload={text:text,name:name,price:isNaN(price)?null:price,species:species};
+  var done=function(r){
+    setLoading(false);
+    // 品牌自动识别：用户没填产品名时自动回填
+    if(r.meta&&r.meta.detectedName&&!name){$('name').value=r.meta.detectedName;}
+    // 价格自动补全：用户没填价格、产品库命中时回填
+    if(r.meta&&r.meta.priceSource==='library'&&!payload.price){$('price').value=r.meta.priceHint;}
+    render(r);
+  };
+  var fail=function(e){ setLoading(false); toast(e.message||'分析失败'); };
+  fetch('../analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(res){ if(!res.ok) throw new Error('API '+res.status); return res.json(); })
+    .then(done)
+    .catch(function(){
+      engineReady.then(function(){
+        done(window.PetFoodAnalyzer.analyze(text,{name:name,price:payload.price,species:species}));
+      }).catch(fail);
+    });
+}
+
+// 扣分项 → 大白话解释（让非专业用户看懂「这意味着什么」）
+var MINUS_EXPLAIN=[
+  [/未识别/,'成分库暂未收录这个名称，不代表有害——可能是新名词或写法差异，建议对照包装原文核对'],
+  [/BHA|BHT/,'合成抗氧化剂有潜在致癌争议，欧盟部分国家已限制，高端粮普遍改用维生素E等天然防腐'],
+  [/诱食剂|口味增强/,'靠风味物质刺激食欲，可能掩盖原料本身适口性不足'],
+  [/肉骨粉|来源未标|不标来源/,'不标注动物来源意味着原料可能批次混杂、品质不可控，是成本控制型配方的典型特征'],
+  [/植物蛋白填充/,'用廉价植物蛋白拉高蛋白标称值，吸收利用率远低于动物蛋白'],
+  [/玉米|小麦|谷物/,'谷物碳水营养密度低，长期大量易肥胖；犬猫对谷物消化能力有限'],
+  [/碳水占比/,'碳水比例偏高说明肉含量被稀释，饱腹感强但营养不足'],
+  [/蔗糖/,'纯热量无营养，易致肥胖和口腔问题，宠物粮无添加必要'],
+  [/卡拉胶/,'部分研究提示可能刺激肠道黏膜，肠胃敏感个体建议避开'],
+  [/乙氧基喹啉/,'欧盟已禁用的防腐剂，有潜在肝肾毒性争议'],
+  [/丙二醇|亚硝酸钠|禁用/,'明确危害成分，属于一票否决级别'],
+  [/牛磺酸/,'猫无法自体合成牛磺酸，长期缺乏可致心肌病和视力退化']
+];
+function explainMinus(m){
+  for(var i=0;i<MINUS_EXPLAIN.length;i++){if(MINUS_EXPLAIN[i][0].test(m))return MINUS_EXPLAIN[i][1];}
+  return null;
+}
+
+// 生成「解读与建议」：总体结论 + 逐条问题解释 + 行动建议
+function buildAdvice(r){
+  var tips=[];
+  var g=r.score.grade;
+  if(g==='A')tips.push('👍 配方整体优秀，成分透明度高，可以作为主粮放心候选。');
+  else if(g==='B')tips.push('🙂 配方良好，个别成分有优化空间，可以结合价格和自家宠物适应情况考虑。');
+  else if(g==='C')tips.push('🤔 配方一般，存在多处扣分项。如果正在喂这款，不用恐慌，但建议下次换粮时对比同价位高分产品。');
+  else if(g==='D')tips.push('😟 配方较差，问题成分较多，长期单一饲喂不建议，建议逐步过渡换粮（7 天换粮法）。');
+  else tips.push('⛔ 配方存在严重问题（禁用成分或必需营养缺失），不建议购买/继续饲喂。');
+  var minus=[];
+  DIM_ORDER.forEach(function(k){((r.score.dims[k]||{}).minus||[]).forEach(function(m){minus.push(m);});});
+  minus.slice(0,4).forEach(function(m){
+    var ex=explainMinus(m);
+    tips.push('• '+m+(ex?' —— '+ex:''));
+  });
+  var un=r.ingredients.unmatched||[];
+  if(un.length>=5)tips.push('有 '+un.length+' 项成分未被成分库收录（多为新名词或写法差异），不参与评分，结果可能略有偏差。');
+  if(r.coverageNote)tips.push('⚠️ '+r.coverageNote+'。');
+  return tips;
+}
+
+function render(r){
+  // 无效输入：看起来不是配料表 → 只给引导，不渲染评分（避免 0 分误导用户）
+  if(r.notIngredients){
+    var h='';
+    h+='<div class="card" style="background:#fff3e0;border:1px solid #ffe0b2">';
+    h+='<div class="box-title" style="color:#e65100">⚠️ 这段文字看起来不是配料表</div>';
+    h+='<div class="advice-line">识别率过低（'+esc(r.ingredients.matched)+'/'+esc(r.ingredients.total)+'），可能是产品介绍或营销文案。</div>';
+    h+='<div class="advice-line">请粘贴<strong>包装背面的配料表</strong>，通常是「原料组成 / 配料」开头的列表，例如：<br>鲜鸡肉62%，鲜鸭肉8%，鲜鸡肝8%，马铃薯全粉7%，鸡油4%，三文鱼油2%，牛磺酸，果寡糖</div>';
+    if(r.ingredients.unmatched.length>0){
+      h+='<div class="advice-line" style="margin-top:6px;font-size:12px;color:#999">系统尝试识别到的词（'+(r.meta.product?'已提取产品名「'+esc(r.meta.product)+'」；':'')+'其余未匹配）：</div>';
+      h+='<div class="chip-wrap">'+r.ingredients.unmatched.slice(0,20).map(function(w){return '<span class="chip unknown">'+esc(w)+'</span>';}).join('')+'</div>';
+    }
+    h+='</div>';
+    var res=$('result');res.innerHTML=h;res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  var dims=r.score.dims;
+  var dimList=DIM_ORDER.map(function(k){
+    var v=dims[k];
+    var pct=Math.round(v.score/v.max*100);
+    return {key:k,label:DIM_LABELS[k],score:v.score,max:v.max,pct:pct,plus:(v.plus||[]).filter(Boolean),minus:(v.minus||[]).filter(Boolean),fillClass:pct>=80?'fill-green':pct>=50?'fill-yellow':'fill-red'};
+  });
+  var h='';
+  h+='<div class="card score-header"><div class="score-badge badge-'+esc(r.score.grade)+'">'+esc(r.score.grade)+'级</div>';
+  h+='<div class="score-num grade-color-'+esc(r.score.grade)+'">'+esc(r.score.total)+'<span class="unit">分</span></div>';
+  h+='<div class="score-label">'+esc(r.score.gradeLabel)+'</div>';
+  if(r.meta.product)h+='<div class="prod-name">'+esc(r.meta.product)+'</div>';
+  h+='<div class="score-meta">'+(r.meta.species==='猫'?'🐱 猫粮标准':'🐶 狗粮标准')+' · ';if(r.meta.priceHint)h+='💰 ¥'+esc(r.meta.priceHint)+'/斤 · ';h+='匹配 '+esc(r.ingredients.matched)+'/'+esc(r.ingredients.total)+' 成分</div></div>';
+
+  // 排名锚点（API 模式提供）
+  if(r.ranking){
+    h+='<div class="card rank-box">';
+    h+='<div class="rank-line">📊 在产品库 '+esc(r.ranking.poolSize)+' 款中排名 第 <b>'+esc(r.ranking.rank)+'</b>（前 '+esc(r.ranking.topPercent)+'%）</div>';
+    if(r.ranking.priceBand)h+='<div class="rank-line">💰 '+esc(r.ranking.priceBand.label)+'同价位 '+esc(r.ranking.priceBand.poolSize)+' 款中排名 第 <b>'+esc(r.ranking.priceBand.rank)+'</b></div>';
+    h+='</div>';
+  }
+
+  // 物种特别提示（如猫粮牛磺酸一票否决）
+  if(r.speciesNotes&&r.speciesNotes.length>0){
+    h+='<div class="card species-note-box">⛔ '+r.speciesNotes.map(esc).join('<br>⛔ ')+'</div>';
+  }
+
+  // 解读与建议（结论先行）
+  var tips=buildAdvice(r);
+  h+='<div class="card advice-box"><div class="box-title" style="color:#1565c0">💬 解读与建议</div>';
+  tips.forEach(function(t){h+='<div class="advice-line">'+esc(t)+'</div>';});
+  h+='</div>';
+
+  dimList.forEach(function(d){
+    h+='<div class="card dim-card"><div class="dim-header"><span class="dim-name">'+esc(d.label)+'</span><span class="dim-score">'+esc(d.score)+'/'+esc(d.max)+'</span></div>';
+    h+='<div class="dim-bar"><div class="dim-fill '+d.fillClass+'" style="width:'+d.pct+'%"></div></div><div class="dim-items">';
+    d.plus.forEach(function(p){h+='<div class="dim-item good">✓ '+esc(p)+'</div>';});
+    d.minus.forEach(function(m){h+='<div class="dim-item bad">✗ '+esc(m)+'</div>';});
+    h+='</div></div>';
+  });
+  if(r.warnings.length>0){h+='<div class="card warn-box"><div class="box-title warn-title">⚠️ 需留意的成分</div>';r.warnings.forEach(function(w){h+='<div class="box-line"><b>· '+esc(w.name)+'</b>：'+esc(w.reason)+'</div>';});h+='</div>';}
+  if(r.highlights.length>0){h+='<div class="card highlight-box"><div class="box-title highlight-title">✅ 优质成分</div>';r.highlights.forEach(function(x){h+='<div class="box-line"><b>· '+esc(x.name)+'</b>：'+esc(x.note)+'</div>';});h+='</div>';}
+  if(r.ingredients.unmatched.length>0){h+='<div class="card unmatched-box">🔍 未识别成分 ('+esc(r.ingredients.unmatched.length)+')：'+r.ingredients.unmatched.map(esc).join('、')+'</div>';}
+  if(r.ingredients.ignored&&r.ingredients.ignored.length>0){h+='<div class="card unmatched-box">🗑️ 已自动忽略 '+esc(r.ingredients.ignored.length)+' 项非成分内容（营销描述/标题）</div>';}
+
+  // 更优替代推荐（框架）：数据来自产品库，后续接入电商链接（url 字段已预留）
+  if(r.ranking&&r.ranking.alternatives&&r.ranking.alternatives.length>0){
+    h+='<div class="card alt-box"><div class="box-title" style="color:#1565c0">🔄 更优替代推荐（'+esc(r.ranking.alternatives.length)+' 款）</div>';
+    r.ranking.alternatives.forEach(function(a){
+      h+='<div class="alt-line"><span class="alt-name">'+esc(a.name)+'</span>'
+        +'<span class="alt-meta">'+esc(a.grade)+'级 '+esc(a.score)+'分 · ¥'+esc(a.price)+'/斤 · <b>高 '+esc(a.diff)+' 分</b></span></div>';
+    });
+    h+='<div class="alt-note">替代产品来自交叉验证产品库，购买链接接入中</div></div>';
+  }else if(r.meta.priceHint&&r.score.total<70){
+    h+='<div class="card price-compare">💡 <b>性价比提示</b>：这个价位可以买到配方更好的产品。</div>';
+  }
+
+  // 完整成分明细（紧凑标签云，颜色=风险等级，悬停看匹配到的字典名）
+  if(r.ingredients.all&&r.ingredients.all.length>0){
+    h+='<div class="card"><details><summary>📋 完整成分明细（'+esc(r.ingredients.all.length)+' 项 · 绿=安全 黄=留意 橙=风险 灰=未识别）</summary>';
+    h+='<div class="chip-wrap">';
+    r.ingredients.all.forEach(function(i){
+      if(i.ignored)return; // 已忽略的营销噪音不占成分明细位置
+      var label=i.name+(i.pct!=null?' '+i.pct+'%':'');
+      var cls=i.matched?i.risk:'unknown';
+      var tip=i.matched?('匹配：'+i.dictName):'未收录';
+      h+='<span class="chip '+esc(cls)+'" title="'+esc(tip)+'">'+esc(label)+'</span>';
+    });
+    h+='</div></details></div>';
+  }
+
+  var res=$('result');res.innerHTML=h;res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

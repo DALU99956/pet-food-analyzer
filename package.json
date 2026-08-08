@@ -1,0 +1,26 @@
+{
+  "name": "cw",
+  "version": "1.0.0",
+  "description": "基于AI的宠物食品成分分析产品，帮助宠物主人看懂配料表、避开\"黑心粮\"、找到最适合自家毛孩子的食品。",
+  "main": "cli.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js",
+    "test": "node smoke-test.js",
+    "test:api": "node smoke-test.js --api",
+    "test:e2e": "node e2e-test.js",
+    "test:browser": "node real-browser-test.js",
+    "test:stress": "node stress-test.js",
+    "dict:audit": "node audit-dict.js",
+    "dict:learn": "node learn-batch.js",
+    "dict:learn:apply": "node learn-batch.js --apply"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "^25.5.0",
+    "tesseract.js": "^7.0.0"
+  }
+}
