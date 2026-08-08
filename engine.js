@@ -1,4 +1,4 @@
-// 宠粮成分分析引擎 v2.3 — 同构核心模块（Node.js / 浏览器共用）
+// 宠粮成分分析引擎 v2.4 — 同构核心模块（Node.js / 浏览器共用）
 //
 // Node.js 用法:
 //   const { analyze } = require('./engine');
@@ -15,6 +15,17 @@
 // v2.3 变更:
 //   - 评分规则的 ID 分组改为数据驱动：读取 dict.meta.ruleGroups，新增成分无需改引擎
 //   - 支持 species: '猫' —— 牛磺酸一票否决、丙二醇加重扣分、谷物容忍度更低
+//
+// v2.4 变更（融合 ingredient-knowledge-base.md 规则书）:
+//   - 新增成分分析保证值解析：粗蛋白/粗脂肪/粗纤维/水分/粗灰分，对照 GB/T 31216/31217 国标
+//     粗蛋白达标 +5、超国标 1.2 倍再 +5（蛋白质维度）；低于国标触发红线（总分压至 D 区间）
+//   - 新增红线机制 redLines：critical 压至 34（F）/ major 压至 49（D）
+//     critical：猫粮丙二醇、亚硝酸钠类禁用成分、猫粮牛磺酸缺失；major：粗蛋白低于国标
+//   - 分值按知识库校准：BHA/BHT -10→-15；丙二醇犬 -20→-10（猫仍红线）；
+//     复合调味料/口味增强剂 -4→-10；焦糖色素 -5；动物水解物直接标注 -10 且记合规问题
+//   - 新增合规检查 compliance：动物水解物标注违规、仅标「X肉」未标加工方式、降序异常
+//   - 新增 score.trafficLight 红绿灯（🟢≥80 / 🟡60-79 / 🔴<60）与 disclaimer 免责声明
+//   - 文案合规：去除「潜在致癌物」定性表述，改为「IARC 2B 类争议成分」
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -142,6 +153,61 @@
   // 已知后缀剥离（模糊匹配前）：枯草芽孢杆菌益生菌 → 枯草芽孢杆菌
   var SUFFIXES = ['益生菌', '提取物', '粉末', '干粉', '颗粒', '粉剂'];
 
+  // ── 成分分析保证值解析（知识库 §3.3 / §6）──
+  // 从文本中提取「粗蛋白≥32%」这类保证值，返回解析结果与剔除保证值后的配料正文
+  var GUAR_ITEM_RE = /(粗蛋白(?:质)?|粗脂肪|粗纤维|粗灰分|水分|钙|总磷|磷|牛磺酸|水溶性氯化物|赖氨酸)\s*(?:以[^(（]{1,8}[)）])?\s*([≥>≧≤<≦]{1,2})?\s*(\d+(?:\.\d+)?)\s*%/g;
+  // GB/T 31216-2014 犬粮 / GB/T 31217-2014 猫粮（以干物质计，知识库 §6 已核对核心数值）
+  var STANDARDS = {
+    '犬': { adult:  { protein: 18, fat: 5, fiber: 9, ash: 10 },
+            junior: { protein: 22, fat: 8, fiber: 9, ash: 10 } },
+    '猫': { adult:  { protein: 25, fat: 9, fiber: 9, ash: 10 },
+            junior: { protein: 28, fat: 9, fiber: 9, ash: 10 } }
+  };
+  var GUAR_KEY_MAP = { '粗蛋白': 'protein', '粗蛋白质': 'protein', '粗脂肪': 'fat', '粗纤维': 'fiber', '粗灰分': 'ash', '水分': 'moisture' };
+  var GUAR_NAME_MAP = { protein: '粗蛋白', fat: '粗脂肪', fiber: '粗纤维', ash: '粗灰分', moisture: '水分' };
+
+  function extractGuarantees(text, species) {
+    var stage = /(幼|孕|哺|奶糕|离乳|生长期)/.test(text) ? 'junior' : 'adult';
+    var stageAssumed = !/(幼|孕|哺|奶糕|离乳|生长期|成犬|成猫|老年|高龄)/.test(text);
+    var items = [];
+    var rest = String(text).replace(GUAR_ITEM_RE, function (m, name, op, val) {
+      var key = GUAR_KEY_MAP[name];
+      if (!key) return ','; // 钙/磷/牛磺酸等暂不参与国标对照，仅剔除防污染匹配
+      items.push({ key: key, name: GUAR_NAME_MAP[key], value: parseFloat(val), op: op || '≥' });
+      return ',';
+    });
+    if (items.length === 0) return { guarantees: null, rest: String(text) };
+    // 去重（同名多次出现取首次）
+    var seen = {}, uniq = [];
+    items.forEach(function (it) { if (!seen[it.key]) { seen[it.key] = 1; uniq.push(it); } });
+    var std = STANDARDS[species][stage];
+    uniq.forEach(function (it) {
+      if (it.key === 'protein') { it.standard = '≥' + std.protein + '%'; it.status = it.value >= std.protein ? 'pass' : 'fail'; }
+      else if (it.key === 'fat') { it.standard = '≥' + std.fat + '%'; it.status = it.value >= std.fat ? 'pass' : 'fail'; }
+      else if (it.key === 'fiber') { it.standard = '≤' + std.fiber + '%'; it.status = it.value <= std.fiber ? 'pass' : 'fail'; }
+      else if (it.key === 'ash') { it.standard = '≤' + std.ash + '%'; it.status = it.value <= std.ash ? 'pass' : 'fail'; }
+      else it.status = 'info'; // 水分无统一限值，仅展示
+    });
+    var protein = uniq.filter(function (it) { return it.key === 'protein'; })[0] || null;
+    return {
+      guarantees: {
+        stage: stage,
+        stageLabel: (species === '猫' ? (stage === 'junior' ? '幼猫/孕哺期' : '成年猫') : (stage === 'junior' ? '幼犬/孕哺期' : '成年犬')),
+        stageAssumed: stageAssumed,
+        standardRef: species === '猫' ? 'GB/T 31217-2014' : 'GB/T 31216-2014',
+        items: uniq,
+        protein: protein
+      },
+      rest: rest
+    };
+  }
+
+  // 仅标「X肉」未标加工方式（鲜/冻/干/熟）——知识库 §4.4/§5.2 标签合规问题
+  var BARE_MEAT_RE = /^(牛|羊|猪|鹿|兔|驴|马|禽|鱼|鸡|鸭|鹅)肉$|^肉类$/;
+
+  // 免责声明（知识库 §8 原文，每份报告附带）
+  var DISCLAIMER = '本报告基于产品公开配料表与标签信息的客观呈现，仅供参考，不构成医疗、营养或喂养建议。宠物个体差异大，具体喂养与健康问题请咨询执业兽医。文中品牌名仅为分析对象，不构成推荐或贬损。';
+
   function match(ingredientText) {
     // 1. 括号剂量提取：「益肠草本组方（白术200mg/kg、山药200mg/kg…）」→ 提取出草本主体；
     //    括号整体换成逗号（避免内部顿号切碎外部成分）
@@ -249,7 +315,11 @@
     const isCat = species === '猫';
     // 品牌/产品名自动识别与剥离（不参与成分解析）
     const ext = extractBrand(ingredientText, name);
-    const parsed = match(ext.text);
+    // 成分分析保证值先剥离（避免「粗蛋白≥32%」污染成分匹配），随后参与达标评分
+    const gres = extractGuarantees(ext.text, species);
+    const parsed = match(gres.rest);
+    // 标记裸肉名（仅标「鸡肉/牛肉」未标加工方式，知识库 §4.4 标签违规；无论是否匹配到字典都标记）
+    parsed.forEach(p => { if (BARE_MEAT_RE.test(p.name)) p.bareMeat = true; });
     const matched = parsed.filter(p => p.entry);
     // 营销/噪音词归入 ignored：显示层与评分层都剔除（不影响第一位/覆盖率/成分总数）
     const ignored = parsed.filter(p => !p.entry && IGNORE_RE.test(p.name));
@@ -290,7 +360,10 @@
         d.sub('protein', 5, `无法判断蛋白来源质量（无可识别成分）`);
       } else {
         const id = first.entry.id;
-        if (first.entry.category === 'protein_animal' && first.entry.risk_level === 'safe') {
+        if (first.bareMeat) {
+          // 仅标「鸡肉/牛肉」未标加工方式（鲜/冻/干/熟）：不给鲜肉加分，记透明度合规扣分
+          d.sub('transparency', 10, `仅标「${first.name}」未标加工方式（鲜/冻/干/熟），不符合标签规定`);
+        } else if (first.entry.category === 'protein_animal' && first.entry.risk_level === 'safe') {
           if (RG.freshProtein.includes(id) || RG.organMeat.includes(id)) d.add('protein', 15, `第一位「${first.entry.name}」为优质鲜肉/器官肉`);
           else if (RG.namedMeal.includes(id)) d.add('protein', 10, `第一位「${first.entry.name}」为明确来源肉粉`);
           else d.add('protein', 8, `第一位为动物蛋白来源`);
@@ -300,6 +373,8 @@
           d.sub('protein', 15, `第一位不是动物蛋白`);
       }
     }
+    // 非首位的裸肉名同样记合规（不重复扣分，仅提示）
+    const bareMeatOthers = active.filter(p => p.bareMeat && p !== first);
     if (any(RG.organMeat)) d.add('protein', 4, '含器官肉（天然VA+牛磺酸来源）');
     if (inTop(5, RG.plantProteinFill)) d.sub('protein', 8, '前5位含植物蛋白填充（玉米蛋白粉/大豆蛋白）');
     else d.add('protein', 3, '前5位无植物蛋白填充');
@@ -326,19 +401,46 @@
     const carbPct = top5wPct.filter(p => p.entry.category === 'carbohydrate').reduce((s, p) => s + p.pct, 0);
     if (carbPct > 35) d.sub('carb', 4, `前5位碳水占比${carbPct}%偏高`);
 
-    // ── 添加剂安全 (max 20) ──
-    if (any(RG.bhaBht)) d.sub('additive', 10, '含BHA/BHT合成抗氧化剂（潜在致癌物）');
+    // ── 添加剂安全 (max 20) ── 分值已按知识库 §4 校准
+    const redLines = [];   // 红线：critical 压至 34(F) / major 压至 49(D)
+    const compliance = []; // 合规检查项（知识库 §5）
+    if (any(RG.bhaBht)) d.sub('additive', 15, '含BHA/BHT合成抗氧化剂（IARC 2B类，安全性有争议）');
     else if (any(RG.naturalPreservative)) d.add('additive', 3, '天然防腐体系（无BHA/BHT）');
 
-    if (!any(RG.vagueFlavor)) d.add('additive', 3, '无模糊诱食剂/焦糖色素');
-    else d.sub('additive', 4, '含诱食剂/焦糖色素');
+    // 诱食剂/色素按知识库拆分定级：动物水解物直接标注=标签违规 -10；复合调味料/口味增强剂 -10；焦糖色素 -5
+    const hasHydrolysate = has('ING050');
+    const hasFlavor = has('ING138') || has('ING253');
+    const hasCaramelColor = has('ING051');
+    if (!hasHydrolysate && !hasFlavor && !hasCaramelColor && !any(RG.vagueFlavor)) {
+      d.add('additive', 3, '无模糊诱食剂/焦糖色素');
+    } else {
+      if (hasHydrolysate) {
+        d.sub('additive', 10, '「动物水解物」直接出现在原料表（应标「复合调味料」）');
+        compliance.push({ rule: '诱食剂标注', status: 'issue', detail: '配料表直接标注「动物水解物」，按《宠物饲料标签规定》应标为「复合调味料」，属标签违规' });
+      }
+      if (hasFlavor) d.sub('additive', 10, '含复合调味料/口味增强剂（适口性靠添加剂而非食材）');
+      if (hasCaramelColor) d.sub('additive', 5, '含人工色素/焦糖色素（无营养必要）');
+      if (!hasHydrolysate && !hasFlavor && !hasCaramelColor) d.sub('additive', 4, '含诱食剂/焦糖色素');
+    }
 
     if (any(RG.ethoxyquin)) d.sub('additive', 4, '含乙氧基喹啉（EU已禁用）');
     if (any(RG.sucrose)) d.sub('additive', 5, '含蔗糖（零营养纯热量）');
     if (any(RG.carrageenan)) d.sub('additive', 2, '含卡拉胶（肠胃敏感犬猫需留意）');
-    if (any(RG.banned)) d.sub('additive', 20, '含禁用成分（丙二醇/亚硝酸钠）');
-    // 丙二醇可致猫溶血性贫血，猫粮加重扣分（合计 -25）
-    if (isCat && any(RG.propyleneGlycol)) d.sub('additive', 5, '丙二醇对猫有溶血毒性，猫粮禁用');
+    // 禁用成分（亚硝酸钠等，丙二醇单独按物种处理）：红线 critical
+    const bannedHard = RG.banned.filter(id => !RG.propyleneGlycol.includes(id));
+    if (any(bannedHard)) {
+      d.sub('additive', 20, '含禁用成分（亚硝酸钠）');
+      redLines.push({ rule: '禁用成分', severity: 'critical', detail: '配料含亚硝酸钠等禁用成分，属《饲料原料目录》之外的违禁物质' });
+    }
+    // 丙二醇：猫粮禁用（FDA，红线 critical）；犬粮可用但需关注 -10（知识库 §4.1）
+    if (any(RG.propyleneGlycol)) {
+      if (isCat) {
+        d.sub('additive', 25, '丙二醇对猫有溶血毒性，FDA禁止用于猫粮');
+        redLines.push({ rule: '猫粮含丙二醇', severity: 'critical', detail: '丙二醇可致猫溶血性贫血，FDA 禁止用于猫粮' });
+      } else {
+        d.sub('additive', 10, '含丙二醇（猫粮禁用；犬粮可用但需关注）');
+      }
+    }
 
     // ── 透明度 (max 15) ──
     if (any(RG.vagueSource))
@@ -349,6 +451,40 @@
       d.add('transparency', 3, '脂肪来源标注明确');
     if (active.length > 0 && matched.length / active.length > 0.8)
       d.add('transparency', 2, `配料表覆盖率${Math.round(matched.length/active.length*100)}%`);
+
+    // ── 成分分析保证值达标（知识库 §3.3，数据已在 match 前剥离）──
+    const guar = gres.guarantees;
+    if (guar) {
+      const std = STANDARDS[species][guar.stage];
+      const gp = guar.protein;
+      if (gp) {
+        if (gp.value >= std.protein) {
+          d.add('protein', 5, `粗蛋白保证值 ${gp.value}% 达国标（${guar.standardRef} ${guar.stageLabel} ≥${std.protein}%）`);
+          if (gp.value >= std.protein * 1.2)
+            d.add('protein', 5, `粗蛋白保证值超出国标 20% 以上`);
+        } else {
+          d.sub('protein', 10, `粗蛋白保证值 ${gp.value}% 低于国标（${guar.standardRef} ${guar.stageLabel} ≥${std.protein}%）`);
+          redLines.push({ rule: '粗蛋白低于国标', severity: 'major', detail: `粗蛋白保证值 ${gp.value}% 低于 ${guar.standardRef} ${guar.stageLabel}最低要求 ${std.protein}%` });
+        }
+      }
+      const failItems = guar.items.filter(it => it.status === 'fail' && it.key !== 'protein');
+      if (failItems.length > 0)
+        compliance.push({ rule: '保证值达标', status: 'issue', detail: failItems.map(it => `${it.name}${it.value}%（标准${it.standard}）`).join('、') + ' 未达国标' });
+      if (guar.items.length >= 4) d.add('transparency', 2, `保证值标注完整（${guar.items.length} 项）`);
+    }
+
+    // ── 合规检查（知识库 §5 可检测项）──
+    if (bareMeatOthers.length > 0)
+      compliance.push({ rule: '加工方式标注', status: 'issue', detail: `「${bareMeatOthers.map(p => p.name).join('」「')}」仅标肉类名称，未标加工方式（鲜/冻/干/熟），不符合《宠物饲料标签规定》` });
+    const withPct = active.filter(p => p.pct != null);
+    if (withPct.length >= 3) {
+      let ascending = true;
+      for (let i = 1; i < withPct.length; i++) if (withPct[i].pct < withPct[i - 1].pct) { ascending = false; break; }
+      if (ascending && withPct[withPct.length - 1].pct > withPct[0].pct)
+        compliance.push({ rule: '降序排列', status: 'issue', detail: '标注百分比的成分未按加入量降序排列，疑似标签违规（国标强制降序）' });
+    }
+    if (!guar)
+      compliance.push({ rule: '保证值', status: 'info', detail: '未检出成分分析保证值（粗蛋白/粗脂肪等），无法评估营养达标情况' });
 
     // ── 功能性 (max 10) ──
     const hasTaurine = any(RG.taurine);
@@ -363,11 +499,13 @@
     let total = dims._total;
     const speciesNotes = [];
 
-    // 猫粮：牛磺酸为必需营养素且猫无法自体合成，缺失一票否决（总分压至 F 区间）
+    // 猫粮：牛磺酸为必需营养素且猫无法自体合成，缺失一票否决（红线 critical）
     if (isCat && !hasTaurine) {
-      total = Math.min(total, 34);
+      redLines.push({ rule: '猫粮牛磺酸缺失', severity: 'critical', detail: '猫无法自体合成牛磺酸，长期缺乏可致扩张型心肌病与视网膜退化' });
       speciesNotes.push('猫粮未检出牛磺酸 — 猫无法自体合成牛磺酸，长期缺乏可致扩张型心肌病与视网膜退化，一票否决');
     }
+    // 红线封顶：critical → 34（F 区间）；major → 49（D 区间）；多条取最严
+    for (const rl of redLines) total = Math.min(total, rl.severity === 'critical' ? 34 : 49);
 
     // 等级
     let grade, gradeLabel;
@@ -376,6 +514,9 @@
     else if (total >= 50) { grade = 'C'; gradeLabel = '一般 — 存在多个需注意的成分'; }
     else if (total >= 35) { grade = 'D'; gradeLabel = '较差 — 不推荐长期使用'; }
     else { grade = 'F'; gradeLabel = '不合格 — 含禁用或严重问题成分'; }
+    // 红绿灯（知识库 §2：🟢≥80 推荐级 / 🟡60–79 合格存疑 / 🔴<60 谨慎级）
+    const trafficLight = total >= 80 ? '🟢' : total >= 60 ? '🟡' : '🔴';
+    const trafficLabel = total >= 80 ? '推荐级' : total >= 60 ? '合格/存疑级' : '谨慎级';
 
     // 警告 & 亮点
     const warnings = parsed.filter(p => p.entry && p.entry.risk_level === 'warning')
@@ -396,11 +537,15 @@
         detectedName: ext.detected,
         priceHint: price || null,
         species: species,
-        engineVersion: '2.3',
+        engineVersion: '2.4',
         dictVersion: (dict.meta && dict.meta.version) || 'unknown'
       },
-      score: { total, grade, gradeLabel, dims },
+      score: { total, grade, gradeLabel, trafficLight, trafficLabel, dims },
       speciesNotes,
+      redLines,
+      compliance,
+      guarantees: guar,
+      disclaimer: DISCLAIMER,
       notIngredients,
       coverageNote: notIngredients
         ? '这段文字看起来不是配料表（识别率过低），请粘贴包装背面的配料表'
@@ -457,6 +602,7 @@
   return {
     analyze: analyze,
     analyzeBatch: analyzeBatch,
+    engineVersion: '2.4',
     dictVersion: (dict.meta && dict.meta.version) || 'unknown',
     ingredientCount: dict.ingredients.length
   };

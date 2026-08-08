@@ -27,7 +27,10 @@
 - 浏览器端不 eval：`<script src="../engine.js">` 暴露 `PetFoodEngineFactory`，`demo/engine.browser.js` fetch 字典后注入
 - 前端渲染动态文本必须过 `esc()` 转义（用户输入成分名/产品名直接进 innerHTML，有 XSS 风险）
 - mobile.html 是 build-mobile.js 的生成物——demo/index.html 的任何功能改动必须同步修改 build-mobile.js 模板后重新生成，否则两端功能漂移（犬/猫切换曾因此丢失）
-- species 参数：'犬' 默认；'猫' 触发牛磺酸一票否决、丙二醇 -25、谷物加重扣分
+- species 参数：'犬' 默认；'猫' 触发牛磺酸红线(critical压34)、丙二醇红线、谷物加重扣分；v2.4 起丙二醇犬粮仅 -10 不否决（知识库 §4.1）
+- v2.4 知识库融合：ingredient-knowledge-base.md 为判定规则书（冲突以其为准）；引擎输出新增 redLines/compliance/guarantees/disclaimer/trafficLight 五字段；保证值在 match() 前剥离（extractGuarantees），对照 GB/T 31216/31217
+- 红线两档：critical 压 34（F）= 猫粮丙二醇/亚硝酸钠/猫粮牛磺酸缺失；major 压 49（D）= 粗蛋白低于国标
+- 文案合规：禁用「潜在致癌」等定性断语，BHA/BHT 统一用「IARC 2B 类，安全性有争议」（知识库 §0.5）
 - 品牌识别：dict.meta.brands 品牌库；analyze 自动剥离首段品牌（meta.detectedName），前端据此回填产品名。只在品牌库命中时剥离，防误伤未识别成分
 - 无效输入：parsed ≥3 且覆盖率 <30% → notIngredients=true，前端不渲染分数只给引导卡
 - 价格补全：用户未填价格且产品名命中 products.json → 回填 priceHint + priceSource='library'，前端回显输入框
@@ -35,11 +38,14 @@
 - 前端解释文案维护在 demo/index.html 的 MINUS_EXPLAIN 与 buildAdvice（mobile 版在 build-mobile.js 同步维护）
 - 替代推荐：server buildRanking 输出 ranking.alternatives（top 3，url 预留接电商）
 
-## 验证基线（smoke-test.js，7 引擎用例 + 14 API 用例）
+## 验证基线（smoke-test.js，15 引擎用例 + 8 知识库用例 + 14 API 用例）
 - 鲜朗式 96A、皇家式 16F、高分配方 93A、冻干粮 94A、禁用成分 17F、猫粮无牛磺酸 34F、猫粮有牛磺酸 94A
-- 真实 BARF 粮配料表（45 项含剂量标注/括号/另含前缀）应 17/17 全识别、89 分 A
+- v2.4 新增：保证值达标 92A、蛋白低于国标 49D 红线、猫粮 GB/T 31217 对照、犬丙二醇 78B 无红线、猫丙二醇 34F 红线、动物水解物合规 issue、裸肉名透明度 -10、免责声明+🟢
+- 真实 BARF 粮配料表（45 项含剂量标注/括号/另含前缀）应 17/17 全识别
 - 全量测试：`node smoke-test.js --api`（需先 `node server.js`）
 - 改了 engine.js 或字典后必须重启 server.js 再测 API（require 缓存）
+- 真浏览器测试必须用 PowerShell 跑（bash 沙箱起不了 Edge），且管道吞退出码 → 结果落盘文件再读
+- 公网部署：`cp mobile.html dist/index.html` 后调 CloudStudio 部署工具（仅支持纯静态）；GitHub 直连超时不可用
 
 ## 待办（PRODUCT_DOC §10）
 - P1 电商佣金闭环；P2 小程序、个性健康定制、RAG

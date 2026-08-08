@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "宠粮成分字典（重建版）",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "note": "2026-08-06 由 PRODUCT_DOC.md / engine.js / learn-*.js 逆向重建。原 100+ 条目字典文件已丢失，本文件覆盖引擎全部引用 ID 与文档列出的常见成分；每条均带 reconstructed 标记，standard_limits 等法规字段为待补全占位，请人工核对后逐条恢复。",
     "reconstructed": true,
     "ruleGroups": {
@@ -597,7 +597,7 @@
       "score_impact": -2,
       "description": "合成抗氧化剂。",
       "advantage": "成本低、抗氧化效果好",
-      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "disadvantage": "IARC 2B 类（可能对人致癌），安全性有争议，AAFCO/FEDIAF 建议避开",
       "standard_limits": "待补全",
       "reconstructed": true
     },
@@ -613,7 +613,7 @@
       "score_impact": -2,
       "description": "合成抗氧化剂。",
       "advantage": "成本低、抗氧化效果好",
-      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "disadvantage": "IARC 2B 类（可能对人致癌），安全性有争议，AAFCO/FEDIAF 建议避开",
       "standard_limits": "待补全",
       "reconstructed": true
     },
@@ -739,11 +739,11 @@
         "propylene glycol"
       ],
       "category": "vitamin_mineral",
-      "risk_level": "banned",
-      "score_impact": -3,
-      "description": "保水/软化剂，猫粮禁用成分。",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "保水/软化剂。FDA 禁止用于猫粮；犬粮中允许使用但需关注。",
       "advantage": "保水、软化口感",
-      "disadvantage": "猫粮法规禁用，犬猫均有溶血风险争议，一票否决",
+      "disadvantage": "对猫有溶血毒性（FDA 禁止用于猫粮）；犬长期摄入的安全性存在争议",
       "standard_limits": "待补全",
       "reconstructed": true
     },

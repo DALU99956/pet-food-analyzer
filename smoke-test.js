@@ -51,6 +51,40 @@ const cases = [
   }
 ];
 
+// ── v2.4 知识库融合用例 ──
+const kbCases = [
+  { name: '保证值达标加分（犬粗蛋白36%）', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸\n成分分析保证值：粗蛋白≥36%，粗脂肪≥15%，粗纤维≤5%，水分≤10%，粗灰分≤8%',
+    check: r => r.guarantees && r.guarantees.protein.status === 'pass' && r.guarantees.items.length >= 5 },
+  { name: '保证值低于国标红线（犬粗蛋白15%压D）', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸\n成分分析保证值：粗蛋白≥15%',
+    check: r => r.score.total <= 49 && r.redLines.some(x => x.rule === '粗蛋白低于国标') },
+  { name: '猫粮对照猫粮国标（GB/T 31217）', species: '猫',
+    text: '鲜鸡肉40%, 鸡肉粉20%, 牛磺酸\n粗蛋白≥26%，粗脂肪≥9%',
+    check: r => r.guarantees && r.guarantees.standardRef === 'GB/T 31217-2014' && r.guarantees.protein.status === 'pass' },
+  { name: '犬粮丙二醇不触发红线（-10）', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸, 丙二醇',
+    check: r => r.redLines.length === 0 && r.score.dims.additive.minus.some(m => m.includes('丙二醇')) },
+  { name: '猫粮丙二醇红线（压34/F）', species: '猫',
+    text: '鲜鸡肉40%, 鸡肉粉20%, 牛磺酸, 丙二醇',
+    check: r => r.score.grade === 'F' && r.redLines.some(x => x.rule === '猫粮含丙二醇') },
+  { name: '动物水解物合规违规', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 动物水解物, 牛磺酸',
+    check: r => r.compliance.some(c => c.rule === '诱食剂标注' && c.status === 'issue') },
+  { name: '裸肉名未标加工方式（仅标「牛肉」）', species: '犬',
+    text: '牛肉, 鸡肉粉18%, 糙米15%, 牛磺酸',
+    check: r => r.score.dims.transparency.minus.some(m => m.includes('未标加工方式')) },
+  { name: '免责声明+红绿灯输出', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸',
+    check: r => !!r.disclaimer && r.score.trafficLight === '🟢' }
+];
+for (const c of kbCases) {
+  const r = analyze(c.text, { species: c.species });
+  const ok = c.check(r);
+  if (!ok) failed++;
+  console.log(`${ok ? '✅' : '❌'} ${c.name}: ${r.score.total}分 [${r.score.grade}] ${r.score.trafficLight}`);
+}
+
 let failed = 0;
 for (const c of cases) {
   const r = analyze(c.text, { name: c.name, price: c.price, species: c.species });

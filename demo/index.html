@@ -73,6 +73,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .chip.unknown{background:#f5f5f5;color:#999;border:1px dashed #ddd}
 .advice-box{background:#f3f7ff}
 .advice-line{font-size:13px;line-height:1.7;color:#445;margin-bottom:4px}
+.redline-box{background:#fce4ec;border:2px solid #ef9a9a}
+.redline-line{font-size:13px;line-height:1.7;color:#b71c1c;margin-bottom:4px}
+.guar-box{background:#f1f8e9}
+.guar-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.guar-table th,.guar-table td{padding:5px 8px;text-align:left;border-bottom:1px solid #e8f0e0}
+.guar-table th{color:#999;font-weight:500;background:#fafcf7}
+.guar-pass{color:#2E7D32;font-weight:600}.guar-fail{color:#c62828;font-weight:600}.guar-info{color:#999}
+.guar-note{font-size:11px;color:#999;margin-top:6px}
+.compliance-box{background:#fff8e1;border:1px solid #ffecb3}
+.compliance-line{font-size:12px;line-height:1.6;color:#795548;margin-bottom:3px}
+.disclaimer{font-size:11px;color:#bbb;line-height:1.6;margin-top:10px;padding:0 4px}
 .alt-box{background:#f0f7ff;border:1px solid #d6e4ff}
 .alt-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 0;border-bottom:1px dashed #e3ecff;font-size:13px}
 .alt-line:last-of-type{border-bottom:none}
@@ -238,7 +249,7 @@ function doAnalyze(){
 // 扣分项 → 大白话解释（让非专业用户看懂「这意味着什么」）
 var MINUS_EXPLAIN=[
   [/未识别/,'成分库暂未收录这个名称，不代表有害——可能是新名词或写法差异，建议对照包装原文核对'],
-  [/BHA|BHT/,'合成抗氧化剂有潜在致癌争议，欧盟部分国家已限制，高端粮普遍改用维生素E等天然防腐'],
+  [/BHA|BHT/,'IARC 2B 类合成抗氧化剂，安全性有争议，欧盟部分国家已限制，高端粮普遍改用维生素E等天然防腐'],
   [/诱食剂|口味增强/,'靠风味物质刺激食欲，可能掩盖原料本身适口性不足'],
   [/肉骨粉|来源未标|不标来源/,'不标注动物来源意味着原料可能批次混杂、品质不可控，是成本控制型配方的典型特征'],
   [/植物蛋白填充/,'用廉价植物蛋白拉高蛋白标称值，吸收利用率远低于动物蛋白'],
@@ -246,8 +257,11 @@ var MINUS_EXPLAIN=[
   [/碳水占比/,'碳水比例偏高说明肉含量被稀释，饱腹感强但营养不足'],
   [/蔗糖/,'纯热量无营养，易致肥胖和口腔问题，宠物粮无添加必要'],
   [/卡拉胶/,'部分研究提示可能刺激肠道黏膜，肠胃敏感个体建议避开'],
-  [/乙氧基喹啉/,'欧盟已禁用的防腐剂，有潜在肝肾毒性争议'],
-  [/丙二醇|亚硝酸钠|禁用/,'明确危害成分，属于一票否决级别'],
+  [/乙氧基喹啉/,'欧盟已禁用的防腐剂，安全性存在争议'],
+  [/亚硝酸钠|禁用成分/,'法规禁用成分，属于一票否决级别'],
+  [/丙二醇/,'FDA 禁止用于猫粮；犬粮中允许使用但长期安全性有争议'],
+  [/未标加工方式/,'标签规定要求标注加工方式与动物种类（如「鲜鸡肉」而非「鸡肉」），未标注属于标签违规'],
+  [/低于国标/,'成分分析保证值未达到对应阶段国标最低要求，营养价值不达标'],
   [/牛磺酸/,'猫无法自体合成牛磺酸，长期缺乏可致心肌病和视力退化']
 ];
 function explainMinus(m){
@@ -301,9 +315,40 @@ function render(r){
   var h='';
   h+='<div class="card score-header"><div class="score-badge badge-'+esc(r.score.grade)+'">'+esc(r.score.grade)+'级</div>';
   h+='<div class="score-num grade-color-'+esc(r.score.grade)+'">'+esc(r.score.total)+'<span class="unit">分</span></div>';
-  h+='<div class="score-label">'+esc(r.score.gradeLabel)+'</div>';
+  h+='<div class="score-label">'+(r.score.trafficLight?esc(r.score.trafficLight)+' '+esc(r.score.trafficLabel)+' · ':'')+esc(r.score.gradeLabel)+'</div>';
   if(r.meta.product)h+='<div class="prod-name">'+esc(r.meta.product)+'</div>';
   h+='<div class="score-meta">'+(r.meta.species==='猫'?'🐱 猫粮标准':'🐶 狗粮标准')+' · ';if(r.meta.priceHint)h+='💰 ¥'+esc(r.meta.priceHint)+'/斤 · ';h+='匹配 '+esc(r.ingredients.matched)+'/'+esc(r.ingredients.total)+' 成分</div></div>';
+
+  // 🚨 红线警告（最高优先展示：禁用成分/猫粮丙二醇/牛磺酸缺失/蛋白低于国标）
+  if(r.redLines&&r.redLines.length>0){
+    h+='<div class="card redline-box"><div class="box-title" style="color:#b71c1c">🚨 命中红线（'+esc(r.redLines.length)+' 条）</div>';
+    r.redLines.forEach(function(rl){h+='<div class="redline-line">⛔ <b>'+esc(rl.rule)+'</b>：'+esc(rl.detail)+'</div>';});
+    h+='</div>';
+  }
+
+  // 📊 成分分析保证值达标（GB/T 31216/31217 国标对照）
+  if(r.guarantees){
+    var g=r.guarantees;
+    h+='<div class="card guar-box"><div class="box-title" style="color:#558b2f">📊 营养保证值对照国标（'+esc(g.standardRef)+'·'+esc(g.stageLabel)+'）</div>';
+    h+='<table class="guar-table"><tr><th>指标</th><th>标注值</th><th>国标要求</th><th>判定</th></tr>';
+    g.items.forEach(function(it){
+      var st=it.status==='pass'?'<span class="guar-pass">✓ 达标</span>':it.status==='fail'?'<span class="guar-fail">✗ 未达标</span>':'<span class="guar-info">仅展示</span>';
+      h+='<tr><td>'+esc(it.name)+'</td><td>'+esc(it.op)+esc(it.value)+'%</td><td>'+esc(it.standard||'—')+'</td><td>'+st+'</td></tr>';
+    });
+    h+='</table>';
+    if(g.stageAssumed)h+='<div class="guar-note">未标注适用阶段，按'+esc(g.stageLabel)+'标准判定；幼宠/孕哺期要求更高</div>';
+    h+='</div>';
+  }
+
+  // 📋 标签合规提示
+  if(r.compliance&&r.compliance.length>0){
+    var issues=r.compliance.filter(function(c){return c.status==='issue';});
+    if(issues.length>0){
+      h+='<div class="card compliance-box"><div class="box-title" style="color:#f57f17">📋 标签合规提示（'+esc(issues.length)+' 项）</div>';
+      issues.forEach(function(c){h+='<div class="compliance-line">▸ <b>'+esc(c.rule)+'</b>：'+esc(c.detail)+'</div>';});
+      h+='</div>';
+    }
+  }
 
   // 排名锚点（API 模式提供）
   if(r.ranking){
@@ -361,6 +406,9 @@ function render(r){
     });
     h+='</div></details></div>';
   }
+
+  // 免责声明（知识库 §8，每份报告附带）
+  if(r.disclaimer)h+='<div class="disclaimer">'+esc(r.disclaimer)+'</div>';
 
   var res=$('result');res.innerHTML=h;res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
 }

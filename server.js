@@ -103,7 +103,7 @@ function readBody(req) {
 const routes = {
   'GET /health': (req, res) => sendJson(res, 200, {
     status: 'ok',
-    engineVersion: '2.2',
+    engineVersion: engine.engineVersion || 'unknown',
     dictVersion: dict.meta && dict.meta.version,
     ingredients: dict.ingredients.length
   }),

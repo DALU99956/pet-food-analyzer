@@ -104,7 +104,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 <script>window.__DICT__ = {
   "meta": {
     "name": "宠粮成分字典（重建版）",
-    "version": "1.3.0",
+    "version": "1.9.0",
     "note": "2026-08-06 由 PRODUCT_DOC.md / engine.js / learn-*.js 逆向重建。原 100+ 条目字典文件已丢失，本文件覆盖引擎全部引用 ID 与文档列出的常见成分；每条均带 reconstructed 标记，standard_limits 等法规字段为待补全占位，请人工核对后逐条恢复。",
     "reconstructed": true,
     "ruleGroups": {
@@ -140,7 +140,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       ],
       "plantProteinFill": [
         "ING020",
-        "ING021"
+        "ING021",
+        "ING187"
       ],
       "grainTop": [
         "ING032",
@@ -271,7 +272,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "GO",
       "NOW",
       "ZIWI",
-      "K9"
+      "K9",
+      "网易天成",
+      "力狼",
+      "LILANG",
+      "领先",
+      "Toptrees"
     ]
   },
   "ingredients": [
@@ -282,7 +288,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "aliases": [
         "鸡肉",
         "冻鸡肉",
-        "chicken"
+        "chicken",
+        "酶解鲜鸡肉",
+        "冰鲜鸡肉"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -302,7 +310,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         "鸡胸肉粉",
         "chicken meal",
         "烘干鸡肉",
-        "风干鸡肉"
+        "风干鸡肉",
+        "无骨鸡肉粉",
+        "脱水家禽蛋白",
+        "冻鸡骨"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -318,7 +329,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name": "肉骨粉",
       "name_en": "Meat and Bone Meal",
       "aliases": [
-        "肉粉",
         "骨粉"
       ],
       "category": "protein_animal",
@@ -354,7 +364,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name_en": "Duck Meal",
       "aliases": [
         "鸭粉",
-        "duck meal"
+        "duck meal",
+        "无骨鸭肉粉"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -405,7 +416,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name": "三文鱼粉",
       "name_en": "Salmon Meal",
       "aliases": [
-        "三文鱼粉",
         "鲑鱼粉",
         "salmon meal"
       ],
@@ -690,7 +700,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "score_impact": -2,
       "description": "合成抗氧化剂。",
       "advantage": "成本低、抗氧化效果好",
-      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "disadvantage": "IARC 2B 类（可能对人致癌），安全性有争议，AAFCO/FEDIAF 建议避开",
       "standard_limits": "待补全",
       "reconstructed": true
     },
@@ -706,7 +716,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "score_impact": -2,
       "description": "合成抗氧化剂。",
       "advantage": "成本低、抗氧化效果好",
-      "disadvantage": "合成抗氧化剂，潜在致癌争议，AAFCO/FEDIAF 建议避开",
+      "disadvantage": "IARC 2B 类（可能对人致癌），安全性有争议，AAFCO/FEDIAF 建议避开",
       "standard_limits": "待补全",
       "reconstructed": true
     },
@@ -832,11 +842,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         "propylene glycol"
       ],
       "category": "vitamin_mineral",
-      "risk_level": "banned",
-      "score_impact": -3,
-      "description": "保水/软化剂，猫粮禁用成分。",
+      "risk_level": "warning",
+      "score_impact": -2,
+      "description": "保水/软化剂。FDA 禁止用于猫粮；犬粮中允许使用但需关注。",
       "advantage": "保水、软化口感",
-      "disadvantage": "猫粮法规禁用，犬猫均有溶血风险争议，一票否决",
+      "disadvantage": "对猫有溶血毒性（FDA 禁止用于猫粮）；犬长期摄入的安全性存在争议",
       "standard_limits": "待补全",
       "reconstructed": true
     },
@@ -1111,8 +1121,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name": "嗜酸乳杆菌",
       "name_en": "Lactobacillus acidophilus",
       "aliases": [
-        "乳酸菌",
-        "益生菌"
+        "乳酸菌"
       ],
       "category": "other",
       "risk_level": "safe",
@@ -1196,10 +1205,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "id": "ING142",
       "name": "肉骨粉（未标动物来源）",
       "name_en": "Unspecified Meat and Bone Meal",
-      "aliases": [
-        "骨粉",
-        "肉粉"
-      ],
+      "aliases": [],
       "category": "protein_animal",
       "risk_level": "warning",
       "score_impact": -1,
@@ -1232,7 +1238,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name_en": "Fresh Chicken Liver",
       "aliases": [
         "鸡肝",
-        "chicken liver"
+        "chicken liver",
+        "冻鸡肝",
+        "冰鲜鸡肝"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -1249,7 +1257,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name_en": "Fresh Chicken Heart",
       "aliases": [
         "鸡心",
-        "chicken heart"
+        "chicken heart",
+        "冰鲜鸡心"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -1265,8 +1274,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name": "禽肉骨粉（未标来源）",
       "name_en": "Unspecified Poultry Bone Meal",
       "aliases": [
-        "禽骨粉",
-        "骨粉"
+        "禽骨粉"
       ],
       "category": "protein_animal",
       "risk_level": "warning",
@@ -1370,7 +1378,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name_en": "Beet Pulp",
       "aliases": [
         "甜菜渣",
-        "beet pulp"
+        "beet pulp",
+        "甜菜浆"
       ],
       "category": "carbohydrate",
       "risk_level": "safe",
@@ -1492,7 +1501,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "name": "丝兰提取物",
       "name_en": "Yucca Extract",
       "aliases": [
-        "丝兰"
+        "丝兰",
+        "丝兰粉",
+        "丝兰萃取物"
       ],
       "category": "other",
       "risk_level": "safe",
@@ -1566,7 +1577,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "aliases": [
         "深海鱼油",
         "鳀鱼油",
-        "沙丁鱼油"
+        "沙丁鱼油",
+        "Epax鱼油"
       ],
       "category": "fat_oil",
       "risk_level": "safe",
@@ -1583,7 +1595,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "aliases": [
         "蛋黄",
         "鸡蛋黄粉",
-        "全蛋粉"
+        "全蛋粉",
+        "冻干蛋黄"
       ],
       "category": "protein_animal",
       "risk_level": "safe",
@@ -1730,7 +1743,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "aliases": [
         "紫薯块",
         "紫薯粉",
-        "紫甘薯"
+        "紫甘薯",
+        "紫薯干"
       ],
       "category": "carbohydrate",
       "risk_level": "safe",
@@ -1766,7 +1780,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         "蔓越莓干",
         "蔓越橘",
         "莫越莓",
-        "越橘"
+        "越橘",
+        "蔓越莓粉"
       ],
       "category": "other",
       "risk_level": "safe",
@@ -1799,7 +1814,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "aliases": [
         "膳食纤维",
         "纤维素粉",
-        "粉末纤维素"
+        "粉末纤维素",
+        "蔬菜纤维"
       ],
       "category": "other",
       "risk_level": "caution",
@@ -1900,11 +1916,1070 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       "disadvantage": "酸度高，用量应极小",
       "score_impact": 0,
       "learned": true
+    },
+    {
+      "id": "ING187",
+      "name": "豆粕",
+      "name_en": "Soybean Meal",
+      "aliases": [
+        "大豆粕",
+        "豆饼"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "大豆榨油后的粕类副产品，廉价植物蛋白。",
+      "advantage": "蛋白含量高，价格低廉",
+      "disadvantage": "植物蛋白吸收率低，常作填充物拉高标称蛋白；豆类占比高与 DCM 争议相关",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING188",
+      "name": "牛肉骨粉",
+      "name_en": "Beef Bone Meal",
+      "aliases": [
+        "牛骨粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "caution",
+      "description": "牛骨及组织加工粉，来源明确（牛）。",
+      "advantage": "来源标注明确的骨源蛋白",
+      "disadvantage": "骨骼占比不透明时灰分偏高，钙磷比例需关注",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING189",
+      "name": "红豆",
+      "name_en": "Red Bean",
+      "aliases": [
+        "赤小豆",
+        "红小豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "豆类碳水，无谷粮常用。",
+      "advantage": "植物蛋白与纤维兼具，升糖低于谷物",
+      "disadvantage": "豆类占比过高与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING190",
+      "name": "啤酒酵母粉",
+      "name_en": "Brewer's Yeast",
+      "aliases": [
+        "啤酒酵母",
+        "酵母粉",
+        "酵母",
+        "酵母及酵母提取物",
+        "酿酒酵母提取物",
+        "酿酒酵母(布拉迪)",
+        "布拉迪酵母"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "啤酒酿造副产酵母，天然 B 族维生素来源。",
+      "advantage": "富含 B 族维生素与蛋白，适口性佳",
+      "disadvantage": "个别犬猫对其过敏；含嘌呤",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING191",
+      "name": "西蓝花粉",
+      "name_en": "Broccoli Powder",
+      "aliases": [
+        "西兰花粉",
+        "西蓝花",
+        "新鲜西兰花"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "西兰花干燥制粉，蔬菜营养来源。",
+      "advantage": "维生素与膳食纤维，天然抗氧化",
+      "disadvantage": "添加量通常较小，象征性成分",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING192",
+      "name": "甘蓝粉",
+      "name_en": "Kale Powder",
+      "aliases": [
+        "羽衣甘蓝粉",
+        "甘蓝"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "甘蓝/羽衣甘蓝干燥制粉。",
+      "advantage": "维生素 K/C 与叶绿素，superfood 卖点",
+      "disadvantage": "实际添加量小，营销意义大于营养意义",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING193",
+      "name": "草莓粉",
+      "name_en": "Strawberry Powder",
+      "aliases": [
+        "草莓干"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "草莓干燥制粉，风味与维生素来源。",
+      "advantage": "天然风味改善适口性",
+      "disadvantage": "添加量小，象征性成分",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING194",
+      "name": "山楂粉",
+      "name_en": "Hawthorn Powder",
+      "aliases": [
+        "山楂"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "山楂干燥制粉，传统消食食材。",
+      "advantage": "有机酸助消化，传统开胃",
+      "disadvantage": "酸度高，用量应小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING195",
+      "name": "苹果粉",
+      "name_en": "Apple Powder",
+      "aliases": [
+        "苹果干",
+        "新鲜苹果"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "苹果干燥制粉，果胶与风味来源。",
+      "advantage": "果胶纤维温和护肠，天然甜味",
+      "disadvantage": "含糖，添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING196",
+      "name": "乳钙",
+      "name_en": "Milk Calcium",
+      "aliases": [
+        "乳矿物盐",
+        "牛奶钙"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "乳制品提取的钙补充剂。",
+      "advantage": "高吸收率钙源，配比磷使用",
+      "disadvantage": "需与磷/VD 平衡，过量有结石风险",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING197",
+      "name": "奶酪粉",
+      "name_en": "Cheese Powder",
+      "aliases": [
+        "芝士粉",
+        "奶酪"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "奶酪干燥制粉，风味与蛋白来源。",
+      "advantage": "乳蛋白与风味，适口性佳",
+      "disadvantage": "乳制品过敏个体需留意；含盐/脂肪",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING198",
+      "name": "鸡肉肉松",
+      "name_en": "Chicken Floss",
+      "aliases": [
+        "鸡肉松"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肉脱水打松的零食状成分。",
+      "advantage": "纯肉蛋白来源，适口性好",
+      "disadvantage": "加工形态水分低，需关注盐/糖添加",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING199",
+      "name": "鸡肉鳕鱼粒",
+      "name_en": "Chicken & Cod Bites",
+      "aliases": [
+        "鸡肉鳕鱼"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肉与鳕鱼混合的冻干/脱水粒。",
+      "advantage": "双源动物蛋白（禽+鱼）",
+      "disadvantage": "混合成分，比例不透明",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING200",
+      "name": "雪梨",
+      "name_en": "Asian Pear",
+      "aliases": [
+        "阳梨",
+        "阳梨干",
+        "梨",
+        "鸭梨"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "梨果肉，润肺生津。",
+      "advantage": "水分高，天然润燥",
+      "disadvantage": "糖分偏高，过量影响血糖",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING201",
+      "name": "苜蓿",
+      "name_en": "Alfalfa",
+      "aliases": [
+        "苜蓿草",
+        "苜蓿草颗粒",
+        "紫花苜蓿"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "苜蓿干草草本，纤维来源。",
+      "advantage": "天然纤维与维生素 K",
+      "disadvantage": "豆科植物，与 DCM 争议相关（豆类总量）",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING202",
+      "name": "金银花",
+      "name_en": "Honeysuckle",
+      "aliases": [
+        "金银花提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "金银花干燥，传统清热草本。",
+      "advantage": "传统清热，草本功能性",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING203",
+      "name": "番茄",
+      "name_en": "Tomato",
+      "aliases": [
+        "西红柿",
+        "番茄粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "番茄果肉，茄红素来源。",
+      "advantage": "茄红素与维生素 C，天然抗氧化",
+      "disadvantage": "酸性，过量可能刺激肠胃",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING204",
+      "name": "菊花",
+      "name_en": "Chrysanthemum",
+      "aliases": [
+        "菊花粉",
+        "杭菊"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "菊花干燥，清热草本。",
+      "advantage": "传统清热明目",
+      "disadvantage": "宠物临床证据有限",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING205",
+      "name": "万寿菊",
+      "name_en": "Marigold",
+      "aliases": [
+        "万寿菊粉",
+        "万寿菊提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "万寿菊干燥，含叶黄素。",
+      "advantage": "叶黄素来源，眼健康（猫尤其有意义）",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING206",
+      "name": "桑葚",
+      "name_en": "Mulberry",
+      "aliases": [
+        "桑葚干",
+        "桑果"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "桑树果实干燥。",
+      "advantage": "花青素与膳食纤维",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING207",
+      "name": "芋头",
+      "name_en": "Taro",
+      "aliases": [
+        "芋头粉",
+        "香芋"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "芋头块茎，无谷粮常用碳水。",
+      "advantage": "低脂碳水，升糖适中",
+      "disadvantage": "含草酸钙，过量可能结石",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING208",
+      "name": "鲜鹅肉",
+      "name_en": "Fresh Goose Meat",
+      "aliases": [
+        "鲜鹅",
+        "鹅肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鲜鹅肉，禽类蛋白。",
+      "advantage": "鲜禽蛋白，高营养密度",
+      "disadvantage": "脂肪含量较高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING209",
+      "name": "鲜乌鸡",
+      "name_en": "Fresh Silkie Chicken",
+      "aliases": [
+        "乌鸡肉",
+        "乌鸡"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "乌鸡鲜肉，高蛋白低脂。",
+      "advantage": "低脂鲜禽蛋白，黑毛含黑色素",
+      "disadvantage": "稀有原料，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING210",
+      "name": "冻鹌鹑",
+      "name_en": "Frozen Quail",
+      "aliases": [
+        "鹌鹑",
+        "鹌鹑肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鹌鹑肉禽类蛋白。",
+      "advantage": "低脂高蛋白稀有禽类，适口性佳",
+      "disadvantage": "稀有，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING211",
+      "name": "谷朊粉",
+      "name_en": "Wheat Gluten",
+      "aliases": [
+        "面筋粉",
+        "小麦面筋"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "小麦蛋白提取物，纯植物蛋白。",
+      "advantage": "高蛋白拉高标称值",
+      "disadvantage": "廉价植物蛋白填充；豆类+谷物叠加与 DCM 争议相关",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING212",
+      "name": "喷雾干燥血浆蛋白粉",
+      "name_en": "Spray-Dried Plasma Protein",
+      "aliases": [
+        "血浆蛋白粉",
+        "喷雾干燥鸭血浆蛋白粉",
+        "喷雾干燥鸡血浆蛋白粉",
+        "动物血浆蛋白"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "动物血液分离喷雾干燥的血浆蛋白。",
+      "advantage": "高吸收率动物蛋白，含免疫球蛋白",
+      "disadvantage": "来源动物不明确时透明度降低",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING213",
+      "name": "卵磷脂",
+      "name_en": "Lecithin",
+      "aliases": [
+        "大豆卵磷脂",
+        "蛋黄卵磷脂",
+        "磷脂"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "磷脂类乳化剂/健毛添加剂。",
+      "advantage": "支持脑/神经系统与皮肤健康",
+      "disadvantage": "罕见过敏源",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING214",
+      "name": "L-肉碱",
+      "name_en": "L-Carnitine",
+      "aliases": [
+        "左旋肉碱",
+        "肉碱"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "氨基酸衍生物，促进脂肪代谢。",
+      "advantage": "支持心肌功能与体重管理",
+      "disadvantage": "健康犬不需额外补充",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING215",
+      "name": "葡萄糖胺盐酸盐",
+      "name_en": "Glucosamine HCl",
+      "aliases": [
+        "葡萄糖胺",
+        "氨糖",
+        "盐酸氨基葡萄糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "氨基糖，关节软骨营养。",
+      "advantage": "关节保健主流成分，配合软骨素效果更佳",
+      "disadvantage": "来源（甲壳类）过敏需留意",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING216",
+      "name": "迷迭香",
+      "name_en": "Rosemary",
+      "aliases": [
+        "迷迭香提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "迷迭香草本，天然抗氧化剂。",
+      "advantage": "天然防腐/抗氧化替代 BHA/BHT",
+      "disadvantage": "宠物用量需控制",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING217",
+      "name": "甘草",
+      "name_en": "Licorice",
+      "aliases": [
+        "甘草粉",
+        "甘草提取物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "甘草根干燥，传统草本。",
+      "advantage": "传统护胃润喉",
+      "disadvantage": "含甘草酸，长期大量可能影响电解质",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING218",
+      "name": "全干蛋粉",
+      "name_en": "Dried Whole Egg",
+      "aliases": [
+        "全蛋粉",
+        "蛋粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "全蛋干燥，蛋黄+蛋白全营养。",
+      "advantage": "高吸收率蛋白与卵磷脂",
+      "disadvantage": "罕见蛋类过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING219",
+      "name": "小麦粉",
+      "name_en": "Wheat Flour",
+      "aliases": [
+        "全小麦粉",
+        "小麦面粉"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "caution",
+      "description": "小麦研磨粉，碳水来源。",
+      "advantage": "碳水与植物蛋白拉高标称值",
+      "disadvantage": "含麸质，敏感个体不耐受",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING220",
+      "name": "冻干鸡肉",
+      "name_en": "Freeze-Dried Chicken",
+      "aliases": [
+        "冻干鸡肉碎",
+        "冻干鸭肉",
+        "冻干鸭胸肉",
+        "BARF冻干",
+        "冻干鸭",
+        "冻鸭胸肉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "冷冻干燥的鸡肉/鸭肉，保鲜营养与风味。",
+      "advantage": "低温锁鲜，高蛋白，高吸收",
+      "disadvantage": "稀有原料，价格高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING221",
+      "name": "冻干鸡肝",
+      "name_en": "Freeze-Dried Chicken Liver",
+      "aliases": [
+        "冻干鸭肝",
+        "冻鸡心",
+        "冻鸭肝"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "冻干鸡/鸭肝，高营养密度。",
+      "advantage": "天然维生素 A、铁、牛磺酸",
+      "disadvantage": "维 A 含量高，过量需控制",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING222",
+      "name": "冻干南极磷虾",
+      "name_en": "Freeze-Dried Antarctic Krill",
+      "aliases": [
+        "南极磷虾粉",
+        "冻干磷虾"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "南极磷虾冷冻干燥，高 Omega-3。",
+      "advantage": "天然虾青素+Omega-3，适口性极佳",
+      "disadvantage": "甲壳类过敏个体不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING223",
+      "name": "大豆油",
+      "name_en": "Soybean Oil",
+      "aliases": [
+        "豆油",
+        "大豆植物油"
+      ],
+      "category": "fat_oil",
+      "risk_level": "safe",
+      "description": "大豆提取食用油，脂肪来源。",
+      "advantage": "脂肪与必需脂肪酸",
+      "disadvantage": "豆类原料，与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING224",
+      "name": "鸡肝粉",
+      "name_en": "Chicken Liver Powder",
+      "aliases": [
+        "肝脏粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "鸡肝干燥制粉，高营养。",
+      "advantage": "天然维生素 A、铁、牛磺酸",
+      "disadvantage": "维 A 含量高",
+      "score_impact": 2,
+      "learned": true
+    },
+    {
+      "id": "ING225",
+      "name": "火鸡肉粉",
+      "name_en": "Turkey Meal",
+      "aliases": [
+        "火鸡肉",
+        "火鸡",
+        "火鸡粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "火鸡肉粉，低敏禽肉蛋白。",
+      "advantage": "禽类低敏蛋白，鸡肉过敏替代",
+      "disadvantage": "稀有原料",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING226",
+      "name": "金枪鱼",
+      "name_en": "Tuna",
+      "aliases": [
+        "吞拿鱼",
+        "金枪鱼粉"
+      ],
+      "category": "protein_animal",
+      "risk_level": "safe",
+      "description": "金枪鱼鱼/鱼粉，海洋蛋白。",
+      "advantage": "高蛋白海洋鱼，适口性佳",
+      "disadvantage": "汞残留风险（大型鱼）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING227",
+      "name": "植物分离蛋白",
+      "name_en": "Plant Protein Isolate",
+      "aliases": [
+        "植物蛋白粉",
+        "L.I.P.高易消化蛋白",
+        "高易消化蛋白"
+      ],
+      "category": "protein_plant",
+      "risk_level": "caution",
+      "description": "植物源高纯度蛋白提取物（豆/豌豆/小麦等）。",
+      "advantage": "高蛋白含量，部分厂家专利工艺",
+      "disadvantage": "植物蛋白吸收率低于动物蛋白；豆类与 DCM 争议相关",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING228",
+      "name": "植物乳杆菌",
+      "name_en": "Lactobacillus Plantarum",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "植物乳杆菌，肠道益生菌。",
+      "advantage": "肠道菌群调节，免疫支持",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING229",
+      "name": "凝结芽孢杆菌",
+      "name_en": "Bacillus Coagulans",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "凝结芽孢杆菌，肠道益生菌。",
+      "advantage": "耐高温益生菌，肠道调节",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING230",
+      "name": "地衣芽孢杆菌",
+      "name_en": "Bacillus Licheniformis",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "地衣芽孢杆菌，益生菌。",
+      "advantage": "肠道调节，与其他益生菌协同",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING231",
+      "name": "罗伊氏乳杆菌",
+      "name_en": "Lactobacillus Reuteri",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "罗伊氏乳杆菌，专利益生菌。",
+      "advantage": "口腔与肠道菌群调节",
+      "disadvantage": "罕见菌株不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING232",
+      "name": "乳酸肠球菌",
+      "name_en": "Enterococcus Lactis",
+      "aliases": [
+        "干乳酸肠球菌发酵产品"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "乳酸肠球菌发酵产品，益生菌。",
+      "advantage": "发酵工艺菌，肠道调节",
+      "disadvantage": "肠球菌类偶有争议（极少）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING233",
+      "name": "屎肠球菌",
+      "name_en": "Enterococcus Faecium",
+      "aliases": [
+        "干屎肠球菌发酵产品"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "屎肠球菌发酵产品，益生菌。",
+      "advantage": "宠物粮经典益生菌，肠道调节",
+      "disadvantage": "肠球菌类偶有争议（极少）",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING234",
+      "name": "黑曲霉",
+      "name_en": "Aspergillus Niger",
+      "aliases": [
+        "干黑曲霉发酵产品",
+        "黑曲霉发酵物"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "黑曲霉发酵产物，含酶类。",
+      "advantage": "天然酶类（蛋白酶/植酸酶），助消化",
+      "disadvantage": "罕见过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING235",
+      "name": "米麴霉",
+      "name_en": "Aspergillus Oryzae",
+      "aliases": [
+        "干米麴菌发酵产品",
+        "米曲霉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "米麴霉发酵产物，含酶类。",
+      "advantage": "天然酶类，助消化",
+      "disadvantage": "罕见过敏",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING236",
+      "name": "车前子",
+      "name_en": "Psyllium",
+      "aliases": [
+        "洋车前子壳",
+        "洋车前子壳及籽",
+        "车前子壳"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "车前子壳纤维，传统止泻/通便。",
+      "advantage": "天然水溶性纤维，调节肠道",
+      "disadvantage": "需配合大量饮水",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING237",
+      "name": "菊苣",
+      "name_en": "Chicory",
+      "aliases": [
+        "菊苣根粉",
+        "干菊苣根粉",
+        "菊粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "菊苣根，菊粉（益生元）来源。",
+      "advantage": "菊粉益生元，肠道益生菌能量",
+      "disadvantage": "过量可能胀气",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING238",
+      "name": "胡萝卜粉",
+      "name_en": "Carrot Powder",
+      "aliases": [],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "胡萝卜干燥制粉，β-胡萝卜素来源。",
+      "advantage": "维生素 A 前体，肠道健康",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING239",
+      "name": "青萝卜",
+      "name_en": "Green Radish",
+      "aliases": [
+        "白萝卜",
+        "萝卜"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "萝卜块茎，纤维来源。",
+      "advantage": "维生素 C 与膳食纤维",
+      "disadvantage": "含硫化合物，过量可能胀气",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING240",
+      "name": "芹菜",
+      "name_en": "Celery",
+      "aliases": [
+        "芹菜粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "芹菜茎叶，纤维与维生素。",
+      "advantage": "低热量，含抗氧化物",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING241",
+      "name": "白菜",
+      "name_en": "Napa Cabbage",
+      "aliases": [
+        "大白菜"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "白菜叶菜，纤维来源。",
+      "advantage": "低热量，维生素 C 与 K",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING242",
+      "name": "黄瓜",
+      "name_en": "Cucumber",
+      "aliases": [
+        "黄瓜粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "黄瓜果蔬，水分来源。",
+      "advantage": "高水分、低热量",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING243",
+      "name": "秋葵",
+      "name_en": "Okra",
+      "aliases": [
+        "秋葵粉",
+        "黄秋葵"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "秋葵嫩果，纤维与多糖。",
+      "advantage": "可溶性膳食纤维，护肠",
+      "disadvantage": "添加量小",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING244",
+      "name": "香蕉",
+      "name_en": "Banana",
+      "aliases": [
+        "香蕉粉"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "香蕉果肉，钾与糖来源。",
+      "advantage": "高钾，天然糖与纤维",
+      "disadvantage": "糖分偏高",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING245",
+      "name": "青豆",
+      "name_en": "Green Peas",
+      "aliases": [
+        "豌豆",
+        "青豌豆"
+      ],
+      "category": "carbohydrate",
+      "risk_level": "safe",
+      "description": "未成熟豌豆，碳水+蛋白来源。",
+      "advantage": "升糖低，蛋白纤维兼具",
+      "disadvantage": "添加量小",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING246",
+      "name": "松软干酪",
+      "name_en": "Cottage Cheese",
+      "aliases": [
+        "奶酪",
+        "白干酪"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "松软干酪，乳蛋白来源。",
+      "advantage": "高乳蛋白与钙，适口性佳",
+      "disadvantage": "乳制品过敏个体不耐受",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING247",
+      "name": "多聚磷酸铵",
+      "name_en": "Ammonium Polyphosphate",
+      "aliases": [],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "description": "多聚磷酸铵，磷源添加剂。",
+      "advantage": "磷补充",
+      "disadvantage": "过量磷导致钙磷失衡/肾负担",
+      "score_impact": -1,
+      "learned": true
+    },
+    {
+      "id": "ING248",
+      "name": "矿物质",
+      "name_en": "Mineral Premix",
+      "aliases": [
+        "矿物元素",
+        "矿物质预混料"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "caution",
+      "description": "矿物质预混料（铁/铜/锰/锌/碘/硒等）。",
+      "advantage": "必需微量元素补充",
+      "disadvantage": "未明确具体种类，透明度低",
+      "score_impact": 0,
+      "learned": true
+    },
+    {
+      "id": "ING249",
+      "name": "DL-蛋氨酸",
+      "name_en": "DL-Methionine",
+      "aliases": [
+        "蛋氨酸"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "必需氨基酸添加剂（家禽料常用）。",
+      "advantage": "必需氨基酸平衡",
+      "disadvantage": "过量酸度过高",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING250",
+      "name": "L-赖氨酸",
+      "name_en": "L-Lysine",
+      "aliases": [
+        "赖氨酸"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "必需氨基酸添加剂。",
+      "advantage": "必需氨基酸平衡（犬粮第一限制）",
+      "disadvantage": "过量不耐受",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING251",
+      "name": "氯化胆碱",
+      "name_en": "Choline Chloride",
+      "aliases": [
+        "胆碱"
+      ],
+      "category": "vitamin_mineral",
+      "risk_level": "safe",
+      "description": "胆碱补充剂。",
+      "advantage": "必需 B 族维生素，参与脂代谢",
+      "disadvantage": "罕见过量反应",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING252",
+      "name": "免疫多糖",
+      "name_en": "Immunopolysaccharide",
+      "aliases": [
+        "β-葡聚糖",
+        "免疫多聚糖"
+      ],
+      "category": "other",
+      "risk_level": "safe",
+      "description": "免疫支持多糖（β-葡聚糖/果聚糖等）。",
+      "advantage": "免疫调节，支持免疫系统",
+      "disadvantage": "效果依赖剂量与来源",
+      "score_impact": 1,
+      "learned": true
+    },
+    {
+      "id": "ING253",
+      "name": "宠物饲料复合调味料",
+      "name_en": "Pet Food Compound Flavoring",
+      "aliases": [
+        "复合调味料",
+        "饲料调味料"
+      ],
+      "category": "additive_color",
+      "risk_level": "caution",
+      "description": "复合调味料（适口性增强）。",
+      "advantage": "提升适口性",
+      "disadvantage": "诱导进食可能掩盖原料品质问题",
+      "score_impact": -1,
+      "learned": true
     }
   ]
 }
 ;</script>
-<script>// 宠粮成分分析引擎 v2.3 — 同构核心模块（Node.js / 浏览器共用）
+<script>// 宠粮成分分析引擎 v2.4 — 同构核心模块（Node.js / 浏览器共用）
 //
 // Node.js 用法:
 //   const { analyze } = require('./engine');
@@ -1921,6 +2996,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 // v2.3 变更:
 //   - 评分规则的 ID 分组改为数据驱动：读取 dict.meta.ruleGroups，新增成分无需改引擎
 //   - 支持 species: '猫' —— 牛磺酸一票否决、丙二醇加重扣分、谷物容忍度更低
+//
+// v2.4 变更（融合 ingredient-knowledge-base.md 规则书）:
+//   - 新增成分分析保证值解析：粗蛋白/粗脂肪/粗纤维/水分/粗灰分，对照 GB/T 31216/31217 国标
+//     粗蛋白达标 +5、超国标 1.2 倍再 +5（蛋白质维度）；低于国标触发红线（总分压至 D 区间）
+//   - 新增红线机制 redLines：critical 压至 34（F）/ major 压至 49（D）
+//     critical：猫粮丙二醇、亚硝酸钠类禁用成分、猫粮牛磺酸缺失；major：粗蛋白低于国标
+//   - 分值按知识库校准：BHA/BHT -10→-15；丙二醇犬 -20→-10（猫仍红线）；
+//     复合调味料/口味增强剂 -4→-10；焦糖色素 -5；动物水解物直接标注 -10 且记合规问题
+//   - 新增合规检查 compliance：动物水解物标注违规、仅标「X肉」未标加工方式、降序异常
+//   - 新增 score.trafficLight 红绿灯（🟢≥80 / 🟡60-79 / 🔴<60）与 disclaimer 免责声明
+//   - 文案合规：去除「潜在致癌物」定性表述，改为「IARC 2B 类争议成分」
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -1972,6 +3058,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   // 品牌库：粘贴文本首段若为品牌/产品名，自动剥离（不作为成分评分）
   var DEFAULT_BRANDS = ['麦富迪','皇家','渴望','爱肯拿','巅峰','诚实一口','伯纳天纯','鲜朗','比乐','疯狂小狗','冠能','耐威克','卫仕','蓝氏','网易严选','高爷家','阿飞和巴弟','有鱼','红狗','发育宝','宝路','伟嘉','希尔思','纽翠斯','百利','素力高','福摩','卡比','荒野盛宴'];
   var BRANDS = (dict.meta && dict.meta.brands) || DEFAULT_BRANDS;
+  // 营销/非成分噪音词：匹配到即归入 ignored，不污染「未识别成分」列表；品牌延展也用它防止吞掉"常卖价/原价"等
+  var IGNORE_RE = /(好评|评价|京东|天猫|淘宝|抖音|销量|旗舰|畅销|款式|净含量|保质期|生产日期|条形码|二维码|成分表|营养成分|保证值|宠物食品|系列|升级款|新包装|试吃装|额外添加|常卖价|原价|现价|活动价|促销价|秒杀价|到手价|官方价|参考价|建议零售价|市场价|零售价|抢购|限量|包邮|正品|直降|立减|优惠|促销|打折|预售价|价格|元\/|[¥￥]\d)/;
+  // 强营销词（阻止品牌延展吞入）；升级款/新包装等允许作为产品名变体
+  var STRONG_NOISE_RE = /(常卖价|原价|现价|促销价|秒杀价|到手价|抢购|限量|包邮|直降|立减|优惠|促销|打折|预售价|元\/|官方价|参考价|建议零售价|市场价|零售价|活动价)/;
 
   // 从文本中提取品牌/产品名，返回剥离后的配料表正文
   function extractBrand(text, explicitName) {
@@ -1998,12 +3088,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         // 不命中字典、不含百分比的后续词（最多 3 个；允许括号/数字，如「2.0升级款」）
         const dictHit = w => dict.ingredients.some(e => e.name === w || (e.aliases || []).includes(w));
         for (let i = 0; i < 3; i++) {
-          const nx = rest.match(/^\s+([^\s,，、;；|\/／%]{1,20})/);
+          const nx = rest.match(/^\s+([^\s,，、;；|\/／%]{1,18})(?=\s|$|[,，、;；|\/／%])/);
           if (!nx) break;
           const w = nx[1];
           // 以数字结尾（如「鲜鸡肉62」）说明是成分百分比前缀；
           // 含「（」但未以「）」结尾说明括号没闭合（与后续句子粘连被截断）→ 都立即停止
-          if (dictHit(w) || /%/.test(w) || /\d$/.test(w) ||
+          if (dictHit(w) || /%/.test(w) || /\d$/.test(w) || STRONG_NOISE_RE.test(w) ||
               ((w.indexOf('（') >= 0 || w.indexOf('(') >= 0) && !/[\）)]$/.test(w))) break;
           detected += ' ' + w;
           rest = rest.slice(nx[0].length);
@@ -2039,12 +3129,65 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   // 剂量/单位噪声 token（如 "200mg"、"kg"、"110亿CFU"），非成分，直接过滤
   var DOSE_RE = /^\d+(\.\d+)?\s*(mg|g|kg|μg|iu|cfu|亿|亿cfu)+$/i;
   var UNIT_RE = /^(mg|g|kg|μg|iu|cfu)$/i;
-  // 营销/非成分噪音词：匹配到即归入 ignored，不污染「未识别成分」列表
-  var IGNORE_RE = /(好评|评价|评价|京东|天猫|淘宝|抖音|销量|旗舰|畅销|款式|组方|配方|净含量|保质期|生产日期|条形码|二维码|成分表|营养成分|保证值|宠物食品|全价|成犬|幼犬|成猫|幼猫|系列|升级款|新包装|试吃装)/;
   // 剂量后缀剥离（括号内草本组方场景）：白术200mg/kg → 白术
   var DOSE_TAIL_RE = /\d+(\.\d+)?\s*(亿|万)?\s*(mg|g|kg|μg|iu|cfu|亿cfu)(\s*\/\s*(kg|g|mg|cfu))?/gi;
   // 已知后缀剥离（模糊匹配前）：枯草芽孢杆菌益生菌 → 枯草芽孢杆菌
   var SUFFIXES = ['益生菌', '提取物', '粉末', '干粉', '颗粒', '粉剂'];
+
+  // ── 成分分析保证值解析（知识库 §3.3 / §6）──
+  // 从文本中提取「粗蛋白≥32%」这类保证值，返回解析结果与剔除保证值后的配料正文
+  var GUAR_ITEM_RE = /(粗蛋白(?:质)?|粗脂肪|粗纤维|粗灰分|水分|钙|总磷|磷|牛磺酸|水溶性氯化物|赖氨酸)\s*(?:以[^(（]{1,8}[)）])?\s*([≥>≧≤<≦]{1,2})?\s*(\d+(?:\.\d+)?)\s*%/g;
+  // GB/T 31216-2014 犬粮 / GB/T 31217-2014 猫粮（以干物质计，知识库 §6 已核对核心数值）
+  var STANDARDS = {
+    '犬': { adult:  { protein: 18, fat: 5, fiber: 9, ash: 10 },
+            junior: { protein: 22, fat: 8, fiber: 9, ash: 10 } },
+    '猫': { adult:  { protein: 25, fat: 9, fiber: 9, ash: 10 },
+            junior: { protein: 28, fat: 9, fiber: 9, ash: 10 } }
+  };
+  var GUAR_KEY_MAP = { '粗蛋白': 'protein', '粗蛋白质': 'protein', '粗脂肪': 'fat', '粗纤维': 'fiber', '粗灰分': 'ash', '水分': 'moisture' };
+  var GUAR_NAME_MAP = { protein: '粗蛋白', fat: '粗脂肪', fiber: '粗纤维', ash: '粗灰分', moisture: '水分' };
+
+  function extractGuarantees(text, species) {
+    var stage = /(幼|孕|哺|奶糕|离乳|生长期)/.test(text) ? 'junior' : 'adult';
+    var stageAssumed = !/(幼|孕|哺|奶糕|离乳|生长期|成犬|成猫|老年|高龄)/.test(text);
+    var items = [];
+    var rest = String(text).replace(GUAR_ITEM_RE, function (m, name, op, val) {
+      var key = GUAR_KEY_MAP[name];
+      if (!key) return ','; // 钙/磷/牛磺酸等暂不参与国标对照，仅剔除防污染匹配
+      items.push({ key: key, name: GUAR_NAME_MAP[key], value: parseFloat(val), op: op || '≥' });
+      return ',';
+    });
+    if (items.length === 0) return { guarantees: null, rest: String(text) };
+    // 去重（同名多次出现取首次）
+    var seen = {}, uniq = [];
+    items.forEach(function (it) { if (!seen[it.key]) { seen[it.key] = 1; uniq.push(it); } });
+    var std = STANDARDS[species][stage];
+    uniq.forEach(function (it) {
+      if (it.key === 'protein') { it.standard = '≥' + std.protein + '%'; it.status = it.value >= std.protein ? 'pass' : 'fail'; }
+      else if (it.key === 'fat') { it.standard = '≥' + std.fat + '%'; it.status = it.value >= std.fat ? 'pass' : 'fail'; }
+      else if (it.key === 'fiber') { it.standard = '≤' + std.fiber + '%'; it.status = it.value <= std.fiber ? 'pass' : 'fail'; }
+      else if (it.key === 'ash') { it.standard = '≤' + std.ash + '%'; it.status = it.value <= std.ash ? 'pass' : 'fail'; }
+      else it.status = 'info'; // 水分无统一限值，仅展示
+    });
+    var protein = uniq.filter(function (it) { return it.key === 'protein'; })[0] || null;
+    return {
+      guarantees: {
+        stage: stage,
+        stageLabel: (species === '猫' ? (stage === 'junior' ? '幼猫/孕哺期' : '成年猫') : (stage === 'junior' ? '幼犬/孕哺期' : '成年犬')),
+        stageAssumed: stageAssumed,
+        standardRef: species === '猫' ? 'GB/T 31217-2014' : 'GB/T 31216-2014',
+        items: uniq,
+        protein: protein
+      },
+      rest: rest
+    };
+  }
+
+  // 仅标「X肉」未标加工方式（鲜/冻/干/熟）——知识库 §4.4/§5.2 标签合规问题
+  var BARE_MEAT_RE = /^(牛|羊|猪|鹿|兔|驴|马|禽|鱼|鸡|鸭|鹅)肉$|^肉类$/;
+
+  // 免责声明（知识库 §8 原文，每份报告附带）
+  var DISCLAIMER = '本报告基于产品公开配料表与标签信息的客观呈现，仅供参考，不构成医疗、营养或喂养建议。宠物个体差异大，具体喂养与健康问题请咨询执业兽医。文中品牌名仅为分析对象，不构成推荐或贬损。';
 
   function match(ingredientText) {
     // 1. 括号剂量提取：「益肠草本组方（白术200mg/kg、山药200mg/kg…）」→ 提取出草本主体；
@@ -2071,6 +3214,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       if (DOSE_RE.test(s) || UNIT_RE.test(s)) continue; // 过滤剂量/单位噪声
       s = s.replace(/^(kg|mg|g|cfu|iu)\s*/, ''); // 剥离粘连在词头的剂量残留（kg枯草芽孢杆菌…）
       if (!s) continue;
+      // 处理「成分名+剂量」粘连（如「乳钙100mg」→「乳钙」+「100mg」），便于剂量被过滤
+      s = s.replace(/([\u4e00-\u9fffA-Za-z]+?)(\d+(?:\.\d+)?(?:mg|g|kg|μg|iu|cfu|亿cfu))$/i, '$1, $2');
       // 孤立百分比段：前一个成分已有 % → 本段是无效残留（如「另含6% BARF…」的 6%），丢弃
       if (/^\d+[.]?\d*%$/.test(s) && /\d+[.]?\d*%/.test(lines[lines.length - 1])) continue;
       // 孤立百分比段合并回前一个成分（处理 "鲜鸡肉 20%" 空格分隔的情况）
@@ -2151,7 +3296,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     const isCat = species === '猫';
     // 品牌/产品名自动识别与剥离（不参与成分解析）
     const ext = extractBrand(ingredientText, name);
-    const parsed = match(ext.text);
+    // 成分分析保证值先剥离（避免「粗蛋白≥32%」污染成分匹配），随后参与达标评分
+    const gres = extractGuarantees(ext.text, species);
+    const parsed = match(gres.rest);
+    // 标记裸肉名（仅标「鸡肉/牛肉」未标加工方式，知识库 §4.4 标签违规；无论是否匹配到字典都标记）
+    parsed.forEach(p => { if (BARE_MEAT_RE.test(p.name)) p.bareMeat = true; });
     const matched = parsed.filter(p => p.entry);
     // 营销/噪音词归入 ignored：显示层与评分层都剔除（不影响第一位/覆盖率/成分总数）
     const ignored = parsed.filter(p => !p.entry && IGNORE_RE.test(p.name));
@@ -2165,16 +3314,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     const d = new Dims();
 
     // ── 蛋白质量 (max 40) ──
-    const first = active[0]; // 配料表真实第一位（营销噪音已剔除；未识别则 entry 为 null，避免 matched[0] 偏移）
+    const firstRaw = active[0]; // 首位原始位置（透明度判定用，未识别则诚实扣分）
+    const first = active.find(p => p.entry) || firstRaw; // 功能首位：容错跳过未识别成分，找首个已识别项
 
+    if (firstRaw) {
+      if (!firstRaw.entry) {
+        // 分级：营销噪音/包装碎片 → 扣分；未知品牌/产品名变体（已剥离过但留片段）→ 不扣分只提示
+        const isNoiseFirst = IGNORE_RE.test(firstRaw.name) || STRONG_NOISE_RE.test(firstRaw.name);
+        if (isNoiseFirst) {
+          d.sub('transparency', 3, `首位「${firstRaw.name}」为非成分内容`);
+        } else if (first && first !== firstRaw) {
+          // 首段是未知品牌/产品名片段但已识别到有效成分 → 不扣分，避免误伤真实评分
+          // 中性提示，让用户知道此处不识别
+        } else {
+          d.sub('transparency', 3, `首位「${firstRaw.name}」未在字典中识别`);
+        }
+      }
+    }
+    if (first && first !== firstRaw && !firstRaw.entry) {
+      // 首位是噪音/未识别，但找到了第一个已识别成分 —— 给出功能首位的正向结论
+      d.add('transparency', 1, `第一位有效成分「${first.entry.name}」可判断蛋白来源`);
+    }
     if (first) {
       if (!first.entry) {
-        // 第一位未在字典识别，无法判断蛋白来源质量，轻扣并提示
-        d.sub('protein', 5, `第一位「${first.name}」未识别，无法判断蛋白来源质量`);
-        d.sub('transparency', 3, '第一位成分未在字典中识别');
+        // 极端情况：所有 token 都未识别，无法判断蛋白来源质量
+        d.sub('protein', 5, `无法判断蛋白来源质量（无可识别成分）`);
       } else {
         const id = first.entry.id;
-        if (first.entry.category === 'protein_animal' && first.entry.risk_level === 'safe') {
+        if (first.bareMeat) {
+          // 仅标「鸡肉/牛肉」未标加工方式（鲜/冻/干/熟）：不给鲜肉加分，记透明度合规扣分
+          d.sub('transparency', 10, `仅标「${first.name}」未标加工方式（鲜/冻/干/熟），不符合标签规定`);
+        } else if (first.entry.category === 'protein_animal' && first.entry.risk_level === 'safe') {
           if (RG.freshProtein.includes(id) || RG.organMeat.includes(id)) d.add('protein', 15, `第一位「${first.entry.name}」为优质鲜肉/器官肉`);
           else if (RG.namedMeal.includes(id)) d.add('protein', 10, `第一位「${first.entry.name}」为明确来源肉粉`);
           else d.add('protein', 8, `第一位为动物蛋白来源`);
@@ -2184,6 +3354,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
           d.sub('protein', 15, `第一位不是动物蛋白`);
       }
     }
+    // 非首位的裸肉名同样记合规（不重复扣分，仅提示）
+    const bareMeatOthers = active.filter(p => p.bareMeat && p !== first);
     if (any(RG.organMeat)) d.add('protein', 4, '含器官肉（天然VA+牛磺酸来源）');
     if (inTop(5, RG.plantProteinFill)) d.sub('protein', 8, '前5位含植物蛋白填充（玉米蛋白粉/大豆蛋白）');
     else d.add('protein', 3, '前5位无植物蛋白填充');
@@ -2210,19 +3382,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     const carbPct = top5wPct.filter(p => p.entry.category === 'carbohydrate').reduce((s, p) => s + p.pct, 0);
     if (carbPct > 35) d.sub('carb', 4, `前5位碳水占比${carbPct}%偏高`);
 
-    // ── 添加剂安全 (max 20) ──
-    if (any(RG.bhaBht)) d.sub('additive', 10, '含BHA/BHT合成抗氧化剂（潜在致癌物）');
+    // ── 添加剂安全 (max 20) ── 分值已按知识库 §4 校准
+    const redLines = [];   // 红线：critical 压至 34(F) / major 压至 49(D)
+    const compliance = []; // 合规检查项（知识库 §5）
+    if (any(RG.bhaBht)) d.sub('additive', 15, '含BHA/BHT合成抗氧化剂（IARC 2B类，安全性有争议）');
     else if (any(RG.naturalPreservative)) d.add('additive', 3, '天然防腐体系（无BHA/BHT）');
 
-    if (!any(RG.vagueFlavor)) d.add('additive', 3, '无模糊诱食剂/焦糖色素');
-    else d.sub('additive', 4, '含诱食剂/焦糖色素');
+    // 诱食剂/色素按知识库拆分定级：动物水解物直接标注=标签违规 -10；复合调味料/口味增强剂 -10；焦糖色素 -5
+    const hasHydrolysate = has('ING050');
+    const hasFlavor = has('ING138') || has('ING253');
+    const hasCaramelColor = has('ING051');
+    if (!hasHydrolysate && !hasFlavor && !hasCaramelColor && !any(RG.vagueFlavor)) {
+      d.add('additive', 3, '无模糊诱食剂/焦糖色素');
+    } else {
+      if (hasHydrolysate) {
+        d.sub('additive', 10, '「动物水解物」直接出现在原料表（应标「复合调味料」）');
+        compliance.push({ rule: '诱食剂标注', status: 'issue', detail: '配料表直接标注「动物水解物」，按《宠物饲料标签规定》应标为「复合调味料」，属标签违规' });
+      }
+      if (hasFlavor) d.sub('additive', 10, '含复合调味料/口味增强剂（适口性靠添加剂而非食材）');
+      if (hasCaramelColor) d.sub('additive', 5, '含人工色素/焦糖色素（无营养必要）');
+      if (!hasHydrolysate && !hasFlavor && !hasCaramelColor) d.sub('additive', 4, '含诱食剂/焦糖色素');
+    }
 
     if (any(RG.ethoxyquin)) d.sub('additive', 4, '含乙氧基喹啉（EU已禁用）');
     if (any(RG.sucrose)) d.sub('additive', 5, '含蔗糖（零营养纯热量）');
     if (any(RG.carrageenan)) d.sub('additive', 2, '含卡拉胶（肠胃敏感犬猫需留意）');
-    if (any(RG.banned)) d.sub('additive', 20, '含禁用成分（丙二醇/亚硝酸钠）');
-    // 丙二醇可致猫溶血性贫血，猫粮加重扣分（合计 -25）
-    if (isCat && any(RG.propyleneGlycol)) d.sub('additive', 5, '丙二醇对猫有溶血毒性，猫粮禁用');
+    // 禁用成分（亚硝酸钠等，丙二醇单独按物种处理）：红线 critical
+    const bannedHard = RG.banned.filter(id => !RG.propyleneGlycol.includes(id));
+    if (any(bannedHard)) {
+      d.sub('additive', 20, '含禁用成分（亚硝酸钠）');
+      redLines.push({ rule: '禁用成分', severity: 'critical', detail: '配料含亚硝酸钠等禁用成分，属《饲料原料目录》之外的违禁物质' });
+    }
+    // 丙二醇：猫粮禁用（FDA，红线 critical）；犬粮可用但需关注 -10（知识库 §4.1）
+    if (any(RG.propyleneGlycol)) {
+      if (isCat) {
+        d.sub('additive', 25, '丙二醇对猫有溶血毒性，FDA禁止用于猫粮');
+        redLines.push({ rule: '猫粮含丙二醇', severity: 'critical', detail: '丙二醇可致猫溶血性贫血，FDA 禁止用于猫粮' });
+      } else {
+        d.sub('additive', 10, '含丙二醇（猫粮禁用；犬粮可用但需关注）');
+      }
+    }
 
     // ── 透明度 (max 15) ──
     if (any(RG.vagueSource))
@@ -2233,6 +3432,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
       d.add('transparency', 3, '脂肪来源标注明确');
     if (active.length > 0 && matched.length / active.length > 0.8)
       d.add('transparency', 2, `配料表覆盖率${Math.round(matched.length/active.length*100)}%`);
+
+    // ── 成分分析保证值达标（知识库 §3.3，数据已在 match 前剥离）──
+    const guar = gres.guarantees;
+    if (guar) {
+      const std = STANDARDS[species][guar.stage];
+      const gp = guar.protein;
+      if (gp) {
+        if (gp.value >= std.protein) {
+          d.add('protein', 5, `粗蛋白保证值 ${gp.value}% 达国标（${guar.standardRef} ${guar.stageLabel} ≥${std.protein}%）`);
+          if (gp.value >= std.protein * 1.2)
+            d.add('protein', 5, `粗蛋白保证值超出国标 20% 以上`);
+        } else {
+          d.sub('protein', 10, `粗蛋白保证值 ${gp.value}% 低于国标（${guar.standardRef} ${guar.stageLabel} ≥${std.protein}%）`);
+          redLines.push({ rule: '粗蛋白低于国标', severity: 'major', detail: `粗蛋白保证值 ${gp.value}% 低于 ${guar.standardRef} ${guar.stageLabel}最低要求 ${std.protein}%` });
+        }
+      }
+      const failItems = guar.items.filter(it => it.status === 'fail' && it.key !== 'protein');
+      if (failItems.length > 0)
+        compliance.push({ rule: '保证值达标', status: 'issue', detail: failItems.map(it => `${it.name}${it.value}%（标准${it.standard}）`).join('、') + ' 未达国标' });
+      if (guar.items.length >= 4) d.add('transparency', 2, `保证值标注完整（${guar.items.length} 项）`);
+    }
+
+    // ── 合规检查（知识库 §5 可检测项）──
+    if (bareMeatOthers.length > 0)
+      compliance.push({ rule: '加工方式标注', status: 'issue', detail: `「${bareMeatOthers.map(p => p.name).join('」「')}」仅标肉类名称，未标加工方式（鲜/冻/干/熟），不符合《宠物饲料标签规定》` });
+    const withPct = active.filter(p => p.pct != null);
+    if (withPct.length >= 3) {
+      let ascending = true;
+      for (let i = 1; i < withPct.length; i++) if (withPct[i].pct < withPct[i - 1].pct) { ascending = false; break; }
+      if (ascending && withPct[withPct.length - 1].pct > withPct[0].pct)
+        compliance.push({ rule: '降序排列', status: 'issue', detail: '标注百分比的成分未按加入量降序排列，疑似标签违规（国标强制降序）' });
+    }
+    if (!guar)
+      compliance.push({ rule: '保证值', status: 'info', detail: '未检出成分分析保证值（粗蛋白/粗脂肪等），无法评估营养达标情况' });
 
     // ── 功能性 (max 10) ──
     const hasTaurine = any(RG.taurine);
@@ -2247,11 +3480,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     let total = dims._total;
     const speciesNotes = [];
 
-    // 猫粮：牛磺酸为必需营养素且猫无法自体合成，缺失一票否决（总分压至 F 区间）
+    // 猫粮：牛磺酸为必需营养素且猫无法自体合成，缺失一票否决（红线 critical）
     if (isCat && !hasTaurine) {
-      total = Math.min(total, 34);
+      redLines.push({ rule: '猫粮牛磺酸缺失', severity: 'critical', detail: '猫无法自体合成牛磺酸，长期缺乏可致扩张型心肌病与视网膜退化' });
       speciesNotes.push('猫粮未检出牛磺酸 — 猫无法自体合成牛磺酸，长期缺乏可致扩张型心肌病与视网膜退化，一票否决');
     }
+    // 红线封顶：critical → 34（F 区间）；major → 49（D 区间）；多条取最严
+    for (const rl of redLines) total = Math.min(total, rl.severity === 'critical' ? 34 : 49);
 
     // 等级
     let grade, gradeLabel;
@@ -2260,6 +3495,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     else if (total >= 50) { grade = 'C'; gradeLabel = '一般 — 存在多个需注意的成分'; }
     else if (total >= 35) { grade = 'D'; gradeLabel = '较差 — 不推荐长期使用'; }
     else { grade = 'F'; gradeLabel = '不合格 — 含禁用或严重问题成分'; }
+    // 红绿灯（知识库 §2：🟢≥80 推荐级 / 🟡60–79 合格存疑 / 🔴<60 谨慎级）
+    const trafficLight = total >= 80 ? '🟢' : total >= 60 ? '🟡' : '🔴';
+    const trafficLabel = total >= 80 ? '推荐级' : total >= 60 ? '合格/存疑级' : '谨慎级';
 
     // 警告 & 亮点
     const warnings = parsed.filter(p => p.entry && p.entry.risk_level === 'warning')
@@ -2280,11 +3518,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
         detectedName: ext.detected,
         priceHint: price || null,
         species: species,
-        engineVersion: '2.3',
+        engineVersion: '2.4',
         dictVersion: (dict.meta && dict.meta.version) || 'unknown'
       },
-      score: { total, grade, gradeLabel, dims },
+      score: { total, grade, gradeLabel, trafficLight, trafficLabel, dims },
       speciesNotes,
+      redLines,
+      compliance,
+      guarantees: guar,
+      disclaimer: DISCLAIMER,
       notIngredients,
       coverageNote: notIngredients
         ? '这段文字看起来不是配料表（识别率过低），请粘贴包装背面的配料表'
@@ -2373,12 +3615,13 @@ var DIM_LABELS={protein:'蛋白质量',carb:'碳水质量',additive:'添加剂�
 var DIM_ORDER=['protein','carb','additive','transparency','functional'];
 var EXAMPLE='鲜鸡肉62%, 鲜鸭肉8%, 鲜鸡肝8%, 马铃薯全粉7%, 鸡油4%, 三文鱼油2%, 牛磺酸, 果寡糖';
 function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2500);}
 function fillExample(){$('ing').value=EXAMPLE;$('name').value='示例 · 鲜朗低温烘焙';$('price').value='33';}
 function clearAll(){$('ing').value='';$('name').value='';$('price').value='';$('result').style.display='none';}
 var MINUS_EXPLAIN=[
   [/未识别/,'成分库暂未收录这个名称，不代表有害，建议对照包装原文核对'],
-  [/BHA|BHT/,'合成抗氧化剂有潜在致癌争议，高端粮普遍改用天然防腐'],
+  [/BHA|BHT/,'IARC 2B 类合成抗氧化剂，安全性有争议，高端粮普遍改用天然防腐'],
   [/诱食剂|口味增强/,'靠风味物质刺激食欲，可能掩盖原料品质不足'],
   [/肉骨粉|来源未标|不标来源/,'不标动物来源意味着原料批次混杂、品质不可控'],
   [/植物蛋白填充/,'用廉价植物蛋白拉高标称蛋白，吸收率远低于动物蛋白'],
@@ -2386,8 +3629,11 @@ var MINUS_EXPLAIN=[
   [/碳水占比/,'碳水偏高说明肉含量被稀释'],
   [/蔗糖/,'纯热量无营养，宠物粮无添加必要'],
   [/卡拉胶/,'可能刺激肠道黏膜，敏感个体建议避开'],
-  [/乙氧基喹啉/,'欧盟已禁用防腐剂，有潜在肝肾毒性争议'],
-  [/丙二醇|亚硝酸钠|禁用/,'明确危害成分，一票否决级别'],
+  [/乙氧基喹啉/,'欧盟已禁用防腐剂，安全性存在争议'],
+  [/亚硝酸钠|禁用成分/,'法规禁用成分，一票否决级别'],
+  [/丙二醇/,'FDA 禁止用于猫粮；犬粮中允许使用但长期安全性有争议'],
+  [/未标加工方式/,'标签规定要求标注加工方式与动物种类（如「鲜鸡肉」而非「鸡肉」），未标注属于标签违规'],
+  [/低于国标/,'保证值未达到对应阶段国标最低要求，营养价值不达标'],
   [/牛磺酸/,'猫无法自体合成牛磺酸，缺乏可致心肌病和视力退化']
 ];
 function explainMinus(m){for(var i=0;i<MINUS_EXPLAIN.length;i++){if(MINUS_EXPLAIN[i][0].test(m))return MINUS_EXPLAIN[i][1];}return null;}
@@ -2424,10 +3670,28 @@ function render(r){
   var h='';
   h+='<div class="card score-header"><div class="score-badge badge-'+r.score.grade+'">'+r.score.grade+'级</div>';
   h+='<div class="score-num grade-color-'+r.score.grade+'">'+r.score.total+'<span class="unit">分</span></div>';
-  h+='<div class="score-label">'+r.score.gradeLabel+'</div>';
-  if(r.meta.product)h+='<div class="prod-name">'+r.meta.product+'</div>';
-  h+='<div class="score-meta">'+(r.meta.species==='猫'?'🐱 猫粮标准':'🐶 狗粮标准')+' · ';if(r.meta.priceHint)h+='💰 ¥'+r.meta.priceHint+'/斤 · ';h+='匹配 '+r.ingredients.matched+'/'+r.ingredients.total+' 成分</div></div>';
-  if(r.speciesNotes&&r.speciesNotes.length>0){h+='<div class="card" style="background:#fce4ec;font-size:13px;color:#b71c1c">⛔ '+r.speciesNotes.join('<br>⛔ ')+'</div>';}
+  h+='<div class="score-label">'+(r.score.trafficLight?esc(r.score.trafficLight)+' '+esc(r.score.trafficLabel)+' · ':'')+esc(r.score.gradeLabel)+'</div>';
+  if(r.meta.product)h+='<div class="prod-name">'+esc(r.meta.product)+'</div>';
+  h+='<div class="score-meta">'+(r.meta.species==='猫'?'🐱 猫粮标准':'🐶 狗粮标准')+' · ';if(r.meta.priceHint)h+='💰 ¥'+esc(r.meta.priceHint)+'/斤 · ';h+='匹配 '+esc(r.ingredients.matched)+'/'+esc(r.ingredients.total)+' 成分</div></div>';
+  if(r.redLines&&r.redLines.length>0){
+    h+='<div class="card" style="background:#fce4ec;border:2px solid #ef9a9a"><div class="box-title" style="color:#b71c1c">🚨 命中红线（'+esc(r.redLines.length)+' 条）</div>';
+    r.redLines.forEach(function(rl){h+='<div style="font-size:13px;line-height:1.7;color:#b71c1c;margin-bottom:4px">⛔ <b>'+esc(rl.rule)+'</b>：'+esc(rl.detail)+'</div>';});
+    h+='</div>';
+  }
+  if(r.guarantees){
+    var g=r.guarantees;
+    h+='<div class="card" style="background:#f1f8e9"><div class="box-title" style="color:#558b2f">📊 营养保证值对照国标（'+esc(g.standardRef)+'·'+esc(g.stageLabel)+'）</div>';
+    h+='<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px"><tr><th style="padding:5px 8px;text-align:left;color:#999">指标</th><th style="padding:5px 8px;text-align:left;color:#999">标注值</th><th style="padding:5px 8px;text-align:left;color:#999">国标</th><th style="padding:5px 8px;text-align:left;color:#999">判定</th></tr>';
+    g.items.forEach(function(it){var st=it.status==='pass'?'<span style="color:#2E7D32;font-weight:600">✓ 达标</span>':it.status==='fail'?'<span style="color:#c62828;font-weight:600">✗ 未达标</span>':'<span style="color:#999">仅展示</span>';h+='<tr><td style="padding:5px 8px;border-top:1px solid #e8f0e0">'+esc(it.name)+'</td><td style="padding:5px 8px;border-top:1px solid #e8f0e0">'+esc(it.op)+esc(it.value)+'%</td><td style="padding:5px 8px;border-top:1px solid #e8f0e0">'+esc(it.standard||'—')+'</td><td style="padding:5px 8px;border-top:1px solid #e8f0e0">'+st+'</td></tr>';});
+    h+='</table>';
+    if(g.stageAssumed)h+='<div style="font-size:11px;color:#999;margin-top:6px">未标注适用阶段，按'+esc(g.stageLabel)+'标准判定；幼宠/孕哺期要求更高</div>';
+    h+='</div>';
+  }
+  if(r.compliance&&r.compliance.length>0){
+    var issues=r.compliance.filter(function(c){return c.status==='issue';});
+    if(issues.length>0){h+='<div class="card" style="background:#fff8e1;border:1px solid #ffecb3"><div class="box-title" style="color:#f57f17">📋 标签合规提示（'+esc(issues.length)+' 项）</div>';issues.forEach(function(c){h+='<div style="font-size:12px;line-height:1.6;color:#795548;margin-bottom:3px">▸ <b>'+esc(c.rule)+'</b>：'+esc(c.detail)+'</div>';});h+='</div>';}
+  }
+  if(r.speciesNotes&&r.speciesNotes.length>0){h+='<div class="card" style="background:#fce4ec;font-size:13px;color:#b71c1c">⛔ '+r.speciesNotes.map(esc).join('<br>⛔ ')+'</div>';}
   h+='<div class="card advice-box"><div class="box-title" style="color:#1565c0">💬 解读与建议</div>';buildAdvice(r).forEach(function(t){h+='<div class="advice-line">'+t+'</div>';});h+='</div>';
   dimList.forEach(function(d){
     h+='<div class="card dim-card"><div class="dim-header"><span class="dim-name">'+d.label+'</span><span class="dim-score">'+d.score+'/'+d.max+'</span></div>';
@@ -2436,16 +3700,17 @@ function render(r){
     d.minus.forEach(function(m){h+='<div class="dim-item bad">✗ '+m+'</div>';});
     h+='</div></div>';
   });
-  if(r.warnings.length>0){h+='<div class="card warn-box"><div class="box-title warn-title">⚠️ 需留意的成分</div>';r.warnings.forEach(function(w){h+='<div class="box-line"><b>· '+w.name+'</b>：'+w.reason+'</div>';});h+='</div>';}
-  if(r.highlights.length>0){h+='<div class="card highlight-box"><div class="box-title highlight-title">✅ 优质成分</div>';r.highlights.forEach(function(x){h+='<div class="box-line"><b>· '+x.name+'</b>：'+x.note+'</div>';});h+='</div>';}
-  if(r.ingredients.unmatched.length>0){h+='<div class="card unmatched-box">🔍 未识别成分 ('+r.ingredients.unmatched.length+')：'+r.ingredients.unmatched.join('、')+'</div>';}
-  if(r.ingredients.ignored&&r.ingredients.ignored.length>0){h+='<div class="card unmatched-box">🗑️ 已自动忽略 '+r.ingredients.ignored.length+' 项非成分内容（营销描述/标题）</div>';}
+  if(r.warnings.length>0){h+='<div class="card warn-box"><div class="box-title warn-title">⚠️ 需留意的成分</div>';r.warnings.forEach(function(w){h+='<div class="box-line"><b>· '+esc(w.name)+'</b>：'+esc(w.reason)+'</div>';});h+='</div>';}
+  if(r.highlights.length>0){h+='<div class="card highlight-box"><div class="box-title highlight-title">✅ 优质成分</div>';r.highlights.forEach(function(x){h+='<div class="box-line"><b>· '+esc(x.name)+'</b>：'+esc(x.note)+'</div>';});h+='</div>';}
+  if(r.ingredients.unmatched.length>0){h+='<div class="card unmatched-box">🔍 未识别成分 ('+esc(r.ingredients.unmatched.length)+')：'+r.ingredients.unmatched.map(esc).join('、')+'</div>';}
+  if(r.ingredients.ignored&&r.ingredients.ignored.length>0){h+='<div class="card unmatched-box">🗑️ 已自动忽略 '+esc(r.ingredients.ignored.length)+' 项非成分内容（营销描述/标题）</div>';}
   if(r.ingredients.all&&r.ingredients.all.length>0){
     h+='<div class="card"><details><summary>📋 完整成分明细（'+r.ingredients.all.length+' 项 · 绿=安全 黄=留意 橙=风险 灰=未识别）</summary><div class="chip-wrap">';
-    r.ingredients.all.forEach(function(i){if(i.ignored)return;var label=i.name+(i.pct!=null?' '+i.pct+'%':'');var cls=i.matched?i.risk:'unknown';h+='<span class="chip '+cls+'">'+label+'</span>';});
+    r.ingredients.all.forEach(function(i){if(i.ignored)return;var label=i.name+(i.pct!=null?' '+i.pct+'%':'');var cls=i.matched?i.risk:'unknown';h+='<span class="chip '+esc(cls)+'">'+esc(label)+'</span>';});
     h+='</div></details></div>';
   }
   if(r.meta.priceHint&&r.score.total<70){h+='<div class="card price-compare">💡 <b>性价比提示</b>：这个价位可以买到配方更好的产品。</div>';}
+  if(r.disclaimer)h+='<div style="font-size:11px;color:#bbb;line-height:1.6;margin-top:10px;padding:0 4px">'+esc(r.disclaimer)+'</div>';
   var res=$('result');res.innerHTML=h;res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
 }</script>
 </body>
