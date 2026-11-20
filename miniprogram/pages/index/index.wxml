@@ -1,0 +1,271 @@
+<view class="page">
+  <!-- 橙色头部（对齐 H5 .header） -->
+  <view class="header">
+    <view class="paw">🐾</view>
+    <view class="title">宠物成分分析</view>
+    <view class="subtitle">粘贴配料表，秒懂你家毛孩子的口粮 🐶🐱</view>
+  </view>
+
+  <view class="container">
+    <view class="card input-card" wx:if="{{!showReport}}">
+      <!-- 双 Tab：默认粘配料表（与 H5 一致） -->
+      <view class="mode-tabs">
+        <view class="mode-tab {{mode === 'paste' ? 'active' : ''}}" data-m="paste" bindtap="setMode">📝 粘配料表</view>
+        <view class="mode-tab {{mode === 'search' ? 'active' : ''}}" data-m="search" bindtap="setMode">🔎 搜产品</view>
+      </view>
+
+      <!-- 物种 -->
+      <view class="species-row">
+        <view class="species-btn {{species === '犬' ? 'active' : ''}}" data-s="犬" bindtap="setSpecies">🐶 狗粮</view>
+        <view class="species-btn {{species === '猫' ? 'active' : ''}}" data-s="猫" bindtap="setSpecies">🐱 猫粮</view>
+      </view>
+
+      <!-- ① 粘配料表 -->
+      <block wx:if="{{mode === 'paste'}}">
+        <textarea
+          class="ing-text"
+          placeholder="在这里粘贴配料表，例如：&#10;鲜鸡肉20%, 鸡肉粉, 糙米15%, 玉米15%, 红薯干10%, 鸡油4%, 牛磺酸, 果寡糖...&#10;（支持逗号、顿号或换行分隔）"
+          placeholder-class="ph"
+          value="{{text}}"
+          maxlength="3000"
+          bindinput="onText"
+          adjust-position="{{true}}"
+          cursor-spacing="160"
+          show-confirm-bar="{{false}}"
+        />
+
+        <view class="ocr-area" bindtap="tipOcr">
+          <view class="ocr-btn">📷 拍照 / 上传配料表</view>
+          <view class="ocr-hint"><text class="b">更准的做法</text>：在微信里长按图片 → 提取文字，复制后粘贴到上面。小程序版暂未开放拍照识别。</view>
+        </view>
+
+        <view class="price-row">
+          <input class="field" placeholder="产品名（选填）" placeholder-class="ph" value="{{productName}}" bindinput="onName" />
+          <input class="field" type="digit" placeholder="价格 元/斤（选填）" placeholder-class="ph" value="{{price}}" bindinput="onPrice" />
+        </view>
+
+        <button class="btn btn-primary analyze-btn" bindtap="doAnalyze">{{loading ? '分析中…' : '🔍 分析'}}</button>
+      </block>
+
+      <!-- ② 搜产品 -->
+      <block wx:else>
+        <view class="search-row">
+          <input
+            class="search-input"
+            placeholder="搜品牌或产品名，如 皇家 / 渴望"
+            placeholder-class="ph"
+            value="{{keyword}}"
+            confirm-type="search"
+            bindinput="onInput"
+            bindconfirm="doSearch"
+          />
+          <view class="search-btn" bindtap="doSearch">{{loading ? '查询中' : '搜索'}}</view>
+        </view>
+
+        <view class="search-filters">
+          <picker mode="selector" range="{{priceOptions}}" value="{{priceIdx}}" bindchange="onPriceFilter">
+            <view class="filter-box">{{priceOptions[priceIdx]}}</view>
+          </picker>
+          <picker mode="selector" range="{{gradeOptions}}" value="{{gradeIdx}}" bindchange="onGradeFilter">
+            <view class="filter-box">{{gradeOptions[gradeIdx]}}</view>
+          </picker>
+        </view>
+        <view class="search-hint" wx:if="{{!searched}}">
+          已收录 <text class="b">{{libCount}}</text> 款产品 · 点品牌直接查
+        </view>
+
+        <view class="chip-wrap" wx:if="{{!searched}}">
+          <view class="brand-chip" wx:for="{{brands}}" wx:key="brand" data-b="{{item.brand}}" bindtap="pickBrand">{{item.brand}}</view>
+        </view>
+
+        <view class="sr-empty" wx:if="{{searched && total === 0}}">没找到匹配的产品，试试只搜品牌名，或切到「粘配料表」</view>
+
+        <view class="search-results" wx:if="{{searched && total > 0}}">
+          <view class="search-hint" style="margin: 0 0 12rpx">
+            找到 <text class="b">{{total}}</text> 款{{total > results.length ? '（显示前 ' + results.length + ' 款）' : ''}} · 点一条直接看报告
+          </view>
+          <view class="sr-item" wx:for="{{results}}" wx:key="name" data-idx="{{index}}" bindtap="pickResult">
+            <view class="sr-main">
+              <view class="sr-name">{{item.name}}</view>
+              <view class="sr-sub">{{item.species === '猫' ? '🐱' : '🐶'}} {{item.price != null ? '¥' + item.price + '/斤' : '价格待补'}}</view>
+            </view>
+            <view class="sr-meta">
+              <view class="sr-score grade-color-{{item.grade}}">{{item.score}}</view>
+              <view class="sr-grade grade-color-{{item.grade}}">{{item.grade}}级</view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 最近查过 -->
+    <view class="card" wx:if="{{recent.length > 0 && mode === 'paste'}}">
+      <view class="box-title">最近查过</view>
+      <view class="recent-item" wx:for="{{recent}}" wx:key="name" data-name="{{item.name}}" bindtap="pickRecent">
+        <text class="recent-name">{{item.name}}</text>
+        <text class="recent-score grade-color-{{item.grade}}">{{item.score}}{{item.grade}}</text>
+      </view>
+    </view>
+
+    <view id="report-anchor"></view>
+    <view class="report-tip" wx:if="{{showReport}}">✅ 分析完成 · <text class="relink" bindtap="onResetReport">重新输入</text></view>
+<!-- ══ 分析报告（内联渲染，不依赖组件）══ -->
+<view class="report" wx:if="{{showReport}}">
+  <!-- ══ 异常：不出分 ══ -->
+  <block wx:if="{{!result.showScore}}">
+    <view class="card warn-box">
+      <view class="box-title warn-title">{{result.notIngredients ? '⚠️ 这段文字看起来不是配料表' : '🚫 识别质量过低，本次不出评分'}}</view>
+      <view class="advice-line" wx:if="{{result.notIngredients}}">识别率过低（{{result.matched}}/{{result.totalIng}}），可能是产品介绍或营销文案。</view>
+      <view class="advice-line" wx:if="{{result.notIngredients}}">请粘贴包装背面的配料表，通常是「原料组成 / 配料」开头的列表。</view>
+      <view class="advice-line" wx:if="{{!result.notIngredients && result.reliabilityNote}}">{{result.reliabilityNote}}</view>
+    </view>
+  </block>
+
+  <!-- ══ 正常结果 ══ -->
+  <block wx:else>
+    <!-- ① 评分头卡 -->
+    <view class="card score-header">
+      <view class="score-badge badge-{{result.grade}}">{{result.grade}}级</view>
+      <view class="score-num grade-color-{{result.grade}}">
+        {{result.total}}<text class="unit">/ 110 分</text> <text class="face">{{result.face}}</text>
+      </view>
+      <view class="score-label">{{result.trafficLight}} {{result.trafficLabel}} · {{result.gradeLabel}}</view>
+      <view class="prod-name" wx:if="{{result.name}}">{{result.name}}</view>
+      <view class="score-meta">
+        {{result.species === '猫' ? '🐱 猫粮标准' : '🐶 狗粮标准'}}
+        <text wx:if="{{result.price != null}}"> · 💰 ¥{{result.price}}/斤</text>
+        <text> · 匹配 {{result.matched}}/{{result.totalIng}} 成分</text>
+      </view>
+      <view class="source-line">
+        📄 配料表来源：{{result.ingredientSource.type === 'library' ? '品牌官网/官方资料采集' : '你粘贴的文本'}} · 以包装实物为准
+        <text wx:if="{{result.price != null}}">\n💰 价格来源：{{result.priceSourceText}}{{result.priceSource === 'user' ? '' : ' · 仅供参考，以电商实时售价为准'}}</text>
+      </view>
+      <view class="report-bar">
+        <button class="btn btn-primary" bindtap="onCopyReport">📋 复制报告（可直接发微信）</button>
+      </view>
+    </view>
+
+    <!-- ② 红线 -->
+    <view class="card red-box" wx:if="{{result.redLines.length > 0}}">
+      <view class="box-title red-title">🚨 命中红线（{{result.redLines.length}} 条）</view>
+      <view class="red-line" wx:for="{{result.redLines}}" wx:key="rule">⛔ <text class="bold">{{item.rule}}</text>：{{item.detail}}</view>
+    </view>
+
+    <!-- ③ 保证值对照国标 -->
+    <view class="card g-box" wx:if="{{result.guarantees}}">
+      <view class="box-title g-title">📊 营养保证值对照国标（{{result.guarantees.standardRef}} · {{result.guarantees.stageLabel}}）</view>
+      <view class="g-table">
+        <view class="g-row g-head">
+          <text class="g-c1">指标</text>
+          <text class="g-c2">标注值</text>
+          <text class="g-c3">国标</text>
+          <text class="g-c4">判定</text>
+        </view>
+        <view class="g-row" wx:for="{{result.guarantees.items}}" wx:key="name">
+          <text class="g-c1">{{item.name}}</text>
+          <text class="g-c2">{{item.value}}</text>
+          <text class="g-c3">{{item.standard}}</text>
+          <text class="g-c4 {{item.status}}">{{item.statusText}}</text>
+        </view>
+      </view>
+      <view class="g-note" wx:if="{{result.guarantees.stageAssumed}}">未标注适用阶段，按{{result.guarantees.stageLabel}}标准判定；幼宠/孕哺期要求更高</view>
+    </view>
+
+    <!-- ④ 标签合规提示 -->
+    <view class="card c-box" wx:if="{{result.compliance.length > 0}}">
+      <view class="box-title c-title">📋 标签合规提示（{{result.compliance.length}} 项）</view>
+      <view class="c-line" wx:for="{{result.compliance}}" wx:key="rule">▸ <text class="bold">{{item.rule}}</text>：{{item.detail}}</view>
+    </view>
+
+    <!-- ⑤ 物种提示 -->
+    <view class="card s-box" wx:if="{{result.speciesNotes.length > 0}}">
+      <view wx:for="{{result.speciesNotes}}" wx:key="*this">💡 {{item}}</view>
+    </view>
+
+    <!-- ⑥ 解读与建议 -->
+    <view class="card advice-box" wx:if="{{result.advice.length > 0}}">
+      <view class="box-title b-title">💬 解读与建议</view>
+      <view class="advice-line" wx:for="{{result.advice}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- ⑦ 五维 -->
+    <view class="card dim-card" wx:for="{{result.dims}}" wx:key="key">
+      <view class="dim-header">
+        <text class="dim-name">{{item.label}}</text>
+        <text class="dim-score">{{item.score}}/{{item.max}}</text>
+      </view>
+      <view class="dim-bar">
+        <view class="dim-fill {{item.fillClass}}" style="width: {{item.pct}}%"></view>
+      </view>
+      <view class="dim-items">
+        <view class="dim-item good" wx:for="{{item.plus}}" wx:for-item="p" wx:key="*this">✓ {{p}}</view>
+        <view class="dim-item bad" wx:for="{{item.minus}}" wx:for-item="m" wx:key="*this">✗ {{m}}</view>
+      </view>
+    </view>
+
+    <!-- ⑧ 需留意的成分 -->
+    <view class="card warn-box" wx:if="{{result.warnings.length > 0}}">
+      <view class="box-title warn-title">⚠️ 需留意的成分</view>
+      <view class="box-line" wx:for="{{result.warnings}}" wx:key="name"><text class="bold">· {{item.name}}</text>：{{item.reason}}</view>
+    </view>
+
+    <!-- ⑨ 优质成分 -->
+    <view class="card highlight-box" wx:if="{{result.highlights.length > 0}}">
+      <view class="box-title h-title">✅ 优质成分</view>
+      <view class="box-line" wx:for="{{result.highlights}}" wx:key="name"><text class="bold">· {{item.name}}</text>：{{item.note}}</view>
+    </view>
+
+    <!-- ⑩ 同价位替代 -->
+    <view class="card alt-box" wx:if="{{result.alternatives.length > 0}}">
+      <view class="box-title a-title">🔄 同价位更优替代（{{result.alternatives.length}} 款）</view>
+      <view class="alt-note" wx:if="{{result.altNote}}">💡 {{result.altNote}}</view>
+      <view class="alt-row" wx:for="{{result.alternatives}}" wx:key="name">
+        <text class="alt-name">{{item.name}}</text>
+        <text class="alt-meta">{{item.grade}}级 {{item.score}}分 · ¥{{item.price}}/斤 · <text class="alt-diff">{{item.diff > 0 ? '高 ' + item.diff + ' 分' : '分相近'}}</text></text>
+      </view>
+      <view class="alt-foot">替代产品来自交叉验证产品库，购买链接接入中</view>
+    </view>
+
+    <!-- ⑪ 未识别 -->
+    <view class="card unmatched-box" wx:if="{{result.unmatchedText}}">🔍 未识别成分 ({{result.unmatched.length}})：{{result.unmatchedText}}</view>
+
+    <!-- ⑫ 已忽略 -->
+    <view class="card unmatched-box" wx:if="{{result.ignoredCount > 0}}">🗑️ 已自动忽略 {{result.ignoredCount}} 项非成分内容（营销描述/标题）</view>
+
+    <!-- ⑬ 完整成分明细 -->
+    <view class="card" wx:if="{{result.allIngredients.length > 0}}">
+      <view class="box-title" bindtap="toggleAll">📋 完整成分明细（{{result.allIngredients.length}} 项 · 绿=安全 黄=留意 橙=风险 灰=未识别）<text class="toggle-btn">{{showAll ? '收起 ▲' : '展开 ▼'}}</text></view>
+      <view class="chip-wrap" wx:if="{{showAll}}">
+        <text class="risk-chip {{item.risk}}" wx:for="{{result.allIngredients}}" wx:key="name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- ⑭ 性价比提示 -->
+    <view class="card price-compare" wx:if="{{result.price != null && result.total < 70}}">💡 <text class="bold">性价比提示</text>：这个价位可以买到配方更好的产品。</view>
+
+    <!-- 底部只留返回入口（复制报告只在评分卡内一个，与 H5 一致）-->
+    <view class="report-actions">
+      <button class="btn btn-outline" bindtap="onResetReport">重新分析 / 换一款</button>
+    </view>
+
+    <view class="footer">{{result.disclaimer}}</view>
+  </block>
+</view>
+
+    <view class="footer">评分基于产品公开配料表与保证值，仅供参考，不构成医疗建议</view>
+  </view>
+
+  <!-- 复制兜底：剪贴板不可用时展开全文，长按可选中 -->
+  <view class="copy-mask" wx:if="{{showReportText}}">
+    <view class="copy-box">
+      <view class="copy-head">
+        <text class="copy-title">报告全文</text>
+        <text class="copy-close" bindtap="closeReportText">关闭</text>
+      </view>
+      <view class="copy-tip">当前环境不支持自动复制，请长按下面文字 → 全选 → 复制。在微信里点「复制报告」会直接复制成功。</view>
+      <scroll-view class="copy-scroll" scroll-y="{{true}}">
+        <text class="copy-body" selectable="{{true}}" user-select="{{true}}">{{reportText}}</text>
+      </scroll-view>
+    </view>
+  </view>
+</view>

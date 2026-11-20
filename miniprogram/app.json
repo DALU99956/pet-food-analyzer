@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FF8A5C",
+    "navigationBarTitleText": "宠物成分分析",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF7EC"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

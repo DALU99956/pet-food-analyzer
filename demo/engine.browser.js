@@ -8,9 +8,24 @@ window.PetFoodAnalyzer = null;
     if (typeof window.PetFoodEngineFactory !== 'function') {
       throw new Error('引擎未加载，请确认 ../engine.js 可访问');
     }
-    const dictRes = await fetch('../data/ingredient_dict.json');
-    if (!dictRes.ok) throw new Error('加载成分字典失败 (HTTP ' + dictRes.status + ')');
-    const dict = await dictRes.json();
+    // 多路径回退：兼容 /demo/、/demo/index.html、以及被部署到子路径的情况
+    const candidates = [
+      '../data/ingredient_dict.json',
+      './data/ingredient_dict.json',
+      '/data/ingredient_dict.json',
+      'data/ingredient_dict.json'
+    ];
+    let dict = null;
+    let lastErr = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) { lastErr = new Error(url + ' → HTTP ' + res.status); continue; }
+        dict = await res.json();
+        break;
+      } catch (e) { lastErr = e; }
+    }
+    if (!dict) throw new Error('加载成分字典失败' + (lastErr ? '（' + lastErr.message + '）' : ''));
     window.PetFoodAnalyzer = window.PetFoodEngineFactory(dict);
     document.dispatchEvent(new Event('petfood-ready'));
   } catch (e) {

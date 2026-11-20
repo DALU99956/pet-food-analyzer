@@ -8,7 +8,7 @@ const CATEGORIES = ['protein_animal','protein_plant','carbohydrate','fat_oil','p
 const RISKS = ['safe','caution','warning','banned'];
 const REQUIRED = ['id','name','name_en','category','risk_level','score_impact'];
 const problems = [];
-const stats = { total: 0, missingStandardLimits: 0, missingAllergen: 0, missingSpecies: 0, missingAliases: 0, reconstructed: 0 };
+const stats = { total: 0, missingStandardLimits: 0, missingAliases: 0, reconstructed: 0, withSpeciesRule: 0 };
 
 const ings = dict.ingredients;
 stats.total = ings.length;
@@ -39,9 +39,9 @@ for (const e of ings) {
   // 统计
   if (e.reconstructed) stats.reconstructed++;
   if (!e.standard_limits || e.standard_limits === '待补全') stats.missingStandardLimits++;
-  if (!e.allergen_potential) stats.missingAllergen++;
-  if (!e.suitable_species || e.suitable_species.length === 0) stats.missingSpecies++;
+  if (e.species_rule) stats.withSpeciesRule++;
   if (!e.aliases || e.aliases.length === 0) stats.missingAliases++;
+  // allergen_potential / suitable_species 为历史预留字段，引擎未实现读取，不再计入审计
 }
 
 // 别名冲突（两个条目共用同一别名）+ 别名冗余（等于自身 name）
@@ -66,7 +66,7 @@ if (ruleGroups) {
 const v = (dict.meta && dict.meta.version) || '?';
 
 console.log(`字典审计报告 — v${v}，共 ${stats.total} 条`);
-console.log(`  重建条目: ${stats.reconstructed} | 法规字段待补全: ${stats.missingStandardLimits} | 缺过敏等级: ${stats.missingAllergen} | 缺适用物种: ${stats.missingSpecies} | 无别名: ${stats.missingAliases}`);
+console.log(`  重建条目: ${stats.reconstructed} | 法规字段待补全: ${stats.missingStandardLimits} | 物种差异标记: ${stats.withSpeciesRule} 条 | 无别名: ${stats.missingAliases}`);
 console.log(`  ruleGroups: ${ruleGroups ? Object.keys(ruleGroups).length : '无'} 组`);
 
 if (problems.length === 0) {

@@ -10,3 +10,40 @@ Thumbs.db
 .idea/
 dist/
 build/
+
+# 浏览器测试 / 自动化临时产物
+.browser-test/
+.playwright-cli/
+.tmp/
+.tmp-*/
+pw-test.txt
+ec-err.txt
+*.yaml.snap
+
+# 登录态快照与截图（含会话信息，不入库）
+snap-login.yaml
+snap3.yaml
+xhs-login.png
+
+# 一次性诊断 / 补丁脚本（历史痕迹，非交付物）
+diag-*.js
+patch-*.js
+_browser-run.js
+
+# 备份文件
+*.bak*
+data/*.bak*
+
+# 生成的图卡成品目录（生成脚本 make-*.js 保留，图片产物不入库）
+xhs-images/
+xhs-images-verify/
+xhs-images-verify-v2/
+xhs-images-content-post/
+xhs-images-private-analysis/
+xhs-images-c-campaign/
+real-report-*.png
+handoff_bundle.zip
+
+# WorkBuddy 本地应用绑定（机器相关）
+.wbapp_*.genie
+.workbuddy/applications.yaml

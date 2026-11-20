@@ -14,11 +14,12 @@ const fs = require('fs');
 const path = require('path');
 const engine = require('./engine');
 const dict = require('./data/ingredient_dict.json');
-const productLib = require('./data/products.json');
+// 产品库统一用 engine 导出的实时重算版本（避免与 data/products.json 硬编码漂移，2026-08-26）
+const productLib = engine.productLib;
 
 // ── 排名锚点与同价位推荐（基于产品库）──
 function buildRanking(score, price, species) {
-  const pool = productLib.products.filter(p => !species || p.species === species);
+  const pool = productLib.filter(p => !species || p.species === species);
   const all = [...pool.map(p => p.score), score].sort((a, b) => b - a);
   const rank = all.indexOf(score) + 1;
   const ranking = {
@@ -47,8 +48,15 @@ function buildRanking(score, price, species) {
     }
   }
   // 更优替代清单（框架）：同物种、分数更高，按分数降序取前 3；有价格时优先同价位段
-  const altPool = pool
-    .filter(p => p.score > score + 3)
+  // 无更优时降级为「同梯队参考」（分差≤5 内最高分），带 note 提示（2026-08-26 同步 engine 修复）
+  let altNote = null;
+  let altCandidates = pool.filter(p => p.score > score + 3);
+  if (altCandidates.length === 0) {
+    altCandidates = pool.filter(p => p.score >= score - 5 && p.score !== score);
+    if (altCandidates.length === 0) altCandidates = pool.filter(p => p.score !== score);
+    altNote = '已是库内高分梯队，无更优选择，以下为分数相近参考';
+  }
+  const altPool = altCandidates
     .sort((a, b) => {
       if (price != null) {
         const da = Math.abs(a.price - price), db = Math.abs(b.price - price);
@@ -57,7 +65,7 @@ function buildRanking(score, price, species) {
       return b.score - a.score;
     })
     .slice(0, 3)
-    .map(p => ({ name: p.name, price: p.price, score: p.score, grade: p.grade, diff: p.score - score, url: p.url || null }));
+    .map(p => ({ name: p.name, price: p.price, score: p.score, grade: p.grade, diff: p.score - score, url: p.url || null, note: altNote }));
   if (altPool.length > 0) ranking.alternatives = altPool;
   return ranking;
 }
@@ -136,9 +144,9 @@ const routes = {
 
     // 价格自动补全：用户未填价格时，若产品名命中产品库则回填库内价格（前端可回显）
     if (opts.price == null && result.meta.product) {
-      const hit = productLib.products.find(p => p.name === result.meta.product)
-        || productLib.products.find(p => result.meta.product.indexOf(p.name) >= 0)
-        || productLib.products.find(p => p.name.indexOf(result.meta.product) >= 0);
+      const hit = productLib.find(p => p.name === result.meta.product)
+        || productLib.find(p => result.meta.product.indexOf(p.name) >= 0)
+        || productLib.find(p => p.name.indexOf(result.meta.product) >= 0);
       if (hit) {
         result.meta.priceHint = hit.price;
         result.meta.priceSource = 'library';
@@ -149,9 +157,9 @@ const routes = {
   },
 
   'GET /products': (req, res) => sendJson(res, 200, {
-    version: productLib.meta && productLib.meta.version,
-    total: productLib.products.length,
-    products: productLib.products
+    version: dict.meta && dict.meta.version,
+    total: productLib.length,
+    products: productLib
   }),
 
   // POST /ocr { image: "data:image/jpeg;base64,..." } → { text, confidence, elapsed }
@@ -250,6 +258,12 @@ const server = http.createServer(async (req, res) => {
 
     const ingMatch = urlPath.match(/^\/ingredient\/(.+)$/);
     if (req.method === 'GET' && ingMatch) return handleIngredient(req, res, ingMatch[1]);
+
+    // /demo 缺尾斜杠会让页面内相对路径（engine.browser.js）解析到根目录 → 301 到 /demo/
+    if (req.method === 'GET' && (urlPath === '/demo' || urlPath === '/demo/index.html')) {
+      res.writeHead(301, { Location: '/demo/' });
+      return res.end();
+    }
 
     if (req.method === 'GET') return serveStatic(req, res, urlPath);
 

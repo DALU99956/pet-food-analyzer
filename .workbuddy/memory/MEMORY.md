@@ -1,56 +1,91 @@
-# 宠粮成分分析项目 — 长期备忘
+# 宠粮成分分析项目 — 长期备忘（2026-11-13 精简重整）
 
-## ⚠️ 交付纪律（用户明确要求，2026-08-08）
-**每次交付前必须自己验证一遍，不得让用户当人肉测试仪。**
-1. 改完代码 → 先本地 `node` 验证核心逻辑
-2. 验证清单（必须全绿）：
-   - `npm test` — 引擎冒烟
-   - `npm run test:api` — API 接口（需先启动 server）
-   - `npm run test:stress` — 20 场景误伤检测
-   - `npm run test:browser` — 真浏览器 7 场景
-3. 遇到问题 → 回滚/修复后重新验证，**全绿后才能交付**
-4. **禁止只修单个症状不系统排查** — 改成必须跑全量回归
+## ⚠️ 交付纪律（用户明确要求）
+**每次交付前自己验证一遍，不得让用户当人肉测试仪。** 改代码先本地 `node` 验核心逻辑；全量回归必须全绿：`npm test`（引擎冒烟）、`npm run test:api`（需先启 server）、`npm run test:stress`（20 场景误伤）、`npm run test:browser`（真浏览器 7 场景）。**禁止只修单个症状不系统排查**。
 
-## 项目概况
-- 工作区：`D:\workbyyd\宠物项目`（从 `D:\codex gonzuo\宠物项目` 迁移而来，2026-08-07）
-- 核心：成分字典（`data/ingredient_dict.json`，107 条 v1.5.0）+ 五维评分引擎（`engine.js` v2.3，同构 UMD 模块）+ CLI + Web Demo + 本地服务器（含 REST API）
-- 完整产品/规则文档：`PRODUCT_DOC.md`
-- 字典运营工具：`audit-dict.js`（一致性审计）+ `learn-batch.js`（半自动学习流水线，消费 unrecognized.log）+ `learn-ingredients.js`（人工核对后批量入库）+ `update-rulegroups.js`（评分分组迁移）+ `data/pending-ingredients.json`（待人工确认清单）+ `data/corpus/`（验收语料库）
+## 项目定位与资产
+- **唯一交付物 = 微信小程序**（用户 11-09 明确）：引擎、字典、产品库、H5 都是它的资产。工作区 `D:\workbyyd\宠物项目`（2026-08-07 从 `D:\codex gonzuo\宠物项目` 迁移）
+- 核心：字典 `data/ingredient_dict.json`（367 条 v1.23.5）+ 五维评分引擎 `engine.js` v2.4（同构 UMD）+ **产品库 333 款**（犬194/猫139，67 品牌）+ CLI + Web Demo + 本地 server(REST API) + `miniprogram/` 原生小程序
+- `searchProducts(query, opts)` / `listBrands(species)`（10-04）：**报品牌/产品名直接出分**，不必粘 30-50 项配料表。前端双端有「📝粘配料表 ↔ 🔎搜产品」切换
+- `buildReportText(result, opts)`（10-11）：微信可直接粘贴的 8 段纯文本报告，前端有「📋复制报告」+ 弹层兜底。这是把分数变成「能发给狗主的报告」的核心资产（30 分钟→30 秒）
+- 小程序 `miniprogram/` 自检基线（11-09 复检无漂移）：`verify-mp.js` 22/22、`test-mp-flow.js` 77/77、体积 541KB / 2048KB
+- **上线阻塞（全在流程不在代码）**：① 真实 AppID（现 touristappid 游客模式，需用户注册）② ICP 备案 2-3 周（越早越好，可与试用小程序并行）③ 开发者工具真机验证从未跑过（需用户开服务端口）④ OCR 待决策
+- 关键文档：`PRODUCT_DOC.md`、`PRODUCT_LIB_LIST.md`、`ingredient-knowledge-base.md`（判定规则书，冲突以其为准）、`成分分析报告模板.md`、`买狗粮前先看这5行_速查清单.md`、`小程序功能对等清单.md`、`小程序上线操作手册.md`
+- 字典运营工具：`audit-dict.js` / `learn-batch.js` / `learn-ingredients.js` / `update-rulegroups.js` / `data/pending-ingredients.json`
+- 图卡生成：`make-xhs-images.js`（HTML→Edge 无头截图→1080×1440 PNG，**必须 PowerShell 跑**，bash 起不了 Edge）。**验证期发布版 = `make-xhs-verify-cards-v2.js` → `xhs-images-verify-v2/`（15 张 v2.2：手账质感 + 正文标黄/标红 + 下半部 15 种带文字的独立示意图）**；v1 `make-xhs-verify-cards.js` 纯文字版太素留作对照；精修测评卡 `make-xhs-c-campaign.js`（14 张，**已封存，验证期不用**）
+- ⚠️ **ImageGen 输出强制带右下角「AI生成 WORKBUDDY」水印**，任何真实感/生活化内容都不可直接用（11-13 被用户否决）。且「渲染图卡」= 改 HTML 渲染脚本重跑，**不是去生成图片素材**——技能产的是素材不是成品图卡
+- 图卡下半部均为代码绘制示意图，须标注「示意·非实物」，不得冒充实拍、不得含品牌或可读答案；**图内必须有文字**（只有图形没字 = 下半部还是空的），且文字不与正文重复
+- ⚠️ **图卡下半部必须 15 张 15 种独立构图、每卡对得上自己那句文案**：禁止通用装饰图铺满全套，也禁止只换位置/换个尺寸就算不同（收口 3 张、备用钩子 3 张也必须各自独立）。11-13 用户连续两次怒斥「每一张都一样」「下面的内容呢空白吗」，套壳比太素更糟。脚本自检硬指标：**15/15 图内文字不同 + 15/15 HTML 构图不同 + 零溢出 + 每张至少 1 处高亮**，缺一不可
+- ⚠️ **正文高亮只标悬念和动作**（黄荧光块 / 红字加下划线）：标「以为」「查不明白」「报个名字」，不标结论、成分名、分数
 
-## 关键约定（踩坑沉淀，新增成分/改代码必须遵守）
-- 字典描述文字一律用「」引号，禁止 ASCII 双引号（会破坏 JSON）
-- category 仅限 9 类：protein_animal / protein_plant / carbohydrate / fat_oil / preservative / additive_color / additive_thickener / vitamin_mineral / other
-- 新增成分走 `learn-ingredients.js` 流程（自动分配 ID、防重复、清 log），改完立即 JSON.parse 验证
-- 学习流水线：`learn-batch.js --apply` 自动入库「确定性别名」（核心词去加工后缀/前缀后与字典名同源）；**编辑距离≤1 对中文误判率高，仅作人工建议**；新成分进 pending-ingredients.json 人工核对
-- 正则注意：Unicode 下 `\W` 匹配所有中文（误杀）→ 用 `\p{P}\p{S}`；写中文文件用 Write 工具不用 heredoc（编码会损坏）
-- 评分规则分组在 `dict.meta.ruleGroups`（28 组，v2.3 起数据驱动）；新增成分参与评分只需把 ID 加进对应分组，无需改 engine.js；改分组用 `update-rulegroups.js` 或直接编辑字典后跑冒烟测试
-- 浏览器端不 eval：`<script src="../engine.js">` 暴露 `PetFoodEngineFactory`，`demo/engine.browser.js` fetch 字典后注入
-- 前端渲染动态文本必须过 `esc()` 转义（用户输入成分名/产品名直接进 innerHTML，有 XSS 风险）
-- mobile.html 是 build-mobile.js 的生成物——demo/index.html 的任何功能改动必须同步修改 build-mobile.js 模板后重新生成，否则两端功能漂移（犬/猫切换曾因此丢失）
-- species 参数：'犬' 默认；'猫' 触发牛磺酸红线(critical压34)、丙二醇红线、谷物加重扣分；v2.4 起丙二醇犬粮仅 -10 不否决（知识库 §4.1）
-- v2.4 知识库融合：ingredient-knowledge-base.md 为判定规则书（冲突以其为准）；引擎输出新增 redLines/compliance/guarantees/disclaimer/trafficLight 五字段；保证值在 match() 前剥离（extractGuarantees），对照 GB/T 31216/31217
-- 红线两档：critical 压 34（F）= 猫粮丙二醇/亚硝酸钠/猫粮牛磺酸缺失；major 压 49（D）= 粗蛋白低于国标
-- 文案合规：禁用「潜在致癌」等定性断语，BHA/BHT 统一用「IARC 2B 类，安全性有争议」（知识库 §0.5）
-- 品牌识别：dict.meta.brands 品牌库；analyze 自动剥离首段品牌（meta.detectedName），前端据此回填产品名。只在品牌库命中时剥离，防误伤未识别成分
-- 无效输入：parsed ≥3 且覆盖率 <30% → notIngredients=true，前端不渲染分数只给引导卡
-- 价格补全：用户未填价格且产品名命中 products.json → 回填 priceHint + priceSource='library'，前端回显输入框
-- 噪音词分层：STRONG_NOISE_RE（常卖价/原价/秒杀等强营销）阻止品牌延展；IGNORE_RE 范围更广（含升级款/新包装/全价/成犬等，可作产品名变体也会被正文 ignored）；品牌延展 nx regex 加 lookahead 锚定词边界
-- 前端解释文案维护在 demo/index.html 的 MINUS_EXPLAIN 与 buildAdvice（mobile 版在 build-mobile.js 同步维护）
-- 替代推荐：server buildRanking 输出 ranking.alternatives（top 3，url 预留接电商）
+## ⚠️ 验证类文案铁律（11-13 用户批评后沉淀）
+**验证需求的文案 ≠ 推广/测评文案。** 曾把 6 款排名/分数/扣分全给完（用户看完就走），还把「群里最常买」当事实写标题（产品库无群统计 = 虚构口径）：
+1. **不给完整答案，留缺口**（「第8位那个词我查了半天」——不说是什么词）
+2. **只留一个可观测动作**（报粮名/追问），不要又要点赞又要收藏
+3. **零品牌、零分数、零价格、零结论断言**；姿态是求助/困惑不是专家
+4. **只看行为指标**：报粮名人数、主动问「在哪查」、拿到报告后的二次追问；浏览/点赞/收藏/完播一律不计入判定
+5. 真实感 > 设计感（随手拍 1 张 > 9 张精修卡）；精修图文/带道具口播视频推迟到需求确认后
+6. 验证期压缩到 **5 天出结论**，不先投内容制作成本
+7. 文案唯一源：`验证文案_图文.md`、`验证文案_口播.md`；执行口径在 `B_C轨执行方案_图文口播.md` + `需求验证_三轨执行包.md`（已同步）
 
-## 验证基线（smoke-test.js，15 引擎用例 + 8 知识库用例 + 14 API 用例）
-- 鲜朗式 96A、皇家式 16F、高分配方 93A、冻干粮 94A、禁用成分 17F、猫粮无牛磺酸 34F、猫粮有牛磺酸 94A
-- v2.4 新增：保证值达标 92A、蛋白低于国标 49D 红线、猫粮 GB/T 31217 对照、犬丙二醇 78B 无红线、猫丙二醇 34F 红线、动物水解物合规 issue、裸肉名透明度 -10、免责声明+🟢
-- 真实 BARF 粮配料表（45 项含剂量标注/括号/另含前缀）应 17/17 全识别
-- 全量测试：`node smoke-test.js --api`（需先 `node server.js`）
-- 改了 engine.js 或字典后必须重启 server.js 再测 API（require 缓存）
-- 真浏览器测试必须用 PowerShell 跑（bash 沙箱起不了 Edge），且管道吞退出码 → 结果落盘文件再读
-- 公网部署：`cp mobile.html dist/index.html` 后调 CloudStudio 部署工具（仅支持纯静态）；GitHub 直连超时不可用
+## ⚠️ 纯口播定义（11-13 用户二次纠正，别再犯）
+- **口播 = 一个人 + 一个固定镜头 + 一镜到底；零道具、零画面切换、零 B-roll、零录屏、手里不拿任何东西**。上一版写成「手举粮袋/翻到背面/手指划小字/镜头推近/切电商页」= 分镜短视频，不是口播，已作废
+- **3 秒只能说 15-18 字**：第一句 ≤18 字、全片 ≤75 字（按 5.5 字/秒）。v2 钩子 30+ 字要 6 秒，钩子根本不成立
+- 无画面时缺口靠**四条语言机制**：转折虚词（以为/结果/有个词）、具体细节造脑补画面、缺口三级递进不闭合、第二人称+短句+停顿
+- **禁止「你看/这个/这一行」等指向画面的指代词**（屏幕上没东西可指）。**叙述过去 ≠ 当场演示**：说「昨天翻到背面」可以，当场拿袋子不行
+- 3 秒停留率只用于淘汰无效钩子（只换第一句重录），**不计入需求判定**；需求只看报粮名
 
-## 待办（PRODUCT_DOC §10）
-- P1 电商佣金闭环；P2 小程序、个性健康定制、RAG
-- 字典 standard_limits 法规字段仍为「待补全」占位（重建版遗留）
-- OCR 实际照片识别率待实测（本地 Tesseract 中文准确率有限，生产建议换百度 OCR API）；tesseract.js v7 组合语言 chi_sim+eng 在 Windows 报错，已固定单语言 chi_sim
-- 匹配容错：OCR 错字/全角符号/夹空格的预处理与编辑距离容错待做
-- `unrecognized.log` 无限增长，需轮转/去重
-- 产品库仅 9 款（文档分数为 v2.1 字典实测），需持续扩充并与当前字典重算对齐
+## ⚠️ 关键约定（引擎/字典，改代码必须遵守）
+- **起始行及之前的原料行都不能丢**（10-10~11 三次修复）：`for(k=startIdx+1…)` 会跳过「配料表：鸡肉、玉米…」整行；起始标记落在带标签的「添加剂组成」行时，前面无标签原料段会整段丢（20 款首位错位成牛磺酸）。现修复：起始行剥标签保留内容 + startIdx 之前按「分段≥4 且命中字典≥2」纳入
+- **保证值必须从 rawText 提取**：`extractGuarantees` 若在 `extractIngredientLines` 之后跑，多行输入保证值已被删 → 国标判定静默失效
+- **`IGNORE_RE` 是子串匹配，禁止行级过滤**：含「果蔬/益生元/添加剂/营养」的真实原料行会被误杀；行级判定用「分段命中字典成分数」
+- **测试断言要覆盖多样文本形态**：老 edge-test 全用「原料组成：\n鲜鸡肉…」恰好绕过 bug，33/33 全绿却漏掉最常见场景。新用例必含：标签同行 / 无标签原料行 / 含泛称词 / 多行保证值
+- **CJK 部首补充区 NFKC 盲区**：`⻣`(U+2EE3)、`⺼`(U+2EBC) 等 136 个不生效 → 已加 `CJK_RADICAL_MAP` 显式兜底
+- 字典描述用「」引号（ASCII 双引号破坏 JSON）；category 仅限 9 类；新增成分走 `learn-ingredients.js`，改完立即 JSON.parse 验证
+- `learn-batch.js --apply` 只自动入库「确定性别名」；**编辑距离≤1 对中文误判率高，仅作人工建议**
+- 正则：Unicode 下 `\W` 匹配所有中文 → 用 `\p{P}\p{S}`；写中文文件用 Write 工具不用 heredoc（编码损坏）
+- 评分分组在 `dict.meta.ruleGroups`（28 组，数据驱动）：新增成分只需把 ID 加进分组，无需改 engine.js
+- 浏览器端不 eval：`<script src="../engine.js">` 暴露 `PetFoodEngineFactory`，`demo/engine.browser.js` fetch 字典注入；动态文本必须过 `esc()` 防 XSS
+- **mobile.html 是 build-mobile.js 生成物**：demo/index.html 任何功能改动必须同步改模板后重生成，否则两端漂移
+- ⚠️ **HTML 内嵌 JS 字符串含 `</script>` 必须 `<\/script>` 转义**（srcdoc 等），否则 HTML 解析器提前截断 script 块；**build-mobile.js 模板（JS 模板字面量）要输出 `<\/script>` 字节须写 `<\\/script>`**——demo 与模板转义层级不同（11-19 埋点截断事故）。埋点上报走沙箱 iframe 握手：iframe 回发 `__wbReady`，父页事件入队 flush + 2s 兜底，防 load 瞬时 postMessage 竞态丢 view
+- species：'犬' 默认；'猫' 触发牛磺酸红线(critical 压34)、丙二醇红线、谷物加重；v2.4 起丙二醇犬粮仅 -10 不否决
+- v2.4 输出新增 redLines/compliance/guarantees/disclaimer/trafficLight；对照 GB/T 31216/31217。红线两档：critical 压 34(F)=猫粮丙二醇/亚硝酸钠/猫粮缺牛磺酸；major 压 49(D)=粗蛋白低于国标
+- 文案合规：禁用「潜在致癌」等定性断语，BHA/BHT 统一「IARC 2B 类，安全性有争议」
+- 品牌识别 `dict.meta.brands`：只在命中时剥离首段品牌，防误伤；无效输入（parsed≥3 且覆盖率<30%）→ notIngredients，前端不渲染分数
+- ⚠️ **产品库 price 是「元/斤」**：补价按电商当前售价折算（总价÷净重斤数），不用 MSRP，口径写进 `priceSource`
+- ⚠️ **推荐排序必须让「价格未知」垫底**：`|null-price|` 会算成很近距离，无价款曾霸占推荐位 170+ 次
+- 噪音词分层：STRONG_NOISE_RE（营销词）阻止品牌延展；IGNORE_RE 更广。前端解释文案在 demo/index.html 的 MINUS_EXPLAIN / buildAdvice（mobile 模板同步）
+- 替代推荐：server `buildRanking` 输出 top3 alternatives；243 款 price=null，但排序「价格接近优先」使推荐仍以 64 款有价精选为主
+
+## 采集 / 繁简 / 检索（2026-10-04）
+- **黄金数据源=品牌官网静态站**，已采 14 品牌 243 款（64→307）。探矿法：精确短语搜 `"原料组成" "添加剂组成" "产品成分分析保证值"`
+- 工具链：`collect-web.js` + `id-scan.js` + `site-probe.js` + `merge-collected.js` + `data/collected-*.json`
+- 采集器：Node 内置 `fetch`（curl/execSync 报 EBUSY）；**HTTPS 失败自动回退 HTTP**（老站证书过期）；链接分类 PRODUCT/LIST/DETAIL_HINT + SKIP_RE 黑名单；并发 6-8、只展开 2 层；**标签匹配宽松** `原料组成[：:\s]*`（写死冒号让美兹 47→1 款）
+- 入库清洗：HTML 实体解码、下标归一（维生素D₃→D3，**上标不要转**，10¹⁰CFU 需保留）、截断页脚噪音、物种推断（产品名末尾14字优先）
+- **merge 锚点**：`var PRODUCT_LIB = [` 后第一个 `\n  ];`，自动补前一条尾随逗号。采集侧改动需重跑 merge；**改引擎逻辑不必**
+- **繁简**：`engine.toSimplified()`（260 对单字+港台术语表），match() 开头调用；采集器 require 复用。⚠️ 只对 `\u2E80-\u2FDF`、`\uF900-\uFAFF` 做 NFKC（康熙部首码位），**不要整体 NFKC**（会把全角符号改半角）。港台术语长词排短词前；`normLabels()` 把「成份/添加物」统一成大陆标签
+- 进口源：`tbapet.com`（中国香港）可采；lovepet248/petpethome/haoyipets 不可采。名称提取回退 `<title>`→og:title→h1→h2
+- 补丁幂等检测**不要用 `indexOf('某术语')`**（产品库数据里可能已含该词会误跳过），检测数组内完整条目
+- `searchProducts`：归一化匹配 + 中英数字边界拆分（皇家I27→皇家 I27）+ 三级降级（AND→OR→2-gram 覆盖率≥0.6）+ 同物种<5 条自动放宽并返回 speciesNote
+- ⚠️ server.js 必须给 `/demo` 加 301 到 `/demo/`（缺尾斜杠相对路径 404）；⚠️ 浏览器测试所有取值必须在 `page.evaluate` 内完成
+- 测试：`npm run test:search` / `test:search:mobile`
+
+## 验证基线
+- `smoke-test.js`：15 引擎 + 8 知识库 + 14 API 用例。基线：鲜朗式 96A、皇家式 16F、高分配方 93A、冻干粮 94A、禁用成分 17F、猫粮无牛磺酸 34F / 有 94A、保证值达标 92A、蛋白低于国标 49D、犬丙二醇 78B 无红线 / 猫 34F
+- 真实 BARF 45 项配料表应 17/17 全识别；全量 `node smoke-test.js --api`（需先 `node server.js`）；**改 engine.js 或字典后必须重启 server**（require 缓存）
+- 真浏览器测试必须 PowerShell 跑，且管道吞退出码 → 结果落盘再读
+- 公网部署：`cp mobile.html dist/index.html` 后调 CloudStudio（仅纯静态）
+
+## 商业化与小程序路线
+- **个人主体先上工具版（0 成本），并行办个体工商户（3-7 天、几百元），执照下来上二期电商闭环**。个人主体类目「工具-信息查询」；不能用 web-view 外链、微信支付、navigateToMiniProgram 电商跳转、UGC 评论
+- ⚠️ **11-09 核实推翻旧记录**：**流量主广告个人主体可开**，门槛累计 UV≥500（Banner eCPM 8-20 / 插屏 15-40 / 激励视频 50-120 元）；**多多进宝个人推手可入驻**（手机号实名、无需执照、满1元提现），卡点只在小程序内跳转，可用「复制链接/口令」弱替代 → **一期就能上广告+口令佣金**
+- 技术路线：不能 web-view 套壳 H5 → 原生小程序重写 UI；`engine.js`(UMD)+字典 JSON 直接复用。拼多多用官方多多客 API：`pdd.ddk.goods.search` / `goods.detail`（券后价=券前价−券面额），不爬虫
+- 小程序备案：2023 年起含个人主体一律需 ICP 备案
+- **收入判断（11-09）**：没内容流量月入 <50 元；内容稳定（月播放几十万）月 500-2000；内容做大+私域几千人月 5000-20000。工具眼下最大价值是**给账号提供可持续差异化选题**，不是直接收入
+- **11-13 需求验证**：狗友群 10 月初「没反馈」的旧结论作废（当时必须粘配料表，门槛高）；现走三轨 5 天验证（A 私聊 / B 借流量场截流 / C 提问型图文+纯口播），任何一轨成功即需求成立，全失败才证伪
+
+## 待办
+- P0 价格补全：243 款 price=null（比价转化力最大数据债）；P1 电商佣金闭环；P2 小程序个性化/RAG
+- ⚠️ 满分是 **110 分**（五维 40+25+20+15+10，基础 58），UI/报告已显示 `X / 110`；`ingredient-knowledge-base.md §2` 仍写旧「0–100、基础50」待统一
+- 字典 `standard_limits` 仍是「待补全」占位；OCR 照片识别率待实测（Tesseract 中文有限，生产建议百度 OCR）；OCR 错字/全角/夹空格容错待做；`unrecognized.log` 需轮转
+- 长尾未识别词 171 个待收敛；audit-dict 历史别名冲突 8 组待收敛

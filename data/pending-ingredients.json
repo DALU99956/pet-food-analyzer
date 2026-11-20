@@ -1,8 +1,308 @@
 {
   "meta": {
-    "generated": null,
-    "version": "1.5.0",
-    "note": "2026-08-07 批次已全部人工核对入库"
+    "generated": "2026-08-25T20:02:14.167Z",
+    "version": "1.9.0"
   },
-  "items": []
+  "items": [
+    {
+      "word": "黄金燕麦",
+      "frequency": 24,
+      "suggested": {
+        "category": "other",
+        "risk_level": "caution",
+        "score_impact": 0
+      },
+      "note": "新成分，待人工核对：分类/风险/评分/法规字段"
+    },
+    {
+      "word": "乳钙100mg",
+      "frequency": 3,
+      "suggested": {
+        "category": "other",
+        "risk_level": "caution",
+        "score_impact": 0
+      },
+      "note": "新成分，待人工核对：分类/风险/评分/法规字段"
+    },
+    {
+      "word": "20万+",
+      "frequency": 2,
+      "suggested": {
+        "category": "other",
+        "risk_level": "caution",
+        "score_impact": 0
+      },
+      "note": "新成分，待人工核对：分类/风险/评分/法规字段"
+    },
+    {
+      "word": "抗氧化剂",
+      "frequency": 2,
+      "suggested": {
+        "category": "other",
+        "risk_level": "caution",
+        "score_impact": 0
+      },
+      "note": "新成分，待人工核对：分类/风险/评分/法规字段"
+    },
+    {
+      "word": "6重益生菌+3重益生元",
+      "frequency": 2,
+      "suggested": {
+        "category": "other",
+        "risk_level": "caution",
+        "score_impact": 0
+      },
+      "note": "新成分，待人工核对：分类/风险/评分/法规字段"
+    },
+    {
+      "word": "鲜梨",
+      "frequency": 42,
+      "suggested": {
+        "type": "alias",
+        "target": "雪梨",
+        "targetId": "ING200"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "由鲜鸡肉",
+      "frequency": 19,
+      "suggested": {
+        "type": "alias",
+        "target": "鲜鸡肉",
+        "targetId": "ING001"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "黄粉",
+      "frequency": 13,
+      "suggested": {
+        "type": "alias",
+        "target": "鸡肉粉",
+        "targetId": "ING002"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "三文鱼源",
+      "frequency": 9,
+      "suggested": {
+        "type": "alias",
+        "target": "三文鱼粉",
+        "targetId": "ING008"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "益生元",
+      "frequency": 6,
+      "suggested": {
+        "type": "alias",
+        "target": "枯草芽孢杆菌",
+        "targetId": "ING132"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "亚麻籽粉",
+      "frequency": 6,
+      "suggested": {
+        "type": "alias",
+        "target": "亚麻籽油",
+        "targetId": "ING044"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "淀粉",
+      "frequency": 5,
+      "suggested": {
+        "type": "alias",
+        "target": "鸡肉粉",
+        "targetId": "ING002"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "纤维",
+      "frequency": 5,
+      "suggested": {
+        "type": "alias",
+        "target": "纤维素",
+        "targetId": "ING180"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "维生素C",
+      "frequency": 4,
+      "suggested": {
+        "type": "alias",
+        "target": "混合生育酚",
+        "targetId": "ING064"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "鸡蛋",
+      "frequency": 4,
+      "suggested": {
+        "type": "alias",
+        "target": "鲜鸡肉",
+        "targetId": "ING001"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "酵母硒",
+      "frequency": 3,
+      "suggested": {
+        "type": "alias",
+        "target": "啤酒酵母粉",
+        "targetId": "ING190"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "鱼肉",
+      "frequency": 3,
+      "suggested": {
+        "type": "alias",
+        "target": "鲜鸡肉",
+        "targetId": "ING001"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "苹果",
+      "frequency": 3,
+      "suggested": {
+        "type": "alias",
+        "target": "苹果粉",
+        "targetId": "ING195"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "鲜笛肉",
+      "frequency": 2,
+      "suggested": {
+        "type": "alias",
+        "target": "鲜鸡肉",
+        "targetId": "ING001"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "木著淀粉",
+      "frequency": 2,
+      "suggested": {
+        "type": "alias",
+        "target": "木薯粉",
+        "targetId": "ING169"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "牛肉味",
+      "frequency": 2,
+      "suggested": {
+        "type": "alias",
+        "target": "牛肉粉",
+        "targetId": "ING006"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "D3",
+      "frequency": 2,
+      "suggested": {
+        "type": "alias",
+        "target": "维生素D3",
+        "targetId": "ING161"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "鲜烈",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "鲜鹅肉",
+        "targetId": "ING208"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "冻干罗肉",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "冻干生骨肉",
+        "targetId": "ING163"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "胡葛卜",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "胡萝卜",
+        "targetId": "ING173"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "0肉粉",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "鸡肉粉",
+        "targetId": "ING002"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "0玉米",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "玉米",
+        "targetId": "ING032"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "0大豆",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "大豆",
+        "targetId": "ING118"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "鱼粒",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "三文鱼油",
+        "targetId": "ING041"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    },
+    {
+      "word": "含膳食纤维",
+      "frequency": 1,
+      "suggested": {
+        "type": "alias",
+        "target": "纤维素",
+        "targetId": "ING180"
+      },
+      "note": "疑似别名（编辑距离命中但语义存疑）：核对是否同源，或应新建条目"
+    }
+  ]
 }

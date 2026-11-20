@@ -39,9 +39,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.goto(URL, { waitUntil: 'networkidle2', timeout: 30000 });
   await sleep(800);
 
-  // 确认引擎已就绪
-  const ready = await page.evaluate(() => !!window.PetFoodAnalyzer);
-  console.log('浏览器内 PetFoodAnalyzer:', ready, '| 字典条目:', ready ? window.PetFoodAnalyzer.ingredientCount : '-');
+  // 确认引擎已就绪（注意：所有浏览器侧取值都必须在 page.evaluate 内完成，Node 侧没有 window）
+  const eng = await page.evaluate(() => ({
+    ready: !!window.PetFoodAnalyzer,
+    count: window.PetFoodAnalyzer ? window.PetFoodAnalyzer.ingredientCount : '-',
+    lib: window.PetFoodAnalyzer ? (window.PetFoodAnalyzer.productLib || []).length : 0,
+    search: !!(window.PetFoodAnalyzer && window.PetFoodAnalyzer.searchProducts)
+  }));
+  console.log('浏览器内 PetFoodAnalyzer:', eng.ready, '| 字典条目:', eng.count, '| 产品库:', eng.lib, '款 | 搜索能力:', eng.search);
 
   let pass = 0, fail = 0;
   for (const [i, sc] of SCENARIOS.entries()) {

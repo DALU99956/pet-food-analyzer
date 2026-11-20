@@ -1,0 +1,79 @@
+--- engine.js.bak-p0-20261115	2026-11-15 18:04:14.928118800 +0800
++++ engine.js	2026-11-15 18:14:01.883001700 +0800
+@@ -1165,6 +1165,14 @@
+       if (!p.ingredients) continue;
+       try {
+         const r = analyze(p.ingredients, { name: p.name, price: p.price, species: p.species });
++        // 不适用评分的产品（零食/处方粮/保健品）：清分并标记 unusable，搜索/推荐不再展示（2026-11-15 P0）
++        if (r.error) {
++          p.score = null;
++          p.grade = null;
++          p.reliability = 'unusable';
++          p.coverage = null;
++          continue;
++        }
+         p.score = r.score.total;
+         p.grade = r.score.grade;
+         // 记录识别质量：unusable 的产品不参与搜索/推荐，避免展示不可信的分数
+@@ -1549,6 +1557,27 @@
+     const species = opts.species === '猫' ? '猫' : '犬';
+     const isCat = species === '猫';
+     const rawText = String(ingredientText);
++    // ── 适用范围拦截（规则书 §1：仅犬猫主粮可评分，2026-11-15 P0 修复）──
++    // 零食/处方粮/保健品/咬胶等不适用五维评分，直接返回不适用结构，前端据 error/reliability 不渲染分数
++    // 检测范围 = 配料文本 + 产品名（「比瑞吉全价犬处方粮」的「处方」只在产品名里，只测配料会漏）
++    // 先做繁简归一（「處方/罐頭/濕糧」等繁体写法），否则进口粮繁体标签漏检
++    // ⚠️ 豁免「主食罐头/主食冻干」：规则书 §1 明确其属主粮形态；实测库内 4 款主食罐（宠创×2、Signature 7、
++    //    Schesir）会被裸正则误拦，故带「主食罐/主食冻干」字样时不拦截
++    const guardText = toSimplified(rawText) + ' ' + toSimplified(String(name || ''));
++    const isStapleForm = /主食罐|主食冻干/.test(guardText);
++    if (!isStapleForm && /(零食|处方|营养膏|保健品|咬胶|肉干|肉条|洁齿骨|罐头|湿粮)/.test(guardText)) {
++      return {
++        error: '不适用',
++        rel: 'unusable',
++        reliability: 'unusable',
++        notIngredients: true,
++        score: null,
++        report: '本工具目前仅支持犬猫主粮分析。零食、处方粮、保健品等不符合五维评分体系的适用范围。',
++        reliabilityNote: '本工具目前仅支持犬猫主粮分析。零食、处方粮、保健品等不符合五维评分体系的适用范围。',
++        disclaimer: DISCLAIMER,
++        meta: { species: species, coverage: 0, engineVersion: '2.4', dictVersion: (dict.meta && dict.meta.version) || 'unknown' }
++      };
++    }
+     // 从原始文本提取价格（预处理前，价格信息常混在「常卖价/约X元/斤」等文案里）
+     const detectedPrice = price != null ? null : extractPrice(rawText);
+     // 从原始文本提取产品名（预处理前，因为标题/品牌行会被 extractIngredientLines 过滤掉）
+@@ -1744,7 +1773,10 @@
+ 
+     // ── 功能性 (max 10) ──
+     // 牛磺酸可能在配料段（国产粮「添加剂组成」），也可能在保证值段（进口粮「成分分析：牛磺酸0.2%」）
+-    const hasTaurine = any(RG.taurine) || /牛磺酸/.test(rawText);
++    // 2026-11-15 P0 修复：否定式写法拦截——「添加剂组成：无牛磺酸」曾被 /牛磺酸/ 正则误判为「有」，
++    // 导致猫粮缺牛磺酸 critical 红线不触发（假阴性，外部体检发现）
++    const hasNegativeTaurine = /(无|不含|未添加|零添加|没有)\s*牛磺酸/.test(rawText);
++    const hasTaurine = any(RG.taurine) || (/牛磺酸/.test(rawText) && !hasNegativeTaurine);
+     if (hasTaurine) d.add('functional', 2, '含牛磺酸');
+     if (any(RG.omega3)) d.add('functional', 2, '含Omega-3（美毛抗炎）');
+     if (any(RG.prebiotic)) d.add('functional', 1, '含益生元（FOS/MOS）');
+@@ -1930,7 +1962,8 @@
+ 
+   // 批量分析 + 排名 + 同价位推荐
+   function analyzeBatch(cases) {
+-    const results = cases.map(c => analyze(c.text, { name: c.name, price: c.price, species: c.species }));
++    // error 结果（零食/处方粮等不适用款）不参与排序，避免 r.score 为 null 时崩溃（2026-11-15 P0）
++    const results = cases.map(c => analyze(c.text, { name: c.name, price: c.price, species: c.species })).filter(r => !r.error);
+     results.sort((a, b) => b.score.total - a.score.total);
+ 
+     // 同价位推荐
+@@ -2269,8 +2302,10 @@
+     analyzeBatch: analyzeBatch,
+     findAlternatives: findAlternatives,
+     // 产品库（重算后）：server 等消费方统一用 engine 实时重算的数据，避免两端硬编码漂移（2026-08-26）
++    // reliability/coverage 必须导出：port-to-miniprogram 预计算依赖它标记不适用款（零食/处方粮 score=null），
++    // 缺失会导致小程序搜索池不过滤这些款、null 分数参与排序产生 NaN（2026-11-15 P0 修复）
+     productLib: PRODUCT_LIB.map(function (p) {
+-      return { id: p.id || null, name: p.name, species: p.species, price: p.price, priceSource: p.priceSource || null, score: p.score, grade: p.grade, ingredients: p.ingredients || null, url: p.url || null };
++      return { id: p.id || null, name: p.name, species: p.species, price: p.price, priceSource: p.priceSource || null, score: p.score, grade: p.grade, reliability: p.reliability || null, coverage: p.coverage != null ? p.coverage : null, ingredients: p.ingredients || null, url: p.url || null };
+     }),
+     engineVersion: '2.4',
+     dictVersion: (dict.meta && dict.meta.version) || 'unknown',

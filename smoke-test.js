@@ -39,7 +39,7 @@ const cases = [
     name: '猫粮无牛磺酸（一票否决F）',
     price: 40,
     species: '猫',
-    text: '鲜鸡肉40%, 鸡肉粉20%, 马铃薯全粉10%, 鸡油8%, 鱼油2%, 果寡糖',
+    text: '鲜鸡肉40%, 鸡肉粉20%, 马铃薯全粉10%, 鸡油8%, 鱼油2%\n添加剂组成：维生素A、维生素E、氯化胆碱、矿物质',
     expectGrade: 'F'
   },
   {
@@ -76,8 +76,42 @@ const kbCases = [
     check: r => r.score.dims.transparency.minus.some(m => m.includes('未标加工方式')) },
   { name: '免责声明+红绿灯输出', species: '犬',
     text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸',
-    check: r => !!r.disclaimer && r.score.trafficLight === '🟢' }
+    check: r => !!r.disclaimer && r.score.trafficLight === '🟢' },
+  { name: '自动提取：OCR混入公告+左右栏', species: '犬',
+    text: '产品包装信息变更公告\n亲爱的汪友您好:\n汪爸爸鲜肉中大型犬粮新批次包装变更\n二 原料组成\n鲜鸭肉40.9%、鲜鸡肉19.8%、红薯颗粒、木薯淀粉、鸡油4.9%、鲜梨3.5%、鲜鸡肝2.9%、啤酒酵母粉、鱼油0.5%、蛋黄粉、葡萄糖胺盐酸盐\n鲜鸭肉40.9%、鲜鸡肉19.8%、红薯颗粒、木薯淀粉、鸡油4.9%、鲜梨3.5%、鲜鸡肝2.9%、啤酒酵母粉、鱼油0.5%、蛋黄粉、葡萄糖胺盐酸盐\n成分分析保证值\n粗蛋白质≥32%',
+    check: r => r.notIngredients === false && r.ingredients.matched >= 8 },
+  { name: '自动提取：无起止标记的纯配料', species: '犬',
+    text: '汪爸爸鲜肉粮介绍\n鲜鸭肉40.9%、鲜鸡肉19.8%、木薯淀粉、鸡油4.9%、鲜鸡肝2.9%\n本公司保留更改包装权利',
+    check: r => r.ingredients.matched >= 4 && r.score.total >= 80 },
+  { name: '自动提取：纯公告无配料不应判定为优质', species: '犬',
+    text: '产品包装信息变更公告\n亲爱的消费者您好\n感谢您长期支持\n新批次包装变更整体配方不变',
+    check: r => r.score.total <= 75 },
+  { name: '价格提取：京东复杂文本抓产品名+价格', species: '犬',
+    text: '【京东】麦富迪 BARF冻干犬粮 全价成犬粮 常卖价 ¥89 好评率99% 鲜鸡肉40%, 鸡肉粉20%, 牛磺酸',
+    check: r => r.meta.detectedPrice === 89 && r.meta.detectedName && r.meta.detectedName.indexOf('麦富迪') === 0 },
+  { name: '价格提取：数字+元', species: '犬',
+    text: '到手价 79元 鲜鸡肉55%, 鸡肉粉18%, 牛磺酸',
+    check: r => r.meta.detectedPrice === 79 },
+  { name: '价格提取：无价格返回null', species: '犬',
+    text: '鲜鸡肉55%, 鸡肉粉18%, 牛磺酸, 果寡糖',
+    check: r => r.meta.detectedPrice == null && r.meta.priceSource == null },
+  { name: '价格提取：约X元/斤单价优先于小包装价', species: '犬',
+    text: '**价格：** 约20-35元/斤（100g尝鲜装¥6.9 / 2kg约¥79）\n鲜鸡肉55%, 鸡肉粉18%, 牛磺酸',
+    check: r => r.meta.detectedPrice === 20 },
+  { name: '产品名提取：markdown品牌行', species: '犬',
+    text: '## 狗粮① 蓝氏 真鲜乳鸽冻干全价犬粮\n**品牌：** 蓝氏（吉家宠物集团旗下）\n**价格：** 约29-60元/斤\n鲜乳鸽肉（首位）、鸡肉粉、冻干乳鸽',
+    check: r => r.meta.detectedName && r.meta.detectedName.indexOf('蓝氏') === 0 },
+  { name: '猫粮：仅核心成分无添加剂段不触发牛磺酸红线', species: '猫',
+    text: '原料组成（核心成分）鲜鸡肉（首位）、鲜牛肉、冻干生骨肉颗粒、鸡肝、鸡心、紫薯、沙棘、蓝莓、蔓越莓、裂壶藻油(DHA)、白术、山药、黄芪、茯苓、马齿苋、乌梅',
+    check: r => r.redLines.length === 0 && r.score.total >= 80 && r.speciesNotes.some(n => n.indexOf('添加剂') >= 0) },
+  { name: '物种维度：丙二醇犬warning非红线', species: '犬',
+    text: '鲜鸡肉40%, 鸡肉粉20%, 牛磺酸, 丙二醇',
+    check: r => r.redLines.length === 0 && r.score.dims.additive.minus.some(m => m.includes('丙二醇')) },
+  { name: '物种维度：牛磺酸猫required缺失红线', species: '猫',
+    text: '鲜鸡肉40%, 鸡肉粉20%\n添加剂组成：维生素A、氯化胆碱、矿物质',
+    check: r => r.redLines.some(x => x.rule === '猫粮牛磺酸缺失') }
 ];
+let failed = 0;
 for (const c of kbCases) {
   const r = analyze(c.text, { species: c.species });
   const ok = c.check(r);
@@ -85,7 +119,6 @@ for (const c of kbCases) {
   console.log(`${ok ? '✅' : '❌'} ${c.name}: ${r.score.total}分 [${r.score.grade}] ${r.score.trafficLight}`);
 }
 
-let failed = 0;
 for (const c of cases) {
   const r = analyze(c.text, { name: c.name, price: c.price, species: c.species });
   const matched = `${r.ingredients.matched}/${r.ingredients.total}`;
@@ -238,7 +271,7 @@ async function testApi() {
       body: JSON.stringify({ text: cases[5].text, species: '猫' })
     });
     const r = await res.json();
-    return res.ok && r.score.grade === 'F' && r.meta.species === '猫' && r.speciesNotes.length > 0;
+    return res.ok && r.score.grade === 'F' && r.meta.species === '猫' && r.redLines.some(x => x.rule === '猫粮牛磺酸缺失');
   });
 
   await check('POST /ocr 缺少 image 返回 400', async () => {

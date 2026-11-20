@@ -1,0 +1,735 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ── 橙色头部（对齐 H5 .header）── */
+.header {
+  background: var(--brand);
+  color: #fff;
+  padding: 44rpx 32rpx 88rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header .paw {
+  position: absolute;
+  right: 0;
+  bottom: -28rpx;
+  font-size: 128rpx;
+  opacity: 0.18;
+  transform: rotate(-18deg);
+  line-height: 1;
+}
+.header .title {
+  font-size: 40rpx;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.header .subtitle {
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  padding: 24rpx;
+  margin-top: -40rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.input-card {
+  padding: 28rpx;
+}
+
+/* ── 双 Tab ── */
+.mode-tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+.mode-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  background: #fff;
+  color: var(--sub);
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+}
+.mode-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── 物种 ── */
+.species-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+.species-btn {
+  flex: 1;
+  padding: 18rpx 0;
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  background: #fff;
+  color: var(--sub);
+  font-size: 28rpx;
+  text-align: center;
+}
+.species-btn.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── 配料表输入（H5 是 dashed 虚线框）── */
+.ing-text {
+  width: 100%;
+  height: 240rpx;
+  padding: 24rpx;
+  border: 4rpx dashed var(--dash);
+  border-radius: 28rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  background: var(--tag-bg);
+  color: #4a3b2f;
+}
+.ph {
+  color: #cbb9a6;
+  font-size: 26rpx;
+}
+
+/* ── 拍照区（提示型）── */
+.ocr-area {
+  margin-top: 20rpx;
+  border: 4rpx dashed var(--dash);
+  border-radius: 28rpx;
+  padding: 24rpx;
+  text-align: center;
+  background: var(--tag-bg);
+}
+.ocr-btn {
+  display: inline-block;
+  padding: 18rpx 40rpx;
+  background: #fff;
+  border: 2rpx solid var(--brand);
+  color: var(--brand-dark);
+  border-radius: 28rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.ocr-hint {
+  font-size: 22rpx;
+  color: var(--sub);
+  line-height: 1.65;
+  margin-top: 14rpx;
+  text-align: left;
+}
+.b {
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+/* ── 名称 / 价格 ── */
+.price-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+.field {
+  flex: 1;
+  min-width: 0;
+  padding: 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  background: var(--tag-bg);
+  height: 80rpx;
+}
+.analyze-btn {
+  margin-top: 24rpx;
+}
+
+/* ── 搜索 ── */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: var(--tag-bg);
+  border: 4rpx solid var(--dash);
+  border-radius: 28rpx;
+  padding: 12rpx 12rpx 12rpx 28rpx;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  height: 64rpx;
+  color: var(--text);
+}
+.search-btn {
+  flex: 0 0 auto;
+  background: var(--brand);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  padding: 20rpx 40rpx;
+  border-radius: 20rpx;
+  line-height: 1;
+}
+.search-btn:active {
+  background: var(--brand-dark);
+}
+.search-hint {
+  font-size: 24rpx;
+  color: var(--sub);
+  margin-top: 16rpx;
+}
+
+/* 搜索筛选器（对齐 H5 的 f-price / f-grade） */
+.search-filters {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+.search-filters picker {
+  flex: 1;
+}
+.filter-box {
+  padding: 16rpx 12rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  background: var(--tag-bg);
+  font-size: 24rpx;
+  color: #5c4a3d;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── 品牌 chips ── */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+.brand-chip {
+  font-size: 24rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+}
+.brand-chip:active {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+/* ── 搜索结果 ── */
+.search-results {
+  margin-top: 20rpx;
+}
+.sr-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  margin-bottom: 16rpx;
+  background: #fff;
+}
+.sr-item:active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.sr-main {
+  flex: 1;
+  min-width: 0;
+}
+.sr-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.sr-sub {
+  font-size: 22rpx;
+  color: var(--sub);
+  margin-top: 4rpx;
+}
+.sr-meta {
+  text-align: right;
+  flex: 0 0 auto;
+}
+.sr-score {
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.sr-grade {
+  font-size: 20rpx;
+  font-weight: 600;
+}
+.sr-empty {
+  text-align: center;
+  color: var(--sub);
+  font-size: 26rpx;
+  padding: 48rpx 16rpx;
+  line-height: 1.8;
+}
+
+/* ── 最近查过 ── */
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx dashed var(--line);
+}
+.recent-item:last-child {
+  border-bottom: none;
+}
+.recent-name {
+  font-size: 26rpx;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 20rpx;
+}
+.recent-score {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.footer {
+  text-align: center;
+  padding: 32rpx 0 48rpx;
+  font-size: 22rpx;
+  color: #c4b6a8;
+}
+
+/* ══════════ 分析报告（内联）══════════ */
+.report {
+  padding-top: 8rpx;
+}
+.report-tip {
+  margin: 4rpx 0 18rpx;
+  padding: 18rpx 24rpx;
+  background: var(--brand-soft);
+  border: 1rpx solid #ffd9b8;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: var(--brand-dark);
+  text-align: center;
+}
+.report-tip .relink {
+  color: #1565c0;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 0 8rpx;
+}
+
+/* ① 评分头卡 */
+.score-header {
+  text-align: center;
+  padding: 40rpx 28rpx;
+}
+.score-badge {
+  display: inline-block;
+  padding: 12rpx 36rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.score-num {
+  font-size: 96rpx;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 12rpx;
+}
+.score-num .unit {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.score-num .face {
+  font-size: 68rpx;
+  vertical-align: middle;
+}
+.score-label {
+  font-size: 26rpx;
+  color: var(--sub);
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+.prod-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-top: 16rpx;
+  line-height: 1.4;
+}
+.score-meta {
+  font-size: 24rpx;
+  color: var(--sub);
+  margin-top: 8rpx;
+}
+.source-line {
+  font-size: 22rpx;
+  color: #9a8c80;
+  margin-top: 16rpx;
+  line-height: 1.7;
+  border-top: 1rpx dashed var(--line);
+  padding-top: 14rpx;
+  text-align: left;
+  white-space: pre-line;
+}
+.report-bar {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+/* ② 红线 */
+.red-box {
+  background: #fce4ec;
+  border: 4rpx solid #ef9a9a;
+}
+.red-title {
+  color: #b71c1c;
+}
+.red-line {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #b71c1c;
+  margin-bottom: 8rpx;
+}
+
+/* ③ 保证值表 */
+.g-box {
+  background: #f1f8e9;
+  border-color: #dcedc8;
+}
+.g-title {
+  color: #558b2f;
+}
+.g-table {
+  margin-top: 10rpx;
+}
+.g-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #e8f0e0;
+  font-size: 24rpx;
+}
+.g-head {
+  border-top: none;
+  color: #999;
+}
+.g-c1 {
+  flex: 1.3;
+}
+.g-c2 {
+  flex: 1;
+}
+.g-c3 {
+  flex: 1;
+}
+.g-c4 {
+  flex: 1;
+  text-align: right;
+}
+.g-c4.pass {
+  color: #2e7d32;
+  font-weight: 600;
+}
+.g-c4.fail {
+  color: #c62828;
+  font-weight: 600;
+}
+.g-c4.info {
+  color: #999;
+}
+.g-note {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* ④ 合规 */
+.c-box {
+  background: #fff8e1;
+  border-color: #ffecb3;
+}
+.c-title {
+  color: #f57f17;
+}
+.c-line {
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #795548;
+  margin-bottom: 6rpx;
+}
+
+/* ⑤ 物种提示 */
+.s-box {
+  background: #e3f2fd;
+  border-color: #90caf9;
+  font-size: 26rpx;
+  color: #1565c0;
+  line-height: 1.7;
+}
+
+/* ⑥ 解读建议 */
+.advice-box {
+  background: #fff3e8;
+  border-color: #ffd9b8;
+}
+.b-title {
+  color: #1565c0;
+}
+
+/* ⑦ 五维 */
+.dim-card {
+  padding: 24rpx 28rpx;
+}
+.dim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+.dim-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.dim-score {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+.dim-bar {
+  height: 16rpx;
+  background: #fff0e0;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 14rpx;
+}
+.dim-fill {
+  height: 100%;
+  border-radius: 12rpx;
+}
+.dim-items {
+  font-size: 24rpx;
+  color: #7a6a5d;
+}
+.dim-item {
+  margin-bottom: 6rpx;
+  line-height: 1.5;
+}
+.dim-item.good {
+  color: #4e8a3a;
+}
+.dim-item.bad {
+  color: #c6403b;
+}
+
+/* ⑧⑨ */
+.highlight-box {
+  background: #f3faef;
+  border-color: #d8ecd0;
+}
+.h-title {
+  color: #4e8a3a;
+}
+
+/* ⑩ 替代推荐 */
+.alt-box {
+  background: #f0f7ff;
+  border-color: #d6e4ff;
+}
+.a-title {
+  color: #1565c0;
+}
+.alt-note {
+  font-size: 24rpx;
+  color: #1565c0;
+  background: #e8f1ff;
+  padding: 12rpx 20rpx;
+  border-radius: 12rpx;
+  margin: 8rpx 0 12rpx;
+  line-height: 1.6;
+}
+.alt-row {
+  padding: 16rpx 0;
+  border-bottom: 1rpx dashed #e3ecff;
+}
+.alt-row:last-of-type {
+  border-bottom: none;
+}
+.alt-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  line-height: 1.4;
+}
+.alt-meta {
+  font-size: 22rpx;
+  color: #667;
+  display: block;
+  margin-top: 6rpx;
+}
+.alt-diff {
+  color: #1565c0;
+  font-weight: 700;
+}
+.alt-foot {
+  font-size: 22rpx;
+  color: #9ab;
+  margin-top: 10rpx;
+}
+
+/* ⑪⑫ */
+.unmatched-box {
+  background: #fbf6f0;
+  font-size: 24rpx;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+/* ⑬ chips */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+.toggle-btn {
+  font-size: 22rpx;
+  color: #1565c0;
+  font-weight: 400;
+  margin-left: 12rpx;
+}
+.risk-chip {
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 28rpx;
+  line-height: 1.5;
+}
+.risk-chip.safe {
+  background: #eaf6e5;
+  color: #4e8a3a;
+}
+.risk-chip.caution {
+  background: #fff3d6;
+  color: #d8910b;
+}
+.risk-chip.warning {
+  background: #ffebdd;
+  color: #e6731e;
+}
+.risk-chip.banned {
+  background: #fde4e4;
+  color: #b3261e;
+}
+.risk-chip.unknown {
+  background: #fbf6f0;
+  color: var(--sub);
+  border: 1rpx dashed #eaddd0;
+}
+
+/* ⑭ 性价比 */
+.price-compare {
+  background: #e8f4fd;
+  border-color: #cfe6f9;
+  font-size: 26rpx;
+  color: #1565c0;
+}
+
+/* 报告内文字 */
+.bold {
+  font-weight: 700;
+}
+.report .footer {
+  padding: 24rpx 8rpx 40rpx;
+  color: #bbb;
+}
+
+/* ══════════ 复制兜底浮层 ══════════ */
+.copy-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(40, 30, 20, 0.55);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 24rpx;
+}
+.copy-box {
+  width: 100%;
+  max-height: 82vh;
+  background: #fff;
+  border-radius: 32rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.copy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx 12rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.copy-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.copy-close {
+  font-size: 26rpx;
+  color: #1565c0;
+  padding: 8rpx 16rpx;
+}
+.copy-tip {
+  padding: 16rpx 28rpx;
+  font-size: 24rpx;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+}
+.copy-scroll {
+  flex: 1;
+  min-height: 300rpx;
+  max-height: 62vh;
+  padding: 20rpx 28rpx 28rpx;
+}
+.copy-body {
+  font-size: 24rpx;
+  line-height: 1.85;
+  color: #3d342b;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

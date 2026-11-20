@@ -1,0 +1,69 @@
+{
+  "probedAt": "2026-10-03T19:23:47.784Z",
+  "results": [
+    {
+      "host": "www.pethx.com",
+      "status": "⚠️待查",
+      "note": "36链接/1详情，抽样无配料",
+      "sample": "https://www.pethx.com/huaxing2020/products.html"
+    },
+    {
+      "host": "www.metzpet.com",
+      "status": "⚠️待查",
+      "note": "63链接/48详情，抽样无配料",
+      "sample": "https://www.metzpet.com/Products_list/1.html"
+    },
+    {
+      "host": "www.naturebridge.cn",
+      "status": "⚠️待查",
+      "note": "54链接/33详情，抽样无配料",
+      "sample": "http://www.naturebridge.cn/product.html"
+    },
+    {
+      "host": "www.bpet.cn",
+      "status": "⚠️待查",
+      "note": "29链接/0详情，抽样无配料",
+      "sample": "https://www.bpet.cn/index.php/welcome.html"
+    },
+    {
+      "host": "crazydog.cn",
+      "status": "不可达",
+      "note": "fetch failed"
+    },
+    {
+      "host": "www.peidibrand.com",
+      "status": "不可达",
+      "note": "fetch failed"
+    },
+    {
+      "host": "www.wanpy.com.cn",
+      "status": "⚠️待查",
+      "note": "24链接/4详情，抽样无配料",
+      "sample": "http://www.wanpy.com.cn/product/brand-wanpy.htm"
+    },
+    {
+      "host": "www.kerespets.com",
+      "status": "❌JS渲染",
+      "note": "首页仅 0 个链接",
+      "links": 0
+    },
+    {
+      "host": "www.care-pet.com",
+      "status": "❌JS渲染",
+      "note": "首页仅 2 个链接",
+      "links": 2
+    },
+    {
+      "host": "www.navarch.com.cn",
+      "status": "⚠️待查",
+      "note": "28链接/0详情，抽样无配料",
+      "sample": "http://www.navarch.com.cn/"
+    },
+    {
+      "host": "www.ramical.com",
+      "status": "⚠️待查",
+      "note": "48链接/33详情，抽样无配料",
+      "sample": "https://www.ramical.com/product/27/"
+    }
+  ]
+}

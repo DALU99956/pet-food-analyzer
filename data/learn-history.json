@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "date": "2026-08-25T20:00:27.162Z",
+      "countBefore": 161,
+      "countAfter": 161,
+      "delta": 0,
+      "aliasBefore": 347,
+      "aliasAfter": 347,
+      "versionBefore": "1.9.0",
+      "versionAfter": "1.9.0",
+      "pendingCount": 46
+    }
+  ]
+}

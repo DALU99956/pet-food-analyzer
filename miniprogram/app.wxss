@@ -1,0 +1,142 @@
+/* 全局样式 —— 严格对齐 H5 版（build-mobile.js）的配色与圆角体系 */
+page {
+  --brand: #ff8a5c;
+  --brand-dark: #e86a33;
+  --brand-soft: #fff3e8;
+  --bg: #fff7ec;
+  --card: #ffffff;
+  --text: #4a3b32;
+  --ink-2: #6a5a4d;
+  --sub: #b08d70;
+  --line: #f0e4d6;
+  --tag-bg: #fffcf7;
+  --dash: #f0c9a8;
+
+  --a: #4e8a3a;
+  --b: #d8910b;
+  --c: #e6731e;
+  --d: #c6403b;
+  --f: #b3261e;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+/* ── 卡片：白底 + 细描边（H5 用 border，不用阴影）── */
+.card {
+  background: var(--card);
+  border-radius: 40rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid var(--line);
+}
+
+/* ── 按钮 ── */
+.btn {
+  border: none;
+  border-radius: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn::after {
+  border: none;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  height: 96rpx;
+  width: 100%;
+}
+.btn-primary:active {
+  background: var(--brand-dark);
+}
+.btn-outline {
+  background: #fff;
+  color: var(--sub);
+  border: 1rpx solid var(--line);
+  height: 80rpx;
+}
+
+/* ── 等级色（H5 原值）── */
+.grade-color-A {
+  color: var(--a);
+}
+.grade-color-B {
+  color: var(--b);
+}
+.grade-color-C {
+  color: var(--c);
+}
+.grade-color-D {
+  color: var(--d);
+}
+.grade-color-F {
+  color: var(--f);
+}
+
+.badge-A {
+  background: #eaf6e5;
+  color: #4e8a3a;
+}
+.badge-B {
+  background: #fff3d6;
+  color: #d8910b;
+}
+.badge-C {
+  background: #ffebdd;
+  color: #e6731e;
+}
+.badge-D {
+  background: #fde4e4;
+  color: #c6403b;
+}
+.badge-F {
+  background: #fde4e4;
+  color: #b3261e;
+}
+
+/* ── 进度条填充 ── */
+.fill-green {
+  background: #7ec96a;
+}
+.fill-yellow {
+  background: #ffb74d;
+}
+.fill-red {
+  background: #ff7a6e;
+}
+
+/* ── 通用文字块 ── */
+.box-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+.box-line {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 6rpx;
+}
+.advice-line {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #5c4a3d;
+  margin-bottom: 8rpx;
+}
